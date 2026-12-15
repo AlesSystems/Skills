@@ -1,6 +1,6 @@
 # Ales Skills
 
-The default library for our own reusable skills is [AlesSystems/Skills](https://github.com/AlesSystems/Skills). Create and maintain new owned skills here.
+[AlesSystems/Skills](https://github.com/AlesSystems/Skills) is the home for our reusable skills and the planned infrastructure analysis widget for Three.js websites.
 
 ## Available skills
 
@@ -13,15 +13,19 @@ The default library for our own reusable skills is [AlesSystems/Skills](https://
 | [gpio-safety-review](skills/gpio-safety-review/SKILL.md) | Block wiring and GPIO execution while voltage, current, or idle state is unknown. |
 | [hardware-debug](skills/hardware-debug/SKILL.md) | Diagnose a Pi failure in layers before changing code. |
 | [hardware-test-report](skills/hardware-test-report/SKILL.md) | Issue one physical test and require a structured result from the person with the board. |
-
-The hardware skills do not assume a Pi model, a pin map, or a GPIO library. I2C, SPI, UART, deploy, and hardware-in-the-loop skills stay out until a hardware record names the board and the parts.
 | [software-idea-discovery](skills/software-idea-discovery/SKILL.md) | Interview the developer, research their preferred market, identify underserved needs, and assess differentiated software opportunities with future scenarios and validation experiments. |
 | [product-demo-js](skills/product-demo-js/SKILL.md) | Create editable Remotion product demos with JavaScript, real screenshots, licensed music, and rendered-media checks. |
 | [3d-ui-design](skills/3d-ui-design/SKILL.md) | Design, implement, and critique interactive 3D web interfaces, including model sourcing, scene integration, accessibility, and browser verification. |
 
-This repository contains only our own skills. External skill collections and their adapters belong in separate sources. The [owned-library acceptance record](docs/validation/owned-skills-only.md) documents the cleanup.
+The hardware skills do not assume a Pi model, a pin map, or a GPIO library. I2C, SPI, UART, deploy, and hardware-in-the-loop skills stay out until a hardware record names the board and the parts.
+
+External skill collections and their adapters belong in separate sources. The [owned-library acceptance record](docs/validation/owned-skills-only.md) documents the skill library cleanup.
 
 The [Frame product demo example](examples/product-demo-js/README.md) provides an editable Remotion walkthrough, local screenshot captures, a pinned dependency lockfile, and rendered-media checks. Obtain the documented music track from its official provider before rendering; raw music and generated output are excluded from Git.
+
+## Infrastructure analysis widget
+
+The planned widget will help developers understand how a 3D website is built. It will analyze the site's Three.js components and collect evidence about scene structure, asset loading, and rendering behavior. The Astra model will interpret those observations and explain how the components fit together and where further investigation may help.
 
 ## Use
 
