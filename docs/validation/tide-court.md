@@ -2,7 +2,7 @@
 
 [Issue #26](https://github.com/AlesSystems/Skills/issues/26) · [Draft PR #39](https://github.com/AlesSystems/Skills/pull/39) · [Approved direction](../examples/tide-court/direction.md) · [Run locally](../../examples/tide-court/README.md)
 
-**Decision pending.** The direction was approved. This review covers the working 32–46% entrance excerpt at `31dd684`. [The dusk recordings](https://github.com/AlesSystems/Skills/issues/27) remain on hold.
+**Approved on desktop and portrait.** This review covers the 32–46% entrance excerpt at `31dd684`. The [dusk review](tide-dusk.md) follows that approval.
 
 ## Compare the crossing
 

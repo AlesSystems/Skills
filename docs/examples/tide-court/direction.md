@@ -136,4 +136,4 @@ measurement from displayed frame rate.
 Review the entrance first in wide and portrait. Verify the shot checks and
 direct jumps, reachable keyboard and touch controls, reduced motion, blocked
 assets and recovery at the current chapter. Physical device selection and final framing remain
-open. The user approved the visual direction, reversible journey and entrance-first sequence in Q1–Q3. Approval of the working entrance is pending.
+open. The user approved the visual direction, reversible journey and entrance-first sequence in Q1–Q3. The user approved the working entrance on desktop and portrait before the dusk implementation. The dusk review is pending.
