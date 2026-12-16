@@ -75,7 +75,13 @@ function App() {
       <p className="open-help" id="open-help">Select the manifest and its JPEG files together.</p>
       {busy && <p role="status">Opening recording…</p>}
       {error && <p role="alert">{error}</p>}
-      {!busy && opened && <ReportExport key={`report-${opened.manifest}`} open={archive || opened} review={review} response={response} />}
+      {!busy && opened && <div className="review-actions">
+        <nav aria-label="Review tools">
+          {!archive && <a href="#return-validation-heading">Check a return</a>}
+          <a href="#evidence-heading">Select evidence</a>
+        </nav>
+        <ReportExport key={opened.manifest} open={archive || opened} review={review} response={response} />
+      </div>}
       {archive && <ArchiveView key={archive.manifest} open={archive}
         onAlignmentsChange={alignments => setEdit({ manifest: archive.manifest, alignments })} />}
       {opened && isArchive(opened) && <EvidencePanel open={opened} onResponseChange={setResponse} />}

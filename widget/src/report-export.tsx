@@ -30,8 +30,9 @@ export function ReportExport({ open, review, response }: {
     }
   }
 
-  return <div>
-    <button type="button" className="secondary" disabled={exporting} onClick={() => void save()}>
+  return <div className="report-action">
+    <small id="full-report">Includes original unmasked images and recording details.</small>
+    <button type="button" aria-describedby="full-report" className="secondary" disabled={exporting} onClick={() => void save()}>
       {exporting ? 'Exporting report…' : 'Export offline report'}
     </button>
     {error && <p role="alert">{error}</p>}
