@@ -10,7 +10,7 @@ const explicitRoot = process.argv.slice(2).find(arg => !arg.startsWith("--"));
 const root = explicitRoot ? resolve(explicitRoot) : await defaultRoot();
 
 async function defaultRoot() {
-  const parent = resolve("test-results");
+  const parent = resolve("recordings");
   await mkdir(parent, { recursive: true });
   const timestamp = new Date().toISOString().replaceAll(":", "-");
   return mkdtemp(join(parent, `dusk-${timestamp}-`));
