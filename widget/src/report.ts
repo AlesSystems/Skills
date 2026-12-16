@@ -50,13 +50,40 @@ function v1Evidence(recording: OpenRecording['recording'], images: ReadonlyMap<s
   </article>`).join('')
 }
 
-function archiveEvidence(recording: OpenArchive['recording'], images: ReadonlyMap<string, string>) {
+const bundledSources = import.meta.glob<string>('../evidence/*/*.txt', {
+  eager: true, query: '?raw', import: 'default',
+})
+
+function archiveSources(recording: OpenArchive['recording'], local: boolean) {
+  const sources = new Map<string, { anchor: string; content: string }>()
+  if (local) return sources
+  for (const run of recording.runs) {
+    for (const path of [run.source, run.clock.source, ...run.frames.flatMap(frame =>
+      [frame.virtual?.source, frame.estimates?.source])]) {
+      const match = path?.match(/^(widget\/evidence\/[^\s]+\.txt)(?:$|\s)/)
+      if (!match || sources.has(match[1])) continue
+      const content = bundledSources[`../${match[1].slice('widget/'.length)}`]
+      if (content) sources.set(match[1], { anchor: `source-${sources.size + 1}`, content })
+    }
+  }
+  return sources
+}
+
+function archiveEvidence(
+  recording: OpenArchive['recording'],
+  images: ReadonlyMap<string, string>,
+  sources: ReturnType<typeof archiveSources>,
+) {
+  const source = (label: string) => {
+    const path = [...sources.keys()].find(path => label === path || label.startsWith(`${path} `))
+    return path ? link(sources.get(path)!.anchor, label) : escape(label)
+  }
   return recording.runs.map(run => {
     const alignments = recording.alignments.filter(alignment => alignment.from === run.clock.id)
     return `<article id="${anchor('run', run.id)}"><h3>${escape(run.title)}</h3>
       ${item('Manifest', `${run.instrumented ? 'Instrumented' : 'Unmodified'} run · ${escape(run.notes)}`)}
-      ${item('Source', escape(run.source))}
-      ${item('Source', `Clock ${escape(run.clock.id)} · ${escape(run.clock.origin)} · ${escape(run.clock.source)}`)}
+      ${item('Source', source(run.source))}
+      ${item('Source', `Clock ${escape(run.clock.id)} · ${escape(run.clock.origin)} · ${source(run.clock.source)}`)}
       ${run.nativeRangePx === undefined ? item('Unknown', 'Native scroll range unavailable.')
         : item('Observation', `Native range ${formatNumber(run.nativeRangePx)} CSS px.`)}
       ${!run.nativeRangePx ? item('Unknown', 'Native percentage unavailable.') : ''}
@@ -80,9 +107,9 @@ function archiveEvidence(recording: OpenArchive['recording'], images: ReadonlyMa
         (frame.virtual ? item('Observation',
           `Virtual position ${frame.virtual.position.map(formatNumber).join(' → ')} · Target
            ${frame.virtual.target.map(formatNumber).join(' → ')} controller units · Auto-centering
-           ${frame.virtual.autoCenter.map(value => value ? 'on' : 'off').join(' → ')} · ${escape(frame.virtual.source)}`)
+           ${frame.virtual.autoCenter.map(value => value ? 'on' : 'off').join(' → ')} · ${source(frame.virtual.source)}`)
           : item('Unknown', 'Virtual position unavailable.')) +
-        (frame.estimates ? item('Visual estimate', `${escape(frame.estimates.description)} · ${escape(frame.estimates.source)}`) : ''),
+        (frame.estimates ? item('Visual estimate', `${escape(frame.estimates.description)} · ${source(frame.estimates.source)}`) : ''),
         frame.gap ?? `JPEG ${frame.file} was not selected.`,
       )).join('')}</div>
     </article>`
@@ -122,21 +149,29 @@ export async function renderReport(open: OpenRecording | OpenArchive, review?: V
   const archived = recording.version === 2
   const frameIds = new Set(archived ? recording.runs.flatMap(run => run.frames.map(frame => frame.id))
     : recording.arrivals.flatMap(arrival => arrival.samples.map(frame => frame.id)))
-  const firstFrame = images.keys().next().value
-  const frames = firstFrame ? frameLink(firstFrame, 'Supporting frame') + ' · ' + link('evidence', 'All frames')
-    : 'Frame images unavailable.'
+  const archiveFrames = archived ? recording.runs.flatMap(run => run.frames) : []
+  const estimates = archiveFrames.filter(frame => frame.estimates).map(frame => item('Visual estimate',
+    `${frameLink(frame.id)} · ${escape(frame.estimates!.description)}`)).join('')
+  const controller = archiveFrames.filter(frame => frame.virtual)
+  const virtual = controller.length ? item('Observation',
+    `Virtual controller samples · ${controller.map(frame => frameLink(frame.id)).join(' · ')}`)
+    : item('Unknown', 'Virtual controller samples unavailable.')
   const motion = archived
     ? recording.runs.map(run => link(anchor('run', run.id), run.title)).join(' · ')
     : `Matched native offset ${formatNumber(recording.offsetPx)} of ${formatNumber(recording.rangePx)} CSS px ·
       ${link('run-forward', 'Forward arrival')} · ${link('run-reverse', 'Return arrival')}`
+  const firstFrame = images.keys().next().value
+  const frames = firstFrame ? frameLink(firstFrame, 'Supporting frame') + ' · ' + link('evidence', 'All frames')
+    : 'Frame images unavailable.'
+  const sources = archived ? archiveSources(recording, open.local) : new Map()
   const coverage = item('Documentation', 'Observations reproduce archive data. Manifest and source entries identify the supplied provenance. Visual estimates and reviewer judgments are attributed separately. Unknown entries describe coverage gaps.')
     + item('Unknown', 'Verified source findings unavailable in the recording.')
   const sections = [
     ['camera', 'Camera trajectories', item('Observation', frames) + item('Unknown', 'Camera pose, lens and trajectory measurements unavailable.')],
-    ['scroll', 'Scroll mechanics', item('Observation', motion) + item('Unknown',
+    ['scroll', 'Scroll mechanics', item('Observation', motion) + virtual + item('Unknown',
       'Exact arrival and hold timing unavailable where the evidence supplies only capture windows. See the run for clock and alignment coverage.')],
-    ['environment', 'Environment and materials', item('Observation', frames) + item('Unknown', 'Lighting and material measurements unavailable.')],
-    ['interface', 'Interface choreography', item('Observation', frames) + validation(review, frameIds)],
+    ['environment', 'Environment and materials', (estimates || item('Unknown', 'Attributed visual estimates unavailable.')) + item('Unknown', 'Lighting and material measurements unavailable.')],
+    ['interface', 'Interface choreography', validation(review, frameIds)],
     ['architecture', 'Architecture and assets', item('Unknown', 'Verified scene relationships, components and asset provenance unavailable.')],
     ['performance', 'Rendering performance', item('Unknown', 'GPU measurements unavailable. Capture windows do not measure render work, callback intervals or stalls.')],
   ]
@@ -157,8 +192,10 @@ ${claims.length ? `<aside><h2>Accepted Astra interpretations</h2>${claims.map(cl
 <section id="evidence"><h2>Evidence and sources</h2>
   ${coverage}
   ${item('Source', escape(recording.source))}
-  ${archived ? archiveEvidence(recording, images) : item('Manifest',
+  ${archived ? archiveEvidence(recording, images, sources) : item('Manifest',
     `${escape(recording.capturedAt)} · ${escape(recording.browser)} · ${recording.viewport.width} ×
     ${recording.viewport.height} CSS px · ${escape(recording.clock)}`) + v1Evidence(recording, images)}
+${sources.size ? `<h3>Bundled archive logs</h3>${[...sources].map(([path, entry]) =>
+    `<details id="${entry.anchor}" open><summary>${escape(path)}</summary><pre>${escape(entry.content)}</pre></details>`).join('')}` : ''}
 </section></main></body></html>`
 }

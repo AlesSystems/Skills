@@ -73,3 +73,11 @@ The viewer adds that offset to the selected run’s original timestamps and
 labels the derived windows as manual. Download **Recording manifest** to save
 the alignment with the original measurements. Reopening the downloaded
 manifest with its JPEGs restores it.
+
+## Offline report
+
+Choose **Export offline report** and open the downloaded HTML file in a
+browser. It includes the available JPEGs, six evidence sections, and links to
+frames, run timestamps, and bundled archive logs. The report carries the active
+return review and the latest manual clock alignments. Unknown entries describe
+gaps in the archive, including unsupported timing and unavailable GPU measurements.
