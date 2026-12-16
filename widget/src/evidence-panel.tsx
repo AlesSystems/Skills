@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { roomEvidence, type EvidenceSelection, type EvidenceSource } from './evidence'
 import { exportFrame, fullMask, maskFields, validMask, type Mask } from './evidence-frame'
-import type { OpenRecording } from './local'
+import { isArchive, type OpenArchive, type OpenRecording } from './local'
+import { archiveEvidence } from './archive-evidence'
 
-export function EvidencePanel({ open }: { open: OpenRecording }) {
-  const source = useMemo(() => roomEvidence(open), [open])
+export function EvidencePanel({ open }: { open: OpenRecording | OpenArchive }) {
+  const source = useMemo(() => isArchive(open) ? archiveEvidence(open) : roomEvidence(open), [open])
   return <EvidenceSession source={source} />
 }
 
@@ -14,17 +15,17 @@ export function EvidenceSession({ source }: { source: EvidenceSource }) {
     <h2 id="evidence-heading">Evidence selection</h2>
     {closedSource === source
       ? <button className="secondary" onClick={() => setClosedSource(undefined)}>Start evidence session</button>
-      : <EvidenceEditor key={revisionFor(source)} source={source} close={() => setClosedSource(source)} />}
+      : <EvidenceEditor key={opaqueId(source)} source={source} close={() => setClosedSource(source)} />}
   </section>
 }
 
-const revisions = new WeakMap<EvidenceSource, string>()
+const opaqueIds = new WeakMap<object, string>()
 
-function revisionFor(source: EvidenceSource) {
-  let revision = revisions.get(source)
+function opaqueId(source: object) {
+  let revision = opaqueIds.get(source)
   if (!revision) {
     revision = crypto.randomUUID()
-    revisions.set(source, revision)
+    opaqueIds.set(source, revision)
   }
   return revision
 }
@@ -44,7 +45,7 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
   const [error, setError] = useState('')
   const [preparing, setPreparing] = useState(false)
   const generation = useRef(0)
-  const revision = revisionFor(source)
+  const revision = opaqueId(source)
 
   useEffect(() => () => { ++generation.current }, [])
 
@@ -63,7 +64,7 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
     setFrames(next)
     invalidate()
   }
-  const effectiveEnd = end || String(Math.max(0, ...track.samples.map(sample => sample.captureMs.end)))
+  const effectiveEnd = end || String(track.samples.reduce((last, sample) => Math.max(last, sample.captureMs.end), 0))
   const intervalMs = { start: Number(start), end: Number(effectiveEnd) }
   const inInterval = (timeMs: number) => intervalMs.start <= timeMs && timeMs <= intervalMs.end
   const samples = track.samples.filter(({ captureMs }) => inInterval(captureMs.start) && inInterval(captureMs.end))
@@ -95,6 +96,7 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
           captureMs: { start: sample.captureMs.start, end: sample.captureMs.end },
           positionCssPx: sample.positionCssPx,
           progress: sample.progress,
+          missingFrame: sample.missingFrame,
           signedInputPx: track.input && inInterval(track.input.timeMs) ? track.input.signedInputPx : undefined,
           framePng: masks && sample.frameUrl ? await exportFrame(sample.frameUrl, masks) : undefined,
         }
@@ -106,6 +108,11 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
         recordingRevision: revision,
         selectionId,
         approach: track.approach,
+        trackId: opaqueId(track),
+        inputs: track.inputs?.filter(input => inInterval(input.timeMs)).map(input => ({
+          timeMs: input.timeMs,
+          signedInputPx: input.signedInputPx,
+        })),
         intervalMs,
         samples: entries,
         sourceExcerpts,
@@ -128,8 +135,10 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
   return <>
     <p>Save a local evidence file for a separate, manual handoff.</p>
     <div className="evidence-controls">
-      <label>Approach <select value={trackIndex} onChange={event => {
+      <label>{track.approach === 'recorded' ? 'Run' : 'Approach'} <select aria-label={track.approach === 'recorded' ? 'Evidence run' : 'Evidence approach'} value={trackIndex} onChange={event => {
         setTrackIndex(Number(event.currentTarget.value))
+        setStart('0')
+        setEnd('')
         setFrames(new Map())
         setIncludeExcerpt(false)
         setExcerpt('')
@@ -199,7 +208,9 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
     </fieldset>
     {!validFrames && <p role="status">Each mask needs a positive size and must fit inside the frame.</p>}
     {error && <p role="alert">{error}</p>}
-    {!valid && <p role="status">Choose an interval containing a full capture window.</p>}
+    {!valid && <p role="status">{track.samples.length
+      ? 'Choose an interval containing a full capture window.'
+      : 'This run has no timed capture windows.'}</p>}
     <div className="evidence-controls">
       <button className="secondary" disabled={!valid || !validFrames || !validExcerpt || preparing} onClick={() => void buildPreview()}>{preparing ? "Preparing preview…" : "Preview export"}</button>
       <button className="secondary" onClick={close}>Close evidence session</button>

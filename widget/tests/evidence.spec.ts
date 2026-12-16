@@ -138,3 +138,42 @@ test('exports a verified excerpt only after the user opts in and edits private t
   await panel.getByRole('button', { name: 'Preview export' }).click()
   expect(JSON.parse((await panel.getByRole('code').textContent())!)).not.toHaveProperty('sourceExcerpts')
 })
+
+test('keeps archive runs separate and exports only bounded timing and explicit gaps', async ({ context, page }) => {
+  await page.goto('/')
+  const panel = page.getByRole('region', { name: 'Evidence selection' })
+  await page.getByRole('button', { name: 'Igloo archive' }).click()
+  const run = panel.getByRole('combobox', { name: 'Evidence run' })
+  await run.selectOption({ label: 'Instrumented matched reversal' })
+  await panel.getByLabel('End (ms)').fill('35')
+  await panel.getByRole('button', { name: 'Preview export' }).click()
+  const code = panel.getByRole('code')
+  const json = (await code.textContent())!
+  expect(JSON.parse(json)).toMatchObject({
+    intervalMs: { start: 0, end: 35 },
+    inputs: [{ timeMs: 0, signedInputPx: -573.3333129882812 }],
+    samples: [{ captureMs: { start: 1, end: 26 }, positionCssPx: 0 }],
+  })
+  expect(JSON.parse(json).samples).toHaveLength(1)
+  expect(json).not.toMatch(/igloo|instrumented|37542|down0|virtual/i)
+  await run.selectOption({ label: 'Unmodified journey map' })
+  await expect(panel.getByText('This run has no timed capture windows.')).toBeVisible()
+  await expect(panel.getByRole('button', { name: 'Preview export' })).toBeDisabled()
+  await expect(panel.getByRole('link', { name: 'Save evidence file' })).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'ATMOS archive' }).click()
+  await expect(run).toHaveValue('0')
+  await context.setOffline(true)
+  await panel.getByLabel('Start (ms)').fill('1')
+  await panel.getByLabel('End (ms)').fill('50')
+  await panel.getByRole('button', { name: 'Preview export' }).click()
+  const gap = JSON.parse((await code.textContent())!)
+  expect(gap.samples).toEqual([
+    { id: expect.stringMatching(/^[a-f0-9-]{36}$/), captureMs: { start: 2, end: 40 }, positionCssPx: 0, missingFrame: true },
+  ])
+  expect(gap.inputs).toEqual([])
+  expect(gap.recordingRevision).not.toBe(JSON.parse(json).recordingRevision)
+  expect(gap.trackId).toMatch(/^[a-f0-9-]{36}$/)
+  expect(gap.trackId).not.toBe(JSON.parse(json).trackId)
+  await expect(panel.getByLabel('Include frame 1')).toHaveCount(0)
+})

@@ -70,6 +70,7 @@ function App() {
       {error && <p role="alert">{error}</p>}
       {archive && <ArchiveView key={archive.manifest} open={archive}
         onAlignmentsChange={alignments => setEdit({ manifest: archive.manifest, alignments })} />}
+      {opened && isArchive(opened) && <EvidencePanel open={opened} />}
       {opened && !isArchive(opened) && <>
         <section className="overview">
           <div>

@@ -7,6 +7,7 @@ export type EvidenceSample = {
   positionCssPx?: number
   progress?: number
   frameUrl?: string
+  missingFrame?: true
 }
 
 export type EvidenceSource = {
@@ -14,6 +15,7 @@ export type EvidenceSource = {
     label: string
     approach: 'forward' | 'reverse' | 'recorded'
     input?: { timeMs: number; signedInputPx: number }
+    inputs?: readonly { timeMs: number; signedInputPx: number }[]
     samples: readonly EvidenceSample[]
   }[]
 }
