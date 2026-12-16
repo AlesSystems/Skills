@@ -44,6 +44,8 @@ test('requires recording context and fresh observations after the imported conte
   await panel.getByRole('button', { name: 'Validation', exact: true }).click()
   const recordingChecklist = JSON.parse(checklist().toString())
   recordingChecklist.directionRevision = 'room-review-v3'
+  recordingChecklist.checks[0].preconditions += '  \n'
+  recordingChecklist.checks[0].action += '  \n'
   recordingChecklist.checks[0].section = 'Room'
   recordingChecklist.checks[0].expected = {
     type: 'visibility-at-or-above', control: 'Visit', thresholdPx: 1200,
@@ -56,7 +58,7 @@ test('requires recording context and fresh observations after the imported conte
   await panel.getByLabel('Current direction revision').fill('room-review-v3')
   await panel.getByLabel('Forward visibility').selectOption('hidden')
   await panel.getByLabel('Return visibility').selectOption('visible')
-  await expect(panel.getByRole('row', { name: /Arrival.*Fail/ })).toHaveCount(1)
+  await expect(panel.getByRole('row', { name: /First matching capture.*Fail/ })).toHaveCount(1)
   await panel.getByLabel('Current direction revision').fill('room-review-v4')
   await expect(panel.getByRole('columnheader', { name: 'Verdict' })).toHaveCount(0)
   await panel.getByLabel('Current direction revision').fill('room-review-v3')

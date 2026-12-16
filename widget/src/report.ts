@@ -2,6 +2,7 @@ import styles from './report.css?inline'
 import { alignmentsForClock } from './archive-recording'
 import { formatNumber } from './format'
 import { isArchive, type OpenArchive, type OpenRecording } from './local'
+import { recordedArrivalTiming, validationSampleLabel } from './validation'
 import type { ValidationReview } from './return-validation'
 
 import type { AcceptedAstraResponse } from './astra-response'
@@ -131,13 +132,14 @@ function validation(review: ValidationReview | undefined, frameIds: ReadonlySet<
     ${checklist ? item('Source', `${escape(checklist.file)} · Checklist version ${checklist.version} · Shot ${escape(checklist.shot)}`) : ''}
     ${results.turn ? item('Synthetic example', `Turn at ${formatNumber(results.turn.offsetPx)} CSS px · ${results.turn.visibility}`) : ''}
     ${item('Rule result', results.comparable ? 'Comparable arrivals.' : 'Comparable arrivals unavailable.')}
+    ${results.source === 'recording' ? item('Unknown', recordedArrivalTiming) : ''}
     <div class="table"><table><thead><tr><th scope="col">Sample</th><th scope="col">Forward</th>
       <th scope="col">Return</th><th scope="col">Expected</th><th scope="col">Verdict</th></tr></thead>
-      <tbody>${results.rows.map(row => `<tr><th scope="row">${row.delayMs === 0 ? 'Arrival' : `+${row.delayMs / 1000} s`}</th>
+      <tbody>${results.rows.map(row => `<tr><th scope="row">${validationSampleLabel(results.source, row.delayMs)}</th>
       <td>${sample(row.forward)}</td><td>${sample(row.reverse)}</td><td>${row.expected}</td>
       <td>${row.verdict}</td></tr>`).join('')}</tbody></table></div>
     ${results.source === 'recording' ? item('Human judgment', 'The forward and return visibility marks come from the reviewer.') : ''}
-    ${humanJudgments.map(judgment => item('Human judgment', `${escape(judgment.reviewer)} · ${escape(judgment.note)}`)).join('')}`
+    ${humanJudgments.map(judgment => item('Recording-wide visual judgment', `${escape(judgment.reviewer)} · ${escape(judgment.note)}`)).join('')}`
 }
 
 function interpretations(response: AcceptedAstraResponse) {
@@ -192,7 +194,7 @@ export async function renderReport(open: OpenRecording | OpenArchive, review?: V
     ['scroll', 'Scroll mechanics', item('Observation', motion) + virtual + item('Unknown',
       'Exact arrival and hold timing unavailable where the evidence supplies only capture windows. See the run for clock and alignment coverage.')],
     ['environment', 'Environment and materials', (estimates || item('Unknown', 'Attributed visual estimates unavailable.')) + item('Unknown', 'Lighting and material measurements unavailable.')],
-    ['interface', 'Interface choreography', validation(review, frameIds)],
+    ['interface', 'Interface choreography', validation(review?.recordingId === recording.id ? review : undefined, frameIds)],
     ['architecture', 'Architecture and assets', item('Unknown', 'Verified scene relationships, components and asset provenance unavailable.')],
     ['performance', 'Rendering performance', item('Unknown', 'GPU measurements unavailable. Capture windows do not measure render work, callback intervals or stalls.')],
   ]

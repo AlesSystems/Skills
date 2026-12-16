@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { OpenRecording } from './local'
-import { validateVisibility, type ValidationEvidence, type Visibility, type VisibilityRule } from './validation'
+import { recordedArrivalTiming, validateVisibility, validationSampleLabel, type ValidationEvidence, type Visibility, type VisibilityRule } from './validation'
 import { readChecklist, type AcceptanceChecklist } from './acceptance-checklist'
 import './validation.css'
 
@@ -216,7 +216,7 @@ function ValidationSession({ open, onReviewChange }: Props) {
         <button className="secondary" type="submit">Apply rule</button>
       </form>}
       {!synthetic && rule && <>
-        <p>Mark {rule.control} in each first matching frame. The archive leaves the +1 s and +5 s
+        <p>{recordedArrivalTiming} Mark {rule.control} in each first matching frame. The archive leaves the +1 s and +5 s
           states unknown because it does not establish those capture times after arrival.</p>
         <div className="validation-fields">
           {(['forward', 'reverse'] as const).map(direction => {
@@ -245,7 +245,7 @@ function ValidationSession({ open, onReviewChange }: Props) {
           <thead><tr><th scope="col">Sample</th><th scope="col">Forward</th><th scope="col">Return</th>
             {validating && <><th scope="col">Expected</th><th scope="col">Verdict</th></>}</tr></thead>
           <tbody>{result.rows.map(row => <tr key={row.delayMs}>
-            <th scope="row">{row.delayMs === 0 ? 'Arrival' : `+${row.delayMs / 1000} s`}</th>
+            <th scope="row">{validationSampleLabel(result.source, row.delayMs)}</th>
             {([row.forward, row.reverse]).map((sample, index) => {
               const media = sample && !synthetic ? open.media.get(sample.id) : undefined
               return <td key={index}>{sample?.visibility ?? 'Unavailable'}{sample &&
@@ -259,7 +259,7 @@ function ValidationSession({ open, onReviewChange }: Props) {
       </div>
     </>}
     {validating && !synthetic && <div className="visual-judgments">
-      <h3>Visual judgments</h3>
+      <h3>Recording-wide visual judgments</h3>
       <form className="validation-fields" onSubmit={event => {
         event.preventDefault()
         if (!reviewer.trim() || !note.trim()) return

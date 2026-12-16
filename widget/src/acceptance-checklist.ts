@@ -36,7 +36,8 @@ function hasText(value: unknown): value is string {
 function readCheck(input: unknown, revision: string): AcceptanceCheck {
   if (!isObject(input)) throw new Error('Each check must be an object.')
   const { shot, section, preconditions, action, expected, sampleTimesMs, requiredEvidence } = input
-  if (!hasText(shot) || !hasText(section) || !hasText(preconditions) || !hasText(action)) {
+  if (!hasText(shot) || !hasText(section) || typeof preconditions !== 'string' || !preconditions.trim()
+    || typeof action !== 'string' || !action.trim()) {
     throw new Error('Each check needs a shot, section, preconditions and action.')
   }
   if (!isObject(expected) || expected.type !== 'visibility-at-or-above'
@@ -48,7 +49,7 @@ function readCheck(input: unknown, revision: string): AcceptanceCheck {
     throw new Error('Unsupported check. Use a visibility threshold and matched visibility frames at 0, 1000 and 5000 ms.')
   }
   return {
-    shot, preconditions, action, sampleTimesMs, requiredEvidence,
+    shot, preconditions: preconditions.trim(), action: action.trim(), sampleTimesMs, requiredEvidence,
     expected: { section, revision, control: expected.control, thresholdPx: expected.thresholdPx },
   }
 }

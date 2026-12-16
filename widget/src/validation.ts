@@ -17,6 +17,13 @@ export type ValidationEvidence = {
   reverse: ValidationStop
 }
 
+export const recordedArrivalTiming = 'Actual arrival timing is unknown. The first matching capture is the earliest observed match.'
+
+export function validationSampleLabel(source: ValidationEvidence['source'], delayMs: number) {
+  if (delayMs !== 0) return `+${delayMs / 1000} s`
+  return source === 'recording' ? 'First matching capture' : 'Arrival timing'
+}
+
 type Verdict = 'pass' | 'fail' | 'unknown'
 
 export function validateVisibility(rule: VisibilityRule, evidence: ValidationEvidence) {
