@@ -49,6 +49,7 @@ function showFailure() {
 function update() {
   const progress = readProgress();
   document.documentElement.style.setProperty("--progress", progress);
+  document.documentElement.classList.toggle("at-end", progress === end);
   title.hidden = progress >= 36;
   progressOutput.value = `${Math.floor(progress)}%`;
   rail.value = progress;

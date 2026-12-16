@@ -1,0 +1,111 @@
+:root {
+  --progress: 32;
+  --gutter: clamp(24px, 4.1vw, 88px);
+  --serif: "Baskerville", "Times New Roman", serif;
+  font: 15px/1.35 "Helvetica Neue", Arial, sans-serif;
+  color: #fffcf2;
+  background: #413d33;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+a, button { color: inherit; text-decoration: none; }
+button, input { cursor: pointer; font: inherit; }
+button { padding: 0; background: none; border: 0; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+#journey { height: calc(100dvh + 1400px); }
+.stage { position: sticky; top: 0; height: 100dvh; isolation: isolate; overflow: hidden; }
+.stage :is(img, canvas), .stage::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.stage::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(180deg, #130e07ad, transparent 21%, transparent 76%, #100b058c),
+              radial-gradient(ellipse at center, transparent 52%, #150c0530);
+  pointer-events: none;
+}
+header, nav, .brand, .visit, .controls, #scroll-cue, .meter, h1 span {
+  display: flex;
+  align-items: center;
+}
+header, .controls {
+  position: absolute;
+  justify-content: space-between;
+  left: var(--gutter);
+  right: var(--gutter);
+  font-size: 14px;
+}
+header { text-shadow: 0 1px 5px #1e160e70; top: max(4vh, env(safe-area-inset-top)); }
+.brand { font: 32px/1 var(--serif); letter-spacing: -.05em; gap: .4em; }
+.brand svg { width: 1.24em; }
+nav { gap: 2.8em; }
+nav a { padding-block: 12px; }
+nav a:first-child:hover, .details a { text-decoration: underline; text-underline-offset: .3em; }
+.visit, #retry { border: 1px solid #fff9; padding: 0 22px; border-radius: 40px; min-height: 44px; gap: 1.4em; }
+.visit svg, #scroll-cue svg { width: 15px; fill: none; stroke: currentColor; stroke-width: 1.45; }
+.visit:hover, #retry:hover, #scroll-cue:hover svg { background: #fffcf2; color: #27231d; }
+h1 {
+  position: absolute;
+  top: 52%;
+  left: 7vw;
+  transform: translateY(-50%);
+  font: normal clamp(80px, 10.5vw, 200px)/.95 var(--serif);
+  letter-spacing: -.065em;
+  opacity: clamp(0, (36 - var(--progress)) / 2.6, 1);
+}
+h1 span, .eyebrow {
+  text-transform: uppercase;
+  font: 500 11px/1.2 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .19em;
+}
+h1 span { gap: 15px; margin: 0 0 20px .55em; }
+h1 i { width: 44px; height: 1px; background: currentColor; }
+.controls { bottom: max(5vh, env(safe-area-inset-bottom)); gap: 12px; }
+#scroll-cue { gap: 16px; }
+#scroll-cue svg { width: 44px; border: 1px solid #fff9; padding: 11px; border-radius: 50%; }
+.at-end #scroll-cue svg { transform: rotate(180deg); }
+.meter { gap: 1.4em; }
+#rail {
+  appearance: none;
+  width: clamp(130px, 16vw, 290px);
+  height: 44px;
+  margin: 0;
+  background: repeating-linear-gradient(90deg, #fff9 0 1px, transparent 1px calc(100% / 28)) center / 100% 8px no-repeat;
+}
+#rail::-webkit-slider-thumb { appearance: none; height: 25px; width: 2px; background: #fff; }
+#rail::-moz-range-thumb { border-radius: 0; border: none; height: 25px; width: 2px; background: #fff; }
+#progress { font-variant-numeric: tabular-nums; min-width: 3ch; text-align: right; }
+.details {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: end;
+  gap: 8vw;
+  padding: 12vh var(--gutter);
+  background: #f0ece1;
+  color: #323127;
+}
+.details h2 { font: 400 clamp(36px, 4.2vw, 90px)/1.05 var(--serif); letter-spacing: -.04em; }
+.details p { max-width: 48ch; margin-block: 1.6em; line-height: 1.6; }
+.details h2:focus { outline-offset: 3px; }
+@media (max-width: 700px) {
+  :root { --gutter: 5vw; }
+  .brand { font-size: clamp(19px, 5.9vw, 30px); gap: .3em; }
+  header, .controls { font-size: 12px; }
+  nav { gap: 4vw; }
+  .visit, #retry { padding: 0 12px; gap: 8px; }
+  .visit svg { width: 12px; }
+  #retry { position: absolute; bottom: 60px; }
+  #scroll-cue { gap: 9px; }
+  .meter { gap: 12px; }
+  #rail { width: 27vw; }
+  h1 { top: 75%; text-shadow: 0 1px 14px #20150f80; font-size: 23vw; }
+  h1 span { font-size: 9px; margin-bottom: 12px; gap: 10px; }
+  .details { grid-template-columns: 1fr; gap: 14vh; }
+}
