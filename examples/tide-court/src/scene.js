@@ -89,8 +89,8 @@ function buildCourt(scene) {
     block(timber, x, .22, -4.28, .105, .076, .72)
   }
   block(timber, .18, .275, -4.28, 2, .08, .075)
-  block(paper, .005, .849, -4.26, .81, .005, .568).rotation.y = -.13
-  const sheet = mesh(new T.PlaneGeometry(.79, .553), material(0xffffff, plan()), -.028, .854, -4.23)
+  block(paper, .005, .849, -4.26, .745, .005, .522).rotation.y = -.13
+  const sheet = mesh(new T.PlaneGeometry(.727, .51), material(0xffffff, plan()), -.028, .854, -4.23)
   sheet.rotation.set(-Math.PI / 2, 0, .075)
   sheet.castShadow = false
   for (const [x, z] of [[.74, -3.97], [.88, -4.04]]) {
@@ -155,8 +155,8 @@ export function createScene(canvas) {
     const narrow = T.MathUtils.smoothstep(1.4 - camera.aspect, 0, .94)
     const approach = T.MathUtils.smoothstep(40 - progress, 0, 8)
     const passage = T.MathUtils.smoothstep(progress, 40, 46)
-    const z = .44 * (40 - progress) + approach * 1.8 + .6 * passage
-    const x = T.MathUtils.lerp(-.23 + approach * .45, -.562 + approach * .185, narrow) + passage * .38
+    const z = .44 * (40 - progress) + approach * 1.8 + .78 * passage
+    const x = T.MathUtils.lerp(-.23 + approach * .45, -.562 + approach * .185, narrow) + passage * .34
     camera.position.set(x, 1.56, z)
     const yaw = T.MathUtils.lerp(.02 - approach * .21, .095 - approach * .07, narrow)
     camera.rotation.set(-.106 + .1 * approach - .061 * passage, -yaw, 0, 'YXZ')
