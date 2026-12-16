@@ -1,0 +1,56 @@
+import type { OpenRecording } from './local'
+import { alignArrival, type Arrival } from './recording'
+
+const n = (value: number) => value.toLocaleString('en-US')
+const signed = (value: number) => `${value < 0 ? '−' : '+'}${n(Math.abs(value))}`
+
+function ArrivalView({ arrival, media }: { arrival: Arrival; media: OpenRecording['media'] }) {
+  const match = alignArrival(arrival)
+  const forward = arrival.direction === 'forward'
+  const title = forward ? 'Forward arrival' : 'Reverse arrival'
+  return <section className={`arrival ${arrival.direction}`} aria-label={title}>
+    <header className="arrival-header">
+      <div>
+        <h2><span aria-hidden="true">{forward ? '↓' : '↑'}</span> {title}</h2>
+        <p>{n(match.observedBeforePx)} → {n(match.observedArrivalPx)} CSS px observed</p>
+      </div>
+      <span className="delta" title="Signed change requested by the instant scroll command">
+        {signed(match.signedInputPx)} CSS px
+      </span>
+    </header>
+    {match.frames.map((frame, i) => <figure key={frame.id}>
+      <div className="photo">
+        <a href={media.get(frame.id)} target="_blank" rel="noopener noreferrer"
+          aria-label={`Open ${frame.id} evidence`}>
+          <img src={media.get(frame.id)} alt={`${i === 0 ? 'Early' : 'Held'} Room frame, ${arrival.direction} approach`} />
+        </a>
+        <span className="phase">{i === 0 ? 'Early frame' : 'Held frame'}</span>
+      </div>
+      <figcaption>
+        <strong>{n(frame.relativeStartMs)}–{n(frame.relativeEndMs)} ms</strong>
+        <span className="page-window">{n(frame.startMs)}–{n(frame.endMs)} ms page clock</span>
+        <span className="sample-id">{frame.id}</span>
+      </figcaption>
+    </figure>)}
+    <dl className="timing">
+      <div><dt>Input request</dt><dd>{n(match.inputMs)} ms</dd></div>
+      <div><dt>First observed at target</dt><dd>{n(match.firstMatchMs)} ms</dd></div>
+    </dl>
+  </section>
+}
+
+export function Comparison({ open }: { open: OpenRecording }) {
+  const { recording } = open
+  const forward = recording.arrivals.find(arrival => arrival.direction === 'forward')!
+  const reverse = recording.arrivals.find(arrival => arrival.direction === 'reverse')!
+  return <>
+    <div className="comparison">
+      <ArrivalView arrival={forward} media={open.media} />
+      <ArrivalView arrival={reverse} media={open.media} />
+    </div>
+    <p className="clock-note">Capture windows are measured from each input request and bracket each JPEG.
+      The page clock uses performance.now() from the navigation time origin. The log records the
+      offset immediately before the final instant scroll command. The first matching sample bounds
+      arrival, and exact delivery and arrival times are unknown.</p>
+  </>
+}

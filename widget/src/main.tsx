@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { closeRecording, openRecording, type OpenRecording } from './local'
+import { Comparison } from './comparison'
 import './style.css'
 
 function App() {
@@ -52,10 +53,30 @@ function App() {
       {busy && <p role="status">Opening recording…</p>}
       {error && <p role="alert">{error}</p>}
       {opened && <>
-        <h1>{opened.recording.title}</h1>
-        <p role="status">{opened.local ? 'Local recording opened' : 'Built-in recording'}</p>
-        <p>{opened.recording.id}</p>
-        <a href={opened.manifest} download="recording.json">Recording manifest</a>
+        <section className="overview">
+          <div>
+            <p className="mode" role="status"><span aria-hidden="true" />
+              {opened.local ? 'Local recording opened' : 'Built-in recording'}
+            </p>
+            <h1>{opened.recording.title}</h1>
+            <p className="intro">Compare early and held frames as scrolling reaches the same position from both directions.</p>
+          </div>
+          <div className="offset">
+            <span>Matched offset</span>
+            <strong>{opened.recording.offsetPx.toLocaleString('en-US')} / {opened.recording.rangePx.toLocaleString('en-US')}</strong>
+            <small>CSS px · {new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 2 })
+              .format(opened.recording.offsetPx / opened.recording.rangePx)} of scroll range</small>
+          </div>
+        </section>
+        <Comparison open={opened} />
+        <footer className="recording-meta">
+          <div><span>Run ID</span><strong>{opened.recording.id}</strong></div>
+          <div><span>Captured (UTC)</span><strong>{opened.recording.capturedAt}</strong></div>
+          <div><span>Viewport</span><strong>{opened.recording.viewport.width} × {opened.recording.viewport.height} CSS px</strong></div>
+          <div><span>Browser</span><strong>{opened.recording.browser}</strong></div>
+          <div className="source"><span>Source</span><strong>{opened.recording.source}</strong></div>
+          <a href={opened.manifest} download="recording.json">Recording manifest</a>
+        </footer>
       </>}
     </main>
   </>

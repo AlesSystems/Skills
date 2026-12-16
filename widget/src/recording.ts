@@ -68,3 +68,18 @@ export function readRecording(contents: string): Recording {
   }
   return recording
 }
+
+export function alignArrival({ input, samples }: Arrival) {
+  return {
+    signedInputPx: input.targetPx - input.beforePx,
+    inputMs: input.requestedMs,
+    observedBeforePx: input.beforePx,
+    observedArrivalPx: samples[0].startPx,
+    firstMatchMs: samples[0].startMs,
+    frames: samples.map(sample => ({
+      ...sample,
+      relativeStartMs: sample.startMs - input.requestedMs,
+      relativeEndMs: sample.endMs - input.requestedMs,
+    })),
+  }
+}
