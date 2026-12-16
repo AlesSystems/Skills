@@ -8,7 +8,7 @@ npm ci
 npm run dev
 ```
 
-Open the loopback address that Vite prints. The bundled comparison opens immediately. To reopen a bundle, choose **Open recording** and select its JSON manifest and four JPEGs together. The example bundle is in [public/recordings/room](public/recordings/room). Keep those files together to reopen them later. The viewer reads them without modifying the disk files. The **Recording manifest** link saves a byte-for-byte copy of the active manifest.
+Open the loopback address that Vite prints. The bundled comparison opens immediately. To reopen a bundle, choose **Open recording** and select its JSON manifest and four JPEGs together. The example bundle is in [public/recordings/room](public/recordings/room). Keep those files together to reopen them later. The viewer reads them without modifying the disk files. The **Recording manifest** link saves the original manifest until you apply a manual clock alignment. An edited archive download includes the alignment and its origin.
 
 The built-in recording is served from the same local app, along with its JPEGs. The app needs no Internet connection after dependencies are installed. While the app is open, it also supports selecting files and returning to the already loaded example with the browser network disabled. Launching the app in a new tab requires the local server.
 
@@ -37,19 +37,35 @@ npm test
 
 Set `PLAYWRIGHT_CHROME=1` when testing with an installed Chrome instead of Playwright’s Chromium.
 
+## Check a return
+
+Open **Room example** and choose **Check a return** → **Validation**. Enter a
+section, direction revision, HTML control and visibility threshold in CSS
+pixels, then apply the rule. Mark visibility separately in the first matching
+frame from each direction. Those marks describe the frames. The precise
+arrival and the +1 s and +5 s samples remain unknown for this recording.
+**Exploration** hides the rule verdicts.
+
+To try known outcomes, choose a synthetic Studio Return source. Compare
+**Lingering invitation**, **Corrected return** and **Truncated return**.
+Apply the manual values from the [direction](../docs/examples/studio-return/direction.md)
+or import its [checklist](../docs/examples/studio-return/acceptance.json).
+An incompatible section or revision prevents a verdict. The viewer checks
+visibility only. Review framing, light and keyboard access separately.
+
 ## Export selected evidence
 
 Choose an approach and a time interval in **Evidence selection**. For Room, times are relative to the approach's input request. Only complete capture windows inside the interval are eligible. The signed input is included when its request falls inside that interval. For archives, select a single run. Times are relative to its earliest input or timed capture, and logged capture windows with missing JPEGs are marked as gaps. Untimed runs and archive virtual controller readings remain available for local review.
 
 Select frames individually. Mask private image regions with black rectangles defined as percentages of the frame. Use a verified source excerpt only when it adds evidence, and remove private text from the excerpt before previewing. Check the previewed pixels, JSON and file size before saving. Frames export as re-encoded PNG pixels in the JSON file.
 
-Saving prepares a local file for a separate, manual handoff. Closing the evidence session drops the draft and preview. The recording and previously saved files remain available.
+Saving prepares a local file for a separate, manual handoff. Closing the evidence session drops the draft, preview and imported response. Restarting generates new identifiers. The recording and previously saved files remain available.
 
 ## Import an Astra 6.3 explanation
 
 1. Save the reviewed evidence file and leave its preview open in the viewer.
 2. In a fresh Codex chat, select Astra 6.3 (`gpt-6.3-astra`). Confirm where the file will go and check the destination’s retention terms before attaching evidence. Ask the model to treat the file as evidence and keep uncertain outcomes unknown. Use **Response format** under the preview for the required JSON fields.
-3. Save the response as a JSON file and select it under **Import Astra response**. Review the rationale, confidence, competing explanation and missing evidence for each claim. Open the cited originals to verify support. A matching evidence ID establishes that the preview contained the cited sample.
+3. Save the response as a JSON file and select it under **Import Astra response**. Review the rationale, confidence, competing explanation and missing evidence for each claim. Open the cited originals to verify support. Matching IDs establish which preview and samples a response cites. The model field is a declaration. Verify the model in Codex and check each claim against the supplied evidence.
 
 You can continue replay and measured review while waiting for the response or if Astra is unavailable. Use **Clear Astra response** to cancel a file read or discard an interpretation. Changing the preview or closing the session clears the imported interpretation from the viewer.
 
@@ -86,6 +102,13 @@ manifest with its JPEGs restores it.
 
 Choose **Export offline report** and open the downloaded HTML file in a
 browser. It includes the available JPEGs, six evidence sections, and links to
-frames, run timestamps, and bundled archive logs. The report carries the active
-return review and the latest manual clock alignments. Unknown entries describe
+frames and run timestamps. Built-in archive reports embed their source logs.
+Local imports retain the supplied source labels and frame links. The viewer
+does not read other files from those paths. The report carries the active return review, any accepted
+Astra claims and the latest manual clock alignments. Unknown entries describe
 gaps in the archive, including unsupported timing and unavailable GPU measurements.
+
+**Keep the full report private.** It contains the original JPEGs including
+any metadata, source details, reviewer notes and cited excerpts. Frame masks
+apply only to the separate evidence file. Review every pixel and line of that
+file before sharing it. A text filter cannot identify every sensitive value.
