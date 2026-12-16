@@ -14,7 +14,7 @@ export type ValidationReview = {
 }
 
 const exampleRule: VisibilityRule = {
-  section: 'Dusk', revision: 'Approved direction · 16 December 2026',
+  section: 'Dusk', revision: 'studio-example-v1',
   control: 'Arrange a visit', thresholdPx: 4500,
 }
 
@@ -22,6 +22,8 @@ function exampleEvidence(example: Example): ValidationEvidence {
   const delays = [0, 1000, 5000]
   return {
     source: 'synthetic',
+    control: exampleRule.control,
+    turn: { id: 'example-turn', offsetPx: 4800, visibility: 'visible' },
     forward: {
       layout: 'Desktop example', offsetPx: 4100,
       samples: delays.map(delayMs => ({ delayMs, id: `example-forward-${delayMs}`, visibility: 'hidden' })),
@@ -60,17 +62,15 @@ export function ReturnValidation(props: Props) {
 function ValidationSession({ open, onReviewChange }: Props) {
   const [validating, setValidating] = useState(false)
   const [source, setSource] = useState<Source>('recording')
-  const [section, setSection] = useState('')
-  const [revision, setRevision] = useState('')
-  const [control, setControl] = useState('')
-  const [threshold, setThreshold] = useState('')
+  const [syntheticRule, setSyntheticRule] = useState<VisibilityRule>()
   const [manualRule, setManualRule] = useState<VisibilityRule>()
   const [observations, setObservations] = useState<Record<string, Visibility | undefined>>({})
   const [reviewer, setReviewer] = useState('')
   const [note, setNote] = useState('')
   const [judgments, setJudgments] = useState<HumanJudgment[]>([])
   const synthetic = source !== 'recording'
-  const rule = synthetic ? exampleRule : manualRule
+  const rule = synthetic ? syntheticRule ?? exampleRule : manualRule
+  const rangePx = synthetic ? 5000 : open.recording.rangePx
   const evidence = useMemo(() => source === 'recording'
     ? recordingEvidence(open, observations)
     : exampleEvidence(source), [open, observations, source])
@@ -79,11 +79,11 @@ function ValidationSession({ open, onReviewChange }: Props) {
   useEffect(() => {
     onReviewChange?.(validating && result ? {
       recordingId: open.recording.id,
-      ruleOrigin: synthetic ? 'synthetic-example' : 'manual',
+      ruleOrigin: synthetic && !syntheticRule ? 'synthetic-example' : 'manual',
       humanJudgments: synthetic ? [] : judgments,
       results: result,
     } : undefined)
-  }, [onReviewChange, validating, result, open.recording.id, synthetic, judgments])
+  }, [onReviewChange, validating, result, open.recording.id, synthetic, syntheticRule, judgments])
 
   return <section className="return-validation" aria-labelledby="return-validation-heading">
     <div className="validation-heading">
@@ -107,27 +107,35 @@ function ValidationSession({ open, onReviewChange }: Props) {
     </label>}
     {synthetic && <p>Synthetic Tide Court example · 82% → 96% → 82% in a 5,000 CSS px section.
       {source === 'truncated' && ' The return capture ends after 0.85 s.'}</p>}
-    {validating && !synthetic && <>
-      <form className="validation-fields" onSubmit={event => {
+    {synthetic && <p>Turn · 96% · 4,800 CSS px · invitation visible</p>}
+    {validating && <>
+      <form key={synthetic ? 'synthetic' : 'recording'} className="validation-fields" onSubmit={event => {
         event.preventDefault()
-        if (!section.trim() || !revision.trim() || !control.trim() || !threshold
-          || Number(threshold) < 0 || Number(threshold) > open.recording.rangePx) return
-        if (manualRule?.control !== control.trim()) setObservations({})
-        setManualRule({
-          section: section.trim(), revision: revision.trim(),
-          control: control.trim(), thresholdPx: Number(threshold),
-        })
+        const fields = new FormData(event.currentTarget)
+        const section = String(fields.get('section')).trim()
+        const revision = String(fields.get('revision')).trim()
+        const control = String(fields.get('control')).trim()
+        const threshold = fields.get('threshold')
+        const thresholdPx = Number(threshold)
+        if (!section || !revision || !control || !threshold
+          || !Number.isFinite(thresholdPx) || thresholdPx < 0 || thresholdPx > rangePx) return
+        const nextRule = { section, revision, control, thresholdPx }
+        if (synthetic) setSyntheticRule(nextRule)
+        else {
+          if (manualRule?.control !== control) setObservations({})
+          setManualRule(nextRule)
+        }
       }}>
-        <label>Section<input required value={section} onChange={event => setSection(event.target.value)} /></label>
-        <label>Direction revision<input required value={revision} onChange={event => setRevision(event.target.value)} /></label>
-        <label>Control<input required value={control} onChange={event => setControl(event.target.value)} /></label>
+        <label>Section<input required name="section" defaultValue={rule?.section} /></label>
+        <label>Direction revision<input required name="revision" defaultValue={rule?.revision} /></label>
+        <label>Control<input required name="control" defaultValue={rule?.control} /></label>
         <label>Visible at or above (CSS px)
-          <input required type="number" min="0" max={open.recording.rangePx} step="any"
-            value={threshold} onChange={event => setThreshold(event.target.value)} />
+          <input required name="threshold" type="number" min="0" max={rangePx} step="any"
+            defaultValue={rule?.thresholdPx} />
         </label>
         <button className="secondary" type="submit">Apply rule</button>
       </form>
-      {manualRule && <>
+      {!synthetic && manualRule && <>
         <p>Mark {manualRule.control} in each first matching frame. The archive leaves the +1 s and +5 s
           states unknown because it does not establish those capture times after arrival.</p>
         <div className="validation-fields">

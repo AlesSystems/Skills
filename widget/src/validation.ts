@@ -11,6 +11,8 @@ type ValidationStop = { layout: string; offsetPx: number; samples: readonly Vali
 
 export type ValidationEvidence = {
   source: 'recording' | 'synthetic'
+  control?: string
+  turn?: { id: string; offsetPx: number; visibility: Visibility }
   forward: ValidationStop
   reverse: ValidationStop
 }
@@ -29,12 +31,14 @@ export function validateVisibility(rule: VisibilityRule, evidence: ValidationEvi
   return {
     source: evidence.source,
     rule,
+    observedControl: evidence.control ?? rule.control,
+    turn: evidence.turn,
     comparable,
     rows: [0, 1000, 5000].map(delayMs => {
       const first = forward.samples.find(sample => sample.delayMs === delayMs)
       const returned = reverse.samples.find(sample => sample.delayMs === delayMs)
       let verdict: Verdict = 'unknown'
-      if (comparable) {
+      if (comparable && (!evidence.control || evidence.control === rule.control)) {
         const states = [first?.visibility, returned?.visibility]
         if (states.some(state => state !== undefined && state !== expected)) verdict = 'fail'
         else if (states.every(state => state === expected)) verdict = 'pass'
