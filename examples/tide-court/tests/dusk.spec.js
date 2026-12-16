@@ -135,3 +135,21 @@ test("the explicit persistent fault retains late dusk and the invitation on retu
   await expect(invite).toBeVisible();
   expect(await lighting(82)).toEqual(late);
 });
+
+test("dusk links and captions clear controls in a short landscape viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 375 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const [progress, selector] of [[64, "#drawing-caption"], [82, "#dusk-caption"], [96, "#arrange-visit"]]) {
+    await scrollTo(page, progress);
+    const overlay = page.locator(selector);
+    await expect(overlay).toBeInViewport();
+    const [content, controls] = await Promise.all([
+      overlay.boundingBox(),
+      page.locator(".controls").boundingBox(),
+    ]);
+    expect(content.y + content.height).toBeLessThan(controls.y);
+  }
+  await page.getByRole("link", { name: "Arrange a visit" }).click();
+  await expect(page.locator("#visit")).toBeFocused();
+});

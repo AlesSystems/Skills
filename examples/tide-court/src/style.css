@@ -1,5 +1,7 @@
 :root {
   --progress: 32;
+  --controls-bottom: max(5vh, env(safe-area-inset-bottom));
+  --chapter-clearance: calc(var(--controls-bottom) + 56px);
   --gutter: clamp(24px, 4.1vw, 88px);
   --serif: "Baskerville", "Times New Roman", serif;
   font: 15px/1.35 "Helvetica Neue", Arial, sans-serif;
@@ -75,7 +77,7 @@ h1 span, .eyebrow {
 }
 h1 span { gap: 15px; margin: 0 0 20px .55em; }
 h1 i { width: 44px; height: 1px; background: currentColor; }
-.controls { bottom: max(5vh, env(safe-area-inset-bottom)); gap: 12px; }
+.controls { bottom: var(--controls-bottom); gap: 12px; }
 #scroll-cue { gap: 16px; }
 #scroll-cue svg { width: 44px; border: 1px solid #fff9; padding: 11px; border-radius: 50%; }
 .at-end #scroll-cue svg { transform: rotate(180deg); }
@@ -123,14 +125,14 @@ h1 i { width: 44px; height: 1px; background: currentColor; }
   left: var(--gutter);
 }
 .chapter-caption {
-  bottom: 32%;
+  bottom: max(32%, var(--chapter-clearance));
   font: normal clamp(30px, 4vw, 64px)/1 var(--serif);
   text-shadow: 0 1px 14px #131723;
 }
-#arrange-visit { bottom: 14%; background: #19171bd9; }
+#arrange-visit { bottom: max(14%, var(--chapter-clearance)); background: #19171bd9; }
 #arrange-visit:hover { background: #fffcf2; }
 @media (max-width: 700px) {
-  .chapter-caption { bottom: 12%; }
-  #arrange-visit { bottom: 12%; }
+  .chapter-caption { bottom: max(12%, var(--chapter-clearance)); }
+  #arrange-visit { bottom: max(12%, var(--chapter-clearance)); }
   #retry { left: auto; right: 0; }
 }
