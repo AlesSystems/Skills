@@ -36,7 +36,7 @@ function exampleEvidence(example: Example): ValidationEvidence {
   }
 }
 
-function recordingEvidence(open: OpenRecording, observations: Record<string, Visibility>): ValidationEvidence {
+function recordingEvidence(open: OpenRecording, observations: Record<string, Visibility | undefined>): ValidationEvidence {
   const { recording } = open
   function stop(direction: 'forward' | 'reverse') {
     const { samples } = recording.arrivals.find(arrival => arrival.direction === direction)!
@@ -65,7 +65,7 @@ function ValidationSession({ open, onReviewChange }: Props) {
   const [control, setControl] = useState('')
   const [threshold, setThreshold] = useState('')
   const [manualRule, setManualRule] = useState<VisibilityRule>()
-  const [observations, setObservations] = useState<Record<string, Visibility>>({})
+  const [observations, setObservations] = useState<Record<string, Visibility | undefined>>({})
   const [reviewer, setReviewer] = useState('')
   const [note, setNote] = useState('')
   const [judgments, setJudgments] = useState<HumanJudgment[]>([])
@@ -134,9 +134,10 @@ function ValidationSession({ open, onReviewChange }: Props) {
           {(['forward', 'reverse'] as const).map(direction => {
             const sample = evidence[direction].samples[0]
             return <label key={direction}>{direction === 'forward' ? 'Forward' : 'Return'} visibility
-              <select value={observations[sample.id] ?? ''} onChange={event => setObservations(previous => ({
-                ...previous, [sample.id]: event.currentTarget.value as Visibility || undefined,
-              } as Record<string, Visibility>))}>
+              <select value={observations[sample.id] ?? ''} onChange={event => {
+                const visibility = event.currentTarget.value as Visibility | ''
+                setObservations(previous => ({ ...previous, [sample.id]: visibility || undefined }))
+              }}>
                 <option value="">Unobserved</option><option value="visible">Visible</option><option value="hidden">Hidden</option>
               </select>
             </label>
