@@ -85,3 +85,22 @@ test('links review marks to recording frames and preserves unknown hold timing',
   await page.getByRole('row', { name: /^Arrival/ }).getByRole('link', { name: 'back', exact: true }).click()
   await expect(page).toHaveURL(/#frame-back$/)
 })
+
+test('attributes imported checklist results and separates synthetic evidence', async ({ page }, testInfo) => {
+  await page.goto('/')
+  const panel = page.getByRole('region', { name: 'Return validation' })
+  await panel.getByRole('button', { name: 'Validation', exact: true }).click()
+  await panel.getByLabel('Evidence source').selectOption('lingering')
+  await panel.getByLabel('Acceptance checklist').setInputFiles('../docs/examples/studio-return/acceptance.json')
+  await expect(panel.getByText('Imported checklist', { exact: true })).toBeVisible()
+
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export offline report' }).click()
+  const reportPath = testInfo.outputPath('checklist.html')
+  await (await download).saveAs(reportPath)
+  await page.goto(pathToFileURL(reportPath).href)
+  await expect(page.getByText('Imported checklist', { exact: false })).toBeVisible()
+  await expect(page.getByText('acceptance.json', { exact: false })).toBeVisible()
+  await expect(page.getByText('Synthetic example evidence', { exact: false })).toBeVisible()
+  await expect(page.getByRole('row', { name: /^Arrival/ }).getByRole('link')).toHaveCount(0)
+})
