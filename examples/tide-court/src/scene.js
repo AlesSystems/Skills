@@ -57,6 +57,7 @@ function buildCourt(scene) {
   block(bronze, -.15, 3.085, 1.29, 6.4, .022, .08)
   for (let x = -3; x <= 2.95; x += .46) block(copper, x, 2.89, .64, .02, .02, 1.28)
   block(copper, -.69, 1.45, .012, .075, 2.9, .042)
+  block(copper, -.644, 1.115, -.895, .04, .046, 1.80).rotation.x = -.105
   block(bronze, 1.61, 1.45, .01, .04, 2.9, .04)
   block(bronze, -.655, 1.45, -1.79, .036, 2.9, .06)
   block(bronze, 1.595, 1.45, -1.79, .036, 2.9, .06)
