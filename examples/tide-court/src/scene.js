@@ -3,7 +3,7 @@ import { olive } from './olive.js'
 import { studioLight } from './light.js'
 import { grain, plan, seascape } from './surfaces.js'
 
-function buildCourt(scene) {
+function buildCourt(scene, twilight, duskMap) {
   const box = new T.BoxGeometry()
   const lime = grain(), oak = grain(true)
   function material(color, map = null) {
@@ -39,6 +39,15 @@ function buildCourt(scene) {
 
   const view = mesh(new T.PlaneGeometry(60, 20), new T.MeshBasicMaterial({ map: seascape() }), 0, 1.65, -23)
   view.castShadow = false
+  view.material.onBeforeCompile = shader => {
+    shader.uniforms.twilight = twilight
+    shader.uniforms.duskMap = { value: duskMap }
+    shader.fragmentShader = 'uniform sampler2D duskMap; uniform float twilight;\n' +
+      shader.fragmentShader.replace('#include <map_fragment>', `
+        #include <map_fragment>
+        diffuseColor.rgb = mix(diffuseColor.rgb, texture2D(duskMap, vMapUv).rgb, twilight);
+      `)
+  }
   // Recessed portal. The front plane is z = 0, the inside edge is 1.8 m beyond it.
   block(plaster, -3.33, 2.8, -.9, 5.34, 5.6, 1.8)
   block(plaster, 3.8, 2.8, -.9, 4.4, 5.6, 1.8)
@@ -89,8 +98,8 @@ function buildCourt(scene) {
     block(timber, x, .22, -4.28, .105, .076, .72)
   }
   block(timber, .18, .275, -4.28, 2, .08, .075)
-  block(paper, .005, .849, -4.26, .745, .005, .522).rotation.y = -.13
-  const sheet = mesh(new T.PlaneGeometry(.727, .51), material(0xffffff, plan()), -.028, .854, -4.23)
+  block(paper, -.031, .849, -4.26, .685, .005, .508).rotation.y = -.13
+  const sheet = mesh(new T.PlaneGeometry(.667, .496), material(0xffffff, plan()), -.059, .854, -4.23)
   sheet.rotation.set(-Math.PI / 2, 0, .075)
   sheet.castShadow = false
   for (const [x, z] of [[.74, -3.97], [.88, -4.04]]) {
@@ -100,13 +109,25 @@ function buildCourt(scene) {
   block(end, -.12, .865, -4.04, .36, .012, .014).rotation.y = .36
   // Articulated task lamp.
   const enamel = material(0xb64520)
-  rod(metal, [-.78, .846, -4.38], [-.78, .882, -4.38], .153)
-  rod(metal, [-.78, .88, -4.38], [-.95, 1.35, -4.38], .018)
-  rod(metal, [-.73, .88, -4.38], [-.9, 1.35, -4.38], .012)
-  rod(metal, [-1.03, 1.31, -4.38], [-.46, 1.57, -4.38], .016)
-  rod(bronze, [-.46, 1.57, -4.38], [-.41, 1.49, -4.38], .035)
-  mesh(new T.CylinderGeometry(.065, .18, .17, 40), enamel, -.39, 1.45, -4.38).rotation.z = .48
-  rod(enamel, [-.94, 1.35, -4.415], [-.94, 1.35, -4.345], .038)
+  const rim = new T.MeshBasicMaterial({ color: 0x6a2711 })
+  rod(metal, [-.64, .846, -4.38], [-.64, .882, -4.38], .153)
+  rod(metal, [-.64, .88, -4.38], [-.78, 1.35, -4.38], .018)
+  rod(metal, [-.59, .88, -4.38], [-.73, 1.35, -4.38], .012)
+  rod(metal, [-.86, 1.31, -4.38], [-.389, 1.57, -4.38], .016)
+  rod(bronze, [-.389, 1.57, -4.38], [-.339, 1.49, -4.38], .035)
+  const shade = mesh(new T.CylinderGeometry(.065, .18, .17, 40), enamel, -.319, 1.45, -4.38)
+  shade.rotation.set(.48, 0, .48)
+  const lip = mesh(new T.CylinderGeometry(.183, .181, .014, 40), rim, -.279, 1.378, -4.415)
+  lip.rotation.copy(shade.rotation)
+  rod(enamel, [-.77, 1.35, -4.415], [-.77, 1.35, -4.345], .038)
+  const lens = new T.MeshBasicMaterial({ color: 0x44291d })
+  const diffuser = mesh(new T.CylinderGeometry(.17, .17, .008, 40), lens, -.279, 1.37, -4.419)
+  diffuser.rotation.copy(shade.rotation)
+  diffuser.castShadow = false
+  const lamp = new T.SpotLight(0xffbf78, 0, 3, .64, .77, 2)
+  lamp.position.set(-.29, 1.354, -4.38)
+  lamp.target.position.set(.03, .85, -4.24)
+  scene.add(lamp, lamp.target)
   // Drawing stool.
   rod(timber, [1.32, .47, -3.37], [1.32, .535, -3.37], .235)
   for (let i = 0; i < 3; i++) {
@@ -115,18 +136,26 @@ function buildCourt(scene) {
     rod(end, leg(.217, 0), leg(.14, .47), .026)
   }
   olive(scene, mesh, material, rod)
-  return scene
+  return { lamp, lens, rim }
 }
 
-export function createScene(canvas) {
+export function createScene(canvas, { measurePose = false } = {}) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false })
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFShadowMap
   renderer.shadowMap.autoUpdate = false
   renderer.shadowMap.needsUpdate = true
-  const scene = buildCourt(new T.Scene())
+  const twilight = { value: 0 }
+  const duskMap = seascape(true)
+  const scene = new T.Scene()
+  const { lamp, lens, rim } = buildCourt(scene, twilight, duskMap)
   scene.background = new T.Color(0xdce9ea)
-  scene.add(new T.HemisphereLight(0xfff9ef, 0xf6d8bc, 1.28))
+  const sky = new T.HemisphereLight(0xfff9ef, 0xf6d8bc, 1.28)
+  scene.add(sky)
+  const daySky = sky.color.clone(), nightSky = new T.Color(0x9caee3)
+  const dayGround = sky.groundColor.clone(), nightGround = new T.Color(0x7d738a)
+  const dimRim = rim.color.clone(), litRim = new T.Color(0xf39850)
+  const dimDiffuser = lens.color.clone(), litDiffuser = new T.Color(0xffe6bc)
   const sun = new T.DirectionalLight(0xffedcd, 3.25)
   sun.position.set(4.6, 9, -6.5)
   sun.target.position.set(0, 0, -3.5)
@@ -139,7 +168,7 @@ export function createScene(canvas) {
   scene.add(sun, sun.target)
   const camera = new T.PerspectiveCamera(42, 1, .025, 55)
   let width, height
-  function render(progress) {
+  function render(progress, lightingProgress = progress) {
     if (canvas.clientWidth !== width || canvas.clientHeight !== height) {
       width = canvas.clientWidth
       height = canvas.clientHeight
@@ -147,20 +176,44 @@ export function createScene(canvas) {
       renderer.setSize(width, height, false)
       camera.aspect = width / height
     }
-    const lens = 42 + (1 - T.MathUtils.smoothstep(progress, 32, 36)) * 1.5
-    camera.fov = lens
+    const interior = T.MathUtils.smoothstep(progress, 46, 76)
+    const entrance = Math.min(progress, 46)
+    camera.fov = 42 + (1 - T.MathUtils.smoothstep(entrance, 32, 36)) * 1.5 - 2 * interior
     camera.updateProjectionMatrix()
     // 40% is the exterior plane at z=0. Both aspect ratios use the same
     // axial path. A lateral shift keeps the inner edge beside the drawing.
     const narrow = T.MathUtils.smoothstep(1.4 - camera.aspect, 0, .94)
-    const approach = T.MathUtils.smoothstep(40 - progress, 0, 8)
-    const passage = T.MathUtils.smoothstep(progress, 40, 46)
-    const z = .44 * (40 - progress) + approach * 1.8 + .78 * passage
+    const approach = T.MathUtils.smoothstep(40 - entrance, 0, 8)
+    const passage = T.MathUtils.smoothstep(entrance, 40, 46)
+    const z = .44 * (40 - entrance) + approach * 1.8 + .78 * passage
     const x = T.MathUtils.lerp(-.23 + approach * .45, -.562 + approach * .185, narrow) + passage * .34
-    camera.position.set(x, 1.56, z)
+    camera.position.set(
+      T.MathUtils.lerp(x, T.MathUtils.lerp(.46, -.19, narrow), interior),
+      T.MathUtils.lerp(1.56, T.MathUtils.lerp(1.65, 1.56, narrow), interior),
+      T.MathUtils.lerp(z, T.MathUtils.lerp(-2.51, -1.94, narrow), interior)
+    )
     const yaw = T.MathUtils.lerp(.02 - approach * .21, .095 - approach * .07, narrow)
-    camera.rotation.set(-.106 + .1 * approach - .061 * passage, -yaw, 0, 'YXZ')
+    camera.rotation.set(
+      T.MathUtils.lerp(-.106 + .1 * approach - .061 * passage, T.MathUtils.lerp(-.194, -.14, narrow), interior),
+      T.MathUtils.lerp(-yaw, T.MathUtils.lerp(.16, -.032, narrow), interior), 0, 'YXZ'
+    )
+    const dusk = T.MathUtils.smoothstep(lightingProgress, 76, 100)
+    twilight.value = dusk
+    sky.color.copy(daySky).lerp(nightSky, dusk)
+    sky.groundColor.copy(dayGround).lerp(nightGround, dusk)
+    sky.intensity = T.MathUtils.lerp(1.28, .34, dusk)
+    sun.intensity = T.MathUtils.lerp(3.25, .085, dusk)
+    const glow = T.MathUtils.smoothstep(lightingProgress, 80, 97)
+    lamp.intensity = glow * 2.25
+    lens.color.copy(dimDiffuser).lerp(litDiffuser, glow)
+    rim.color.copy(dimRim).lerp(litRim, glow)
     renderer.render(scene, camera)
+    if (measurePose) {
+      window.dispatchEvent(new CustomEvent('tide-pose', { detail: {
+        progress, world: camera.matrixWorld.toArray(), projection: camera.projectionMatrix.toArray(),
+        lampIntensity: lamp.intensity, skyMix: twilight.value,
+      } }))
+    }
   }
   function dispose() {
     const resources = new Set()
@@ -172,6 +225,7 @@ export function createScene(canvas) {
       resources.add(obj.material)
     })
     for (const resource of resources) resource.dispose()
+    duskMap.dispose()
     sun.shadow.dispose()
     renderer.dispose()
   }

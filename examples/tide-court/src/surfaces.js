@@ -71,21 +71,34 @@ export function plan() {
 }
 
 // A painted distant horizon behind the window. All nearby geometry has real depth.
-export function seascape() {
+export function seascape(dusk = false) {
   return paint(3072, 1024, (ctx, random) => {
     const horizon = 520
     const sky = ctx.createLinearGradient(0, 0, 0, 1024)
-    for (const [stop, color] of [[0, '#77adca'], [.3, '#b8d7e3'], [.506, '#fff2d6'], [.508, '#719aa7'], [.64, '#80b1b8'], [1, '#376d7f']]) {
+    const daylight = [[0, '#77adca'], [.3, '#b8d7e3'], [.506, '#fff2d6'], [.508, '#719aa7'], [.64, '#80b1b8'], [1, '#376d7f']]
+    const twilight = [[0, '#142851'], [.42, '#35558a'], [.484, '#7478a1'], [.506, '#d5a28a'], [.508, '#344562'], [.64, '#293e62'], [1, '#1d2c49']]
+    for (const [stop, color] of dusk ? twilight : daylight) {
       sky.addColorStop(stop, color)
     }
     ctx.fillStyle = sky
     ctx.fillRect(0, 0, 3072, 1024)
+    if (dusk) {
+      ctx.save()
+      ctx.translate(1554, 516)
+      ctx.scale(3.1, 1)
+      const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 42)
+      glow.addColorStop(0, '#ffb779ba')
+      glow.addColorStop(1, '#ffb77900')
+      ctx.fillStyle = glow
+      ctx.fillRect(-42, -42, 84, 46)
+      ctx.restore()
+    }
     for (let i = 0; i < 38000; i++) {
       const y = random() ** 2 * 504, x = random() * 3072
-      ctx.fillStyle = random() > .5 ? '#f5ffff29' : '#08637520'
+      ctx.fillStyle = random() > .5 ? (dusk ? '#d5cbf41a' : '#f5ffff29') : '#08637520'
       ctx.fillRect(x, horizon + y, random() * (5 + y * .095), .6 + y * .004)
       if (Math.abs(x - 1830) < random() ** 4 * (230 + y)) {
-        ctx.fillStyle = '#fffae5be'
+        ctx.fillStyle = dusk ? '#f6bc923a' : '#fffae5be'
         ctx.fillRect(x, horizon + y, 1 + random() * 9, 1.25)
       }
     }
@@ -101,7 +114,7 @@ export function seascape() {
         ctx.lineTo(x, base - height * scale)
       }
       ctx.lineTo(edge + direction * 2300, base + 14)
-      ctx.fillStyle = color
+      ctx.fillStyle = dusk ? ({ '#adbec1': '#727491', '#819ba3': '#565a79', '#546f71': '#353d54', '#8a9d9a': '#535671', '#516e6e': '#363c55' })[color] : color
       ctx.fill()
     }
     cape(1890, 522, .68, -1, '#adbec1')

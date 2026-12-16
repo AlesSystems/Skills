@@ -132,11 +132,11 @@ test("the entrance controls move the same native scroll position", async ({ page
   await expect(page.locator("#progress")).toHaveText("36%");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(400);
 
-  const rail = page.getByRole("slider", { name: "Entrance position" });
+  const rail = page.getByRole("slider", { name: "Journey position" });
   await rail.focus();
   await page.keyboard.press("End");
-  await expect(page.locator("#progress")).toHaveText("46%");
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(1400);
+  await expect(page.locator("#progress")).toHaveText("100%");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(6800);
 
   await page.getByRole("button", { name: "Return to start" }).click();
   await expect(page.locator("#progress")).toHaveText("32%");

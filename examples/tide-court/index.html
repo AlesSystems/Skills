@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#39352c">
-  <title>Court · Tide Court Studio</title>
+  <title>Tide Court Studio</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
   <main>
-    <section id="journey" aria-label="Studio entrance">
+    <section id="journey" aria-label="Studio journey">
       <div class="stage">
         <picture>
           <source media="(max-aspect-ratio: 4/5)" srcset="/entrance-portrait.jpg">
@@ -31,6 +31,9 @@
           </nav>
         </header>
         <h1 id="title"><span>02 <i></i> Entrance</span>Court</h1>
+        <p id="drawing-caption" class="chapter-caption" hidden>The drawing table</p>
+        <p id="dusk-caption" class="chapter-caption" hidden>At dusk</p>
+        <a id="arrange-visit" class="visit" href="#visit" hidden>Arrange a visit <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
         <div class="controls">
           <button id="scroll-cue">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
@@ -38,7 +41,7 @@
           </button>
           <button id="retry" hidden>Retry 3D</button>
           <label class="meter">
-            <input id="rail" type="range" min="32" max="46" value="32" step=".01" aria-label="Entrance position">
+            <input id="rail" type="range" min="32" max="100" value="32" step=".01" aria-label="Journey position">
             <output id="progress" for="rail" aria-live="off">32%</output>
           </label>
         </div>
@@ -48,13 +51,13 @@
     <section class="details" aria-labelledby="project">
       <div>
         <p class="eyebrow">Tide Court Studio &nbsp; / &nbsp; 02</p>
-        <h2 tabindex="-1" id="project">The entrance court</h2>
-        <p>Follow the copper edge through the shaded passage. Beyond it, the drawing table faces the water. Scroll back to retrace the crossing.</p>
+        <h2 tabindex="-1" id="project">The court and drawing room</h2>
+        <p>Follow the copper edge through the shaded passage to the drawing table. When the coast turns blue, the task lamp lights the plan.</p>
         <a href="#journey">Return to the entrance ↑</a>
       </div>
       <div>
         <h2 tabindex="-1" id="visit">Visit the studio</h2>
-        <p>Tide Court is a fictional architecture studio. This entrance study has no physical visiting address.</p>
+        <p>Tide Court is a fictional architecture studio. This studio study has no physical visiting address.</p>
         <a href="#project">Project details ↑</a>
       </div>
     </section>

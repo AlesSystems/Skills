@@ -14,7 +14,7 @@ button { padding: 0; background: none; border: 0; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
 [hidden] { display: none !important; }
 .sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-#journey { height: calc(100dvh + 1400px); }
+#journey { height: calc(100dvh + 6800px); }
 .stage { position: sticky; top: 0; height: 100dvh; isolation: isolate; overflow: hidden; }
 .stage :is(img, canvas), .stage::before {
   position: absolute;
@@ -116,4 +116,21 @@ h1 i { width: 44px; height: 1px; background: currentColor; }
   h1 { top: 75%; text-shadow: 0 1px 14px #20150f80; font-size: 23vw; }
   h1 span { font-size: 9px; margin-bottom: 12px; gap: 10px; }
   .details { grid-template-columns: 1fr; gap: 14vh; }
+}
+
+.chapter-caption, #arrange-visit {
+  position: absolute;
+  left: var(--gutter);
+}
+.chapter-caption {
+  bottom: 32%;
+  font: normal clamp(30px, 4vw, 64px)/1 var(--serif);
+  text-shadow: 0 1px 14px #131723;
+}
+#arrange-visit { bottom: 14%; background: #19171bd9; }
+#arrange-visit:hover { background: #fffcf2; }
+@media (max-width: 700px) {
+  .chapter-caption { bottom: 12%; }
+  #arrange-visit { bottom: 12%; }
+  #retry { left: auto; right: 0; }
 }

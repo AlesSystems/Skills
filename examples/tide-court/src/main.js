@@ -6,6 +6,20 @@ const portrait = still.parentElement.querySelector("source");
 const stillDescription = document.querySelector("#still-description");
 stillDescription.textContent = still.alt;
 const title = document.querySelector("#title");
+const drawingCaption = document.querySelector("#drawing-caption");
+const duskCaption = document.querySelector("#dusk-caption");
+const invite = document.querySelector("#arrange-visit");
+const visit = document.querySelector("nav .visit");
+const params = new URLSearchParams(location.search);
+const persistentFault = params.get("fault") === "persistent";
+const measurePose = params.get("measure") === "pose";
+let reachedLateDusk = false;
+let currentStill = "entrance";
+const stills = {
+  entrance: still.alt,
+  interior: "The sunlit drawing table and its task lamp face the coast.",
+  dusk: "At dusk, the task lamp lights the drawing against the blue coastal horizon.",
+};
 const progressOutput = document.querySelector("#progress");
 const rail = document.querySelector("#rail");
 const start = Number(rail.min);
@@ -45,6 +59,16 @@ function syncFallback() {
   retry.textContent = sceneFailed ? "Retry 3D" : "Retry still";
 }
 
+function selectStill(chapter) {
+  if (currentStill === chapter) return;
+  currentStill = chapter;
+  stillFailed = false;
+  stillDescription.textContent = still.alt = stills[chapter];
+  portrait.srcset = `/${chapter}-portrait.jpg`;
+  still.src = `/${chapter}.jpg`;
+  syncFallback();
+}
+
 function retryStill() {
   // Update both picture candidates so a retry uses the current layout.
   stillRetry++;
@@ -59,6 +83,7 @@ function stopScene() {
   attempt++;
   scene?.dispose();
   scene = undefined;
+  update();
   syncFallback();
 }
 
@@ -66,21 +91,29 @@ function showFailure() {
   sceneFailed = true;
   stopScene();
   status.textContent = stillFailed
-    ? "The 3D entrance and still image are unavailable."
-    : "The 3D entrance is unavailable. The still and navigation are available.";
+    ? "The 3D scene and still image are unavailable."
+    : "The 3D scene is unavailable. The still and navigation are available.";
 }
 
 function update() {
   const progress = readProgress();
+  if (persistentFault && progress >= 96) reachedLateDusk = true;
+  const lightingProgress = reachedLateDusk ? Math.max(progress, 96) : progress;
+  const showInvite = progress >= 90 || reachedLateDusk;
+  if (!showInvite && document.activeElement === invite) visit.focus({ preventScroll: true });
+  invite.hidden = !showInvite;
+  drawingCaption.hidden = progress < 54 || progress >= 76;
+  duskCaption.hidden = progress < 76 || showInvite;
+  if (!scene) selectStill(lightingProgress >= 76 ? "dusk" : progress >= 46 ? "interior" : "entrance");
   document.documentElement.style.setProperty("--progress", progress);
   document.documentElement.classList.toggle("at-end", progress === end);
   title.hidden = progress >= 36;
   progressOutput.value = `${Math.floor(progress)}%`;
   rail.value = progress;
-  cueLabel.textContent = progress === end ? "Return to start" : "Scroll to enter";
+  cueLabel.textContent = progress === end ? "Return to start" : progress < 46 ? "Scroll to enter" : "Continue";
 
   try {
-    scene?.render(progress);
+    scene?.render(progress, lightingProgress);
   } catch {
     showFailure();
   }
@@ -114,7 +147,7 @@ async function startScene() {
     contextLost = false;
   }
 
-  status.textContent = "Loading the 3D entrance.";
+  status.textContent = "Loading the 3D scene.";
   const currentAttempt = attempt;
   try {
     let createScene;
@@ -126,10 +159,11 @@ async function startScene() {
     }
     if (currentAttempt !== attempt) return;
     canvas.hidden = false;
-    scene = createScene(canvas);
-    scene.render(readProgress());
+    scene = createScene(canvas, { measurePose });
+    update();
+    if (!scene) return;
     syncFallback();
-    status.textContent = "The 3D entrance is available.";
+    status.textContent = "The 3D scene is available.";
   } catch {
     if (currentAttempt === attempt) showFailure();
   }
@@ -140,7 +174,7 @@ addEventListener("resize", scheduleUpdate);
 rail.addEventListener("input", () => goTo(rail.valueAsNumber));
 cue.addEventListener("click", () => {
   const progress = readProgress();
-  goTo([36, 40, 44, end].find((stop) => stop > progress) ?? start);
+  goTo([36, 40, 44, 54, 64, 76, 82, 90, end].find((stop) => stop > progress) ?? start);
 });
 
 function onContextLost(event) {
