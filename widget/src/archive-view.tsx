@@ -16,7 +16,7 @@ function ArchiveFrame({ frame, run, media, alignments }: {
   const virtual = frame.virtual
   return <figure className="archive-frame">
     {media ? <img src={media} alt={frame.id} /> : <div className="archive-gap">
-      <strong>Frame unavailable</strong><p>{frame.gap}</p>
+      <strong>Frame unavailable</strong><p>{frame.gap ?? `JPEG ${frame.file} was not selected.`}</p>
     </div>}
     <figcaption>
       <h3>{frame.id}</h3>

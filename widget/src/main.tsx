@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { closeRecording, isArchive, openJourney, type OpenArchive, type OpenRecording } from './local'
 import { formatNumber } from './format'
@@ -37,11 +37,11 @@ function App() {
   useEffect(() => { void load() }, [])
   useEffect(() => () => { if (opened) closeRecording(opened) }, [opened])
 
-  const archive = opened && isArchive(opened) && { ...opened,
+  const archive = useMemo(() => opened && isArchive(opened) && { ...opened,
     recording: edit?.manifest === opened.manifest
       ? { ...opened.recording, alignments: edit.alignments }
       : opened.recording,
-  }
+  }, [opened, edit])
 
   return <>
     <header className="top">

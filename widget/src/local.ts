@@ -52,7 +52,11 @@ export async function openJourney(files?: File[], example: 'room' | 'atmos' | 'i
   const frames = recording.version === 1
     ? recording.arrivals.flatMap(({ samples }) => samples)
     : recording.runs.flatMap(({ frames }) => frames)
-  const sources = await Promise.all(frames.flatMap(frame => frame.file ? [{ id: frame.id, file: frame.file }] : []).map(async frame => {
+  const mediaFiles = frames.flatMap(({ id, file }) => {
+    if (!file || (recording.version === 2 && local && !byName.has(file))) return []
+    return [{ id, file }]
+  })
+  const sources = await Promise.all(mediaFiles.map(async frame => {
     const file = await get(frame.file)
     const header = new Uint8Array(await file.slice(0, 3).arrayBuffer())
     if (header[0] !== 255 || header[1] !== 216 || header[2] !== 255) {
