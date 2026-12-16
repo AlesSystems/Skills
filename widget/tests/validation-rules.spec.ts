@@ -23,3 +23,24 @@ test('flags a persistent invitation at all three monitored delays', () => {
     [0, 'fail', 'return-0'], [1000, 'fail', 'return-1000'], [5000, 'fail', 'return-5000'],
   ])
 })
+
+test('rejects offset, layout and threshold mismatches', () => {
+  const cases: Array<[typeof rule, typeof evidence.reverse]> = [
+    [rule, { ...evidence.reverse, offsetPx: 4101.01 }],
+    [rule, { ...evidence.reverse, layout: 'portrait' }],
+    [{ ...rule, thresholdPx: 4101 }, evidence.reverse],
+  ]
+  for (const [candidate, reverse] of cases) {
+    const result = validateVisibility(candidate, { ...evidence, reverse })
+    expect(result.comparable).toBe(false)
+    expect(result.rows.map(row => row.verdict)).toEqual(['unknown', 'unknown', 'unknown'])
+  }
+})
+
+test('retains a visible violation when later evidence is missing', () => {
+  const { rows } = validateVisibility(rule, {
+    ...evidence,
+    reverse: { ...evidence.reverse, samples: evidence.reverse.samples.slice(0, 1) },
+  })
+  expect(rows.map(row => row.verdict)).toEqual(['fail', 'unknown', 'unknown'])
+})
