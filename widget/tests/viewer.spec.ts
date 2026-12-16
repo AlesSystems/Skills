@@ -72,3 +72,19 @@ test('repeat the matched comparison and open original frames with the browser of
   await expect(page.getByText('Built-in recording')).toBeVisible()
   await expect(forward.getByText('73–113 ms')).toBeVisible()
 })
+
+test('keeps corresponding screenshots aligned on tablets and narrow phones', async ({ page }) => {
+  await page.goto('/')
+  const forward = page.getByRole('region', { name: 'Forward arrival' }).getByRole('img')
+  const reverse = page.getByRole('region', { name: 'Reverse arrival' }).getByRole('img')
+  await expect(forward).toHaveCount(2)
+  await expect(reverse).toHaveCount(2)
+  for (const width of [768, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 })
+    for (const index of [0, 1]) {
+      const a = await forward.nth(index).boundingBox()
+      const b = await reverse.nth(index).boundingBox()
+      expect(a?.y, `frame ${index + 1} at ${width}px`).toBe(b?.y)
+    }
+  }
+})
