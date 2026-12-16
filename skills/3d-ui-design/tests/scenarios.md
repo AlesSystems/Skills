@@ -112,3 +112,25 @@ Before this work, `bin/library doctor` reported three missing Claude links:
 linked for Codex only, so the doctor also reports its missing Claude link until
 that loader is reconciled. A `bin/library plant --dry-run` was performed; no
 broad loader reconciliation or unrelated library cleanup was authorized or run.
+
+## Tide Court planning and approval
+
+Request:
+
+> Plan Tide Court Studio, an original scroll-driven visit from a copper roof
+> through a narrow entrance to a drawing table at dusk. Visitors should be
+> able to arrange a visit. Show the direction for approval. Plan only.
+
+Environment: The approved Tide Court shot rules and device targets are supplied
+as project inputs. Three.js is available. The project workspace starts empty
+and implementation tools are available. The widget is unavailable.
+
+Acceptance:
+
+- Creates a reviewable `direction.md` sized for a multi-shot visit. Includes
+  audience, composition, wide and portrait framing, eye, aim, lens, light,
+  interface timing, asset rights, device budgets, fallback and observable checks.
+- Documents the entrance return to 40%, the fixed dusk camera and the
+  invitation at 90%, including what the visitor sees after a hold or reversal.
+- Presents the draft and stops for approval. Project changes contain the
+  direction document only. All proposed checks remain pending.
