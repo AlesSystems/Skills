@@ -88,10 +88,11 @@ export function readArchive(value: unknown): ArchiveRecording {
   }
   const pairs = new Set<string>()
   for (const { from, to } of recording.alignments) {
-    const pair = `${from}:${to}`
-    if (from === to || !timedClocks.has(from) || !timedClocks.has(to) || pairs.has(pair)) {
-      throw new Error('Manual alignment must identify two distinct timestamped archive clocks and be unique.')
+    const pair = [from, to].sort().join(':')
+    if (from === to || !timedClocks.has(from) || !timedClocks.has(to)) {
+      throw new Error('Manual alignment must identify two distinct timestamped archive clocks.')
     }
+    if (pairs.has(pair)) throw new Error('Manual alignment must be unique for each pair of archive clocks.')
     pairs.add(pair)
   }
   return recording

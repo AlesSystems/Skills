@@ -66,6 +66,12 @@ test('keeps Igloo clocks separate and carries manual alignment into the manifest
   const report = readFileSync((await (await reportDownload).path())!, 'utf8')
   expect(report).toContain('Original source logs were unavailable in this local import.')
   await expect(page.getByText('73,216–73,250 ms', { exact: false })).toBeVisible()
+  const conflicting = JSON.parse(manifest.toString())
+  conflicting.alignments.push({ from: 'igloo-reversal', to: 'igloo-instrumented', offsetMs: 456, origin: 'Contradictory offset' })
+  await page.getByLabel('Open recording').setInputFiles({
+    name: 'conflicting.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(conflicting)),
+  })
+  await expect(page.getByRole('alert')).toContainText('must be unique')
 })
 
 test('keeps the first retained ATMOS image in view and opens it offline beside its gaps', async ({ page }) => {
