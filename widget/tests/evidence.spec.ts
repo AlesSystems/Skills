@@ -109,3 +109,27 @@ test('exports a masked frame and drops clip state when the session closes', asyn
   await expect(panel.getByLabel('Start (ms)')).toHaveValue('0')
   await expect(panel.getByLabel('Include frame 1')).not.toBeChecked()
 })
+
+test('exports a verified excerpt only after the user opts in and edits private text', async ({ context, page }) => {
+  await page.goto('/')
+  const panel = page.getByRole('region', { name: 'Evidence selection' })
+  await expect(panel).toBeVisible()
+  await context.setOffline(true)
+  await panel.getByLabel('Include a verified source excerpt').check()
+  const excerpt = panel.getByLabel('Source excerpt text')
+  await excerpt.fill('progress = target; // PRIVATE_SOURCE_MARKER')
+  await excerpt.fill('progress = target;')
+  await panel.getByRole('button', { name: 'Preview export' }).click()
+  const download = page.waitForEvent('download')
+  await panel.getByRole('link', { name: 'Save evidence file' }).click()
+  const bytes = await readFile(await (await download).path())
+  expect(bytes.toString()).toBe(await panel.getByRole('code').textContent())
+  expect(bytes.toString()).not.toContain('PRIVATE_SOURCE_MARKER')
+  expect(JSON.parse(bytes.toString()).sourceExcerpts).toEqual([
+    { id: expect.stringMatching(/^[a-f0-9-]{36}$/), text: 'progress = target;' },
+  ])
+  await panel.getByLabel('Include a verified source excerpt').uncheck()
+  await expect(panel.getByRole('link', { name: 'Save evidence file' })).toHaveCount(0)
+  await panel.getByRole('button', { name: 'Preview export' }).click()
+  expect(JSON.parse((await panel.getByRole('code').textContent())!)).not.toHaveProperty('sourceExcerpts')
+})

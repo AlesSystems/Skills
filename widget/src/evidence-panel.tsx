@@ -38,6 +38,8 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
   const [end, setEnd] = useState('')
   const [preview, setPreview] = useState<Preview>()
   const [download, setDownload] = useState<{ preview: Preview; url: string }>()
+  const [includeExcerpt, setIncludeExcerpt] = useState(false)
+  const [excerpt, setExcerpt] = useState('')
   const [frames, setFrames] = useState<Record<string, Mask[]>>({})
   const [error, setError] = useState('')
   const [preparing, setPreparing] = useState(false)
@@ -66,6 +68,7 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
   const samples = track.samples.filter(({ captureMs }) => inInterval(captureMs.start) && inInterval(captureMs.end))
   const valid = start.trim() !== '' && Number.isFinite(intervalMs.start) && Number.isFinite(intervalMs.end)
     && intervalMs.start <= intervalMs.end && samples.length > 0
+  const validExcerpt = !includeExcerpt || excerpt.trim() !== ''
   const validFrames = samples.every(sample => (frames[sample.localId] ?? []).every(validMask))
 
   useEffect(() => {
@@ -96,6 +99,7 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
         }
       }))
       if (current !== generation.current) return
+      const sourceExcerpts = includeExcerpt ? [{ id: crypto.randomUUID(), text: excerpt }] : undefined
       const text = JSON.stringify({
         version: 1,
         recordingRevision: revision,
@@ -103,6 +107,7 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
         approach: track.approach,
         intervalMs,
         samples: entries,
+        sourceExcerpts,
       }, null, 2)
       setPreview({
         recordingRevision: revision,
@@ -170,11 +175,26 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
         </div>
       })}
     </fieldset>}
+    <fieldset>
+      <legend>Optional source excerpt</legend>
+      <label><input type="checkbox" checked={includeExcerpt} onChange={event => {
+        setIncludeExcerpt(event.currentTarget.checked)
+        setExcerpt('')
+        invalidate()
+      }} /> Include a verified source excerpt</label>
+      {includeExcerpt && <label className="evidence-excerpt">Source excerpt text
+        <span>Paste only the relevant excerpt you verified. Remove private text, URLs, paths and credentials before previewing.</span>
+        <textarea value={excerpt} rows={5} onChange={event => {
+          setExcerpt(event.currentTarget.value)
+          invalidate()
+        }} />
+      </label>}
+    </fieldset>
     {!validFrames && <p role="status">Each mask needs a positive size and must fit inside the frame.</p>}
     {error && <p role="alert">{error}</p>}
     {!valid && <p role="status">Choose an interval containing a full capture window.</p>}
     <div className="evidence-controls">
-      <button className="secondary" disabled={!valid || !validFrames || preparing} onClick={() => void buildPreview()}>{preparing ? "Preparing preview…" : "Preview export"}</button>
+      <button className="secondary" disabled={!valid || !validFrames || !validExcerpt || preparing} onClick={() => void buildPreview()}>{preparing ? "Preparing preview…" : "Preview export"}</button>
       <button className="secondary" onClick={close}>Close evidence session</button>
     </div>
     {preview && <div>
