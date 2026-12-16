@@ -1,0 +1,7 @@
+.archive-frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+}
+.archive-frames figure { margin: 0; }
+.archive-frames img { display: block; width: 100%; }
