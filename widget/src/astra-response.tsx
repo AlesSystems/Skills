@@ -72,10 +72,7 @@ export function AstraResponseImport({ selection, samples, excerpt, onResponseCha
   function citation(id: string) {
     if (excerpt?.id === id) return <a href={`#astra-evidence-${id}`}>Verified source excerpt</a>
     const localId = selection.localSampleIds.get(id)
-    const sample = samples.find(item => item.localId === localId)
-    return sample?.frameUrl
-      ? <a href={sample.frameUrl} target="_blank" rel="noopener noreferrer">{localId}</a>
-      : <a href={`#astra-evidence-${id}`}>{localId}</a>
+    return <a href={`#astra-evidence-${id}`}>{localId}</a>
   }
 
   const citedIds = new Set(response?.claims.flatMap(claim => claim.sampleIds))
@@ -126,10 +123,13 @@ export function AstraResponseImport({ selection, samples, excerpt, onResponseCha
     </div>}
     {[...citedIds].map(id => {
       const sample = samples.find(item => item.localId === selection.localSampleIds.get(id))
-      if (!sample || sample.frameUrl) return null
+      if (!sample) return null
       return <div key={id} id={`astra-evidence-${id}`} tabIndex={-1}>
         <h4>{sample.localId}</h4>
-        <p>Capture window {sample.captureMs.start}–{sample.captureMs.end} ms. Frame unavailable.</p>
+        <p>Capture window {sample.captureMs.start}–{sample.captureMs.end} ms.</p>
+        {sample.frameUrl
+          ? <a href={sample.frameUrl} target="_blank" rel="noopener noreferrer">Open local original JPEG</a>
+          : <p>Frame unavailable.</p>}
         {sample.positionCssPx !== undefined && <p>Position {sample.positionCssPx} CSS px</p>}
         {sample.progress !== undefined && <p>Progress {sample.progress * 100}%</p>}
       </div>

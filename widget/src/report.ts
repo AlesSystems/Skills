@@ -28,9 +28,9 @@ function imageData(blob: Blob): Promise<string> {
 function figure(id: string, images: ReadonlyMap<string, string>, description: string, gap = 'JPEG unavailable') {
   const image = images.get(id)
   return `<figure id="${anchor('frame', id)}">${image
-    ? `<img src="${image}" alt="Recorded frame ${escape(id)}">`
+    ? `<img src="${image}" alt="Local original JPEG for ${escape(id)}">`
     : item('Unknown', escape(gap))}
-    <figcaption><h4>${escape(id)}</h4>${description}</figcaption></figure>`
+    <figcaption><h4>${escape(id)}</h4>${image ? '<p>Local original JPEG</p>' : ''}${description}</figcaption></figure>`
 }
 
 function v1Evidence(recording: OpenRecording['recording'], images: ReadonlyMap<string, string>) {
@@ -188,9 +188,9 @@ export async function renderReport(open: OpenRecording | OpenArchive, review?: V
   const sources = archived ? archiveSources(recording, open.local) : new Map()
   const coverage = item('Documentation', 'Observations reproduce archive data. Manifest and source entries identify the supplied provenance. Visual estimates and reviewer judgments are attributed separately. Unknown entries describe coverage gaps.')
     + item('Unknown', 'Verified source findings unavailable in the recording.')
+    + (archived && open.local ? item('Unknown', 'Original source logs were unavailable in this local import. Source attributions come from the manifest.') : '')
   const sections = [
     ['camera', 'Camera trajectories', item('Observation', frames) + item('Unknown', 'Camera pose, lens and trajectory measurements unavailable.')],
-    + (archived && open.local ? item('Unknown', 'Original source logs were unavailable in this local import. Source attributions come from the manifest.') : '')
     ['scroll', 'Scroll mechanics', item('Observation', motion) + virtual + item('Unknown',
       'Exact arrival and hold timing unavailable where the evidence supplies only capture windows. See the run for clock and alignment coverage.')],
     ['environment', 'Environment and materials', (estimates || item('Unknown', 'Attributed visual estimates unavailable.')) + item('Unknown', 'Lighting and material measurements unavailable.')],

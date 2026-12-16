@@ -28,7 +28,13 @@ test('imports an Astra response offline and links the cited original', async ({ 
     await expect(panel.getByText(text, { exact: true })).toBeVisible()
   }
   const original = page.getByRole('link', { name: 'Open jump evidence', exact: true }).first()
-  await expect(panel.getByRole('link', { name: 'jump', exact: true })).toHaveAttribute('href', (await original.getAttribute('href'))!)
+  expect(preview.samples[0]).not.toHaveProperty('framePng')
+  await panel.getByRole('link', { name: 'jump', exact: true }).click()
+  const measurements = panel.locator(':target')
+  await expect(measurements).toContainText('Capture window')
+  await expect(measurements).toContainText('Position')
+  await expect(measurements.getByRole('link', { name: 'Open local original JPEG' }))
+    .toHaveAttribute('href', (await original.getAttribute('href'))!)
   async function report() {
     const download = page.waitForEvent('download')
     await page.getByRole('button', { name: 'Export offline report' }).click()
