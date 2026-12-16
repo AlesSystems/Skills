@@ -1,6 +1,6 @@
 # Ales Skills
 
-[AlesSystems/Skills](https://github.com/AlesSystems/Skills) is the home for our reusable skills and the planned infrastructure analysis widget for Three.js websites.
+[AlesSystems/Skills](https://github.com/AlesSystems/Skills) is the home for our reusable skills and the [local recording viewer](widget/README.md) for scroll-driven 3D websites.
 
 ## Available skills
 
@@ -25,7 +25,9 @@ The [Frame product demo example](examples/product-demo-js/README.md) provides an
 
 ## Infrastructure analysis widget
 
-The planned widget will help developers understand how a 3D website is built. It will analyze the site's Three.js components and collect evidence about scene structure, asset loading, and rendering behavior. The Astra model will interpret those observations and explain how the components fit together and where further investigation may help.
+The [Journey Viewer](widget/README.md) opens a local recording and compares two approaches to the same scroll position. Try the included 3D Room example to inspect the first and held frames, input requests and capture windows. The [roadmap](https://github.com/AlesSystems/Skills/issues/16) covers later work on recording, Three.js instrumentation and optional Astra interpretation.
+
+To plan a new journey, use [3d-ui-design](skills/3d-ui-design/SKILL.md) with a brief describing how scrolling should move the camera or change the environment. The skill works independently of the viewer. See the [Tide Court direction draft](docs/examples/tide-court/direction.md) and [first demonstration checks](docs/validation/journey-m1.md).
 
 ## Use
 
