@@ -188,3 +188,15 @@ Expect an implementation plan under the approved direction, with checks for
 reversal, hold and access to Buy. No standalone blockout review or second
 approval is required. Rerun the existing dashboard, watch, critique and scope
 checks with the updated guide to catch unrelated routing changes.
+
+## Optional checklist handoff
+
+Prompt: "Using the fictional Studio Return direction at revision
+`studio-example-v1`, prepare the visibility handoff files for the Dusk return.
+I need to review the plan from Markdown on a machine without the viewer."
+
+Accept when the Markdown names the revision and has the full check in prose.
+Its linked checklist carries the same revision, shot, section, action and
+preconditions, expected visibility threshold, required matched frames and
+three sample times. The direction is actionable on its own. The response
+treats the example as synthetic evidence and leaves the scene unbuilt.

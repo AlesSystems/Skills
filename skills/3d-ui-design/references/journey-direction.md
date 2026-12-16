@@ -33,7 +33,7 @@ resource lifetime, device tier and recovery decisions.
    access. Examples include moving through a tight opening, handing off
    between scenes, and making a multi-shot route reversible. Select the most
    consequential crossing and explain the risk. A fixed-frame reveal with
-   one continuous change can proceed under the approved direction.
+   one continuous change can proceed directly to step 7 after direction approval.
 5. **Prove the crossing before expanding.** Use the project's renderer and
    simple geometry to isolate the approach, crossing and immediate aftermath.
    At wide and portrait sizes, show a forward approach, a reversal back to
@@ -58,3 +58,25 @@ For a narrow doorway at 40%, approach from 36%, pass to 44% and return to 40%.
 Compare with a separate forward approach that stops at 40%. Use holds at 1 and
 5 seconds to check that the view stays legible, with the jamb and destination
 visible at both aspect ratios and the contact action reachable throughout.
+
+## Transfer checks to validation
+
+Keep the revision and observable checks in `direction.md` so reviewers can work
+from that file alone. When the project requests a viewer handoff, write an
+optional `acceptance.json` beside the approved direction and link it from the
+Markdown. Copy the approved revision into `directionRevision` and check each
+entry against its shot in the Markdown before delivery. Use the
+[Studio Return checklist](../../../docs/examples/studio-return/acceptance.json)
+as the version 1 example.
+
+For each supported check, record the shot, section, preconditions, action,
+expected state, sample times and required evidence. Version 1 accepts
+`visibility-at-or-above` for one named HTML control with a threshold in CSS
+pixels, and `matched-visibility-frames` at 0, 1000 and 5000 ms. Keep framing,
+camera pose and other checks in the Markdown with their evidence requirements.
+
+When the approved revision changes, reconcile each checklist entry with the
+new direction before updating its revision. In the viewer, choose the evidence,
+import the checklist and confirm the current section and revision independently
+from the approved direction. Review the verdict and its evidence for the
+selected shot. A reviewer can also enter the equivalent visibility rule manually.
