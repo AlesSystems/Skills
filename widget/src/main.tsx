@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { closeRecording, openRecording, type OpenRecording } from './local'
 import { formatNumber } from './format'
 import { Comparison } from './comparison'
+import { ReturnValidation } from './return-validation'
 import './style.css'
 
 function App() {
@@ -70,6 +71,7 @@ function App() {
           </div>
         </section>
         <Comparison open={opened} />
+        <ReturnValidation open={opened} />
         <footer className="recording-meta">
           <div><span>Run ID</span><strong>{opened.recording.id}</strong></div>
           <div><span>Captured (UTC)</span><strong>{opened.recording.capturedAt}</strong></div>
