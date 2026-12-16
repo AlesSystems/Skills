@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "playwright test"
+    "test": "playwright test",
+    "record:dusk": "npm run build && node recording/export.js",
+    "test:replay": "node --test recording/replay.test.js"
   },
   "dependencies": {
     "three": "0.187.0"
