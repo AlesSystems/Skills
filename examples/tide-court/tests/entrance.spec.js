@@ -11,18 +11,27 @@ test("the entrance holds the same view at the same native scroll offset", async 
   const scene = page.locator("#scene");
   await expect(scene).toBeVisible();
   await expect(page.locator("#title")).toBeVisible();
-  await scrollTo(page, 800, "40%");
-  const forward = await scene.screenshot();
+  // Compare only the rendered geometry. A locator screenshot would otherwise
+  // include composited HTML text, where glyph edges can vary by one RGB level.
+  const capture = () => scene.screenshot({ style: "header, .controls, .stage::before { visibility: hidden }" });
   await scrollTo(page, 400, "36%");
   await expect(page.locator("#title")).toBeHidden();
-  const approach = await scene.screenshot();
-  await scrollTo(page, 1200, "44%");
-  expect(await scene.screenshot()).not.toEqual(approach);
+  const approach = await capture();
   await scrollTo(page, 800, "40%");
-  expect(await scene.screenshot()).toEqual(forward);
-
-  await new Promise((resolve) => setTimeout(resolve, 5000));
-  expect(await scene.screenshot()).toEqual(forward);
+  const forward = await capture();
+  expect(forward.equals(approach)).toBe(false);
+  await scrollTo(page, 400, "36%");
+  await scrollTo(page, 1200, "44%");
+  expect((await capture()).equals(forward)).toBe(false);
+  await scrollTo(page, 800, "40%");
+  const arrival = Date.now();
+  for (const delay of [0, 1000, 5000]) {
+    await new Promise(resolve => setTimeout(resolve, Math.max(0, arrival + delay - Date.now())));
+    expect((await capture()).equals(forward), `return at +${delay}ms`).toBe(true);
+    await expect(page.locator("#title")).toBeHidden();
+    await expect(page.getByRole("link", { name: "Visit", exact: true })).toBeInViewport();
+    await expect(page.getByRole("link", { name: "Skip to project" })).toBeInViewport();
+  }
 });
 
 test("keyboard and touch visitors can reach project and visit details", async ({ page, isMobile }) => {
