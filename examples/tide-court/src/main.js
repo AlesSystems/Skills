@@ -1,12 +1,15 @@
-const start = 32;
-const end = 46;
 const pixelsPerPercent = 100;
 
 let canvas = document.querySelector("#scene");
 const still = document.querySelector("#still");
+const portrait = still.parentElement.querySelector("source");
+const stillDescription = document.querySelector("#still-description");
+stillDescription.textContent = still.alt;
 const title = document.querySelector("#title");
 const progressOutput = document.querySelector("#progress");
 const rail = document.querySelector("#rail");
+const start = Number(rail.min);
+const end = Number(rail.max);
 const cue = document.querySelector("#scroll-cue");
 const cueLabel = cue.querySelector("span");
 const retry = document.querySelector("#retry");
@@ -18,6 +21,9 @@ let frame;
 let attempt = 0;
 let moduleFailed = false;
 let contextLost = false;
+let sceneFailed = false;
+let stillFailed = still.complete && !still.naturalWidth;
+let stillRetry = 0;
 
 function readProgress() {
   return Math.min(end, Math.max(start, start + window.scrollY / pixelsPerPercent));
@@ -28,22 +34,40 @@ function goTo(progress) {
   update();
 }
 
-function showStill() {
-  canvas.hidden = true;
-  still.hidden = false;
+function syncFallback() {
+  const needsStill = !scene;
+  canvas.hidden = needsStill;
+  still.hidden = !needsStill || stillFailed;
+  stillDescription.hidden = !needsStill || !stillFailed;
+  const canRetry = needsStill && (sceneFailed || stillFailed);
+  if (!canRetry && document.activeElement === retry) cue.focus({ preventScroll: true });
+  retry.hidden = !canRetry;
+  retry.textContent = sceneFailed ? "Retry 3D" : "Retry still";
+}
+
+function retryStill() {
+  // Update both picture candidates so a retry uses the current layout.
+  stillRetry++;
+  for (const [element, attribute] of [[portrait, "srcset"], [still, "src"]]) {
+    const url = new URL(element.getAttribute(attribute), document.baseURI);
+    url.searchParams.set("retry", stillRetry);
+    element.setAttribute(attribute, url.href);
+  }
 }
 
 function stopScene() {
   attempt++;
   scene?.dispose();
   scene = undefined;
-  showStill();
+  syncFallback();
 }
 
 function showFailure() {
+  sceneFailed = true;
   stopScene();
-  retry.hidden = false;
-  status.textContent = "The 3D entrance is unavailable. The still and navigation are available.";
+  status.textContent = stillFailed
+    ? "The 3D entrance and still image are unavailable."
+    : "The 3D entrance is unavailable. The still and navigation are available.";
 }
 
 function update() {
@@ -71,11 +95,12 @@ function scheduleUpdate() {
 }
 
 async function startScene() {
+  sceneFailed = false;
   stopScene();
-  if (document.activeElement === retry) cue.focus({ preventScroll: true });
-  retry.hidden = true;
   if (reducedMotion.matches) {
-    status.textContent = "Still view enabled by your reduced motion preference.";
+    status.textContent = stillFailed
+      ? "The still image is unavailable."
+      : "Still view enabled by your reduced motion preference.";
     return;
   }
 
@@ -103,7 +128,7 @@ async function startScene() {
     canvas.hidden = false;
     scene = createScene(canvas);
     scene.render(readProgress());
-    still.hidden = true;
+    syncFallback();
     status.textContent = "The 3D entrance is available.";
   } catch {
     if (currentAttempt === attempt) showFailure();
@@ -126,13 +151,24 @@ function onContextLost(event) {
 
 canvas.addEventListener("webglcontextlost", onContextLost);
 reducedMotion.addEventListener("change", startScene);
+still.addEventListener("load", () => {
+  stillFailed = false;
+  syncFallback();
+  if (!scene && (sceneFailed || reducedMotion.matches)) status.textContent = "The still image is available.";
+});
+still.addEventListener("error", () => {
+  stillFailed = true;
+  syncFallback();
+  if (!scene) status.textContent = "The still image is unavailable.";
+});
 retry.addEventListener("click", () => {
-  if (moduleFailed) {
+  if (sceneFailed && moduleFailed) {
     // A failed module import is cached for the lifetime of the document.
     location.reload();
     return;
   }
-  startScene();
+  if (stillFailed) retryStill();
+  if (sceneFailed) startScene();
 });
 
 for (const link of document.querySelectorAll('a[href="#project"], a[href="#visit"]')) {

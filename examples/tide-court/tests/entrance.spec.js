@@ -85,7 +85,7 @@ test("reduced motion follows preference changes at the current position", async 
 });
 
 test("retry restores the 3D entrance at the current offset after a blocked scene module", async ({ page }) => {
-  await page.route("**/src/scene.js", (route) => route.abort(), { times: 1 });
+  await page.route((url) => url.pathname === "/src/scene.js", (route) => route.abort(), { times: 1 });
   await page.goto("/");
   const retry = page.getByRole("button", { name: /retry/i });
   await expect(retry).toBeVisible();
@@ -161,7 +161,7 @@ test("a failed still offers recovery without starting 3D in reduced motion", asy
 test("a failed still remains recoverable while 3D loads and after it fails", async ({ page }) => {
   let releaseScene;
   const sceneHeld = new Promise((resolve) => { releaseScene = resolve; });
-  await page.route("**/src/scene.js", async (route) => {
+  await page.route((url) => url.pathname === "/src/scene.js", async (route) => {
     await sceneHeld;
     await route.abort();
   }, { times: 1 });

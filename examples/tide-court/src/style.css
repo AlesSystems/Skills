@@ -24,6 +24,14 @@ button { padding: 0; background: none; border: 0; }
   object-fit: cover;
   z-index: -2;
 }
+#still-description {
+  position: absolute;
+  top: 44%;
+  inset-inline: var(--gutter);
+  max-width: 34ch;
+  margin-inline: auto;
+  text-align: center;
+}
 .stage::before {
   content: "";
   z-index: -1;
