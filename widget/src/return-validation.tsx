@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { OpenRecording } from './local'
 import { validateVisibility, type ValidationEvidence, type Visibility, type VisibilityRule } from './validation'
+import { readChecklist, type AcceptanceChecklist } from './acceptance-checklist'
 import './validation.css'
 
 type Example = 'lingering' | 'corrected' | 'truncated'
@@ -8,7 +9,8 @@ type Source = 'recording' | Example
 type HumanJudgment = { reviewer: string; note: string }
 export type ValidationReview = {
   recordingId: string
-  ruleOrigin: 'manual' | 'synthetic-example'
+  ruleOrigin: 'manual' | 'synthetic-example' | 'checklist'
+  checklist?: { file: string; version: 1; shot: string }
   humanJudgments: HumanJudgment[]
   results: ReturnType<typeof validateVisibility>
 }
@@ -64,13 +66,34 @@ function ValidationSession({ open, onReviewChange }: Props) {
   const [source, setSource] = useState<Source>('recording')
   const [syntheticRule, setSyntheticRule] = useState<VisibilityRule>()
   const [manualRule, setManualRule] = useState<VisibilityRule>()
+  const [imported, setImported] = useState<{ file: string; checklist?: AcceptanceChecklist; error?: string }>()
+  const [checkIndex, setCheckIndex] = useState(0)
+  const [contexts, setContexts] = useState({
+    synthetic: { section: exampleRule.section, revision: exampleRule.revision },
+    recording: { section: '', revision: '' },
+  })
+  const importRequest = useRef(0)
   const [observations, setObservations] = useState<Record<string, Visibility | undefined>>({})
   const [reviewer, setReviewer] = useState('')
   const [note, setNote] = useState('')
   const [judgments, setJudgments] = useState<HumanJudgment[]>([])
   const synthetic = source !== 'recording'
-  const rule = synthetic ? syntheticRule ?? exampleRule : manualRule
+  const contextKey = synthetic ? 'synthetic' : 'recording'
+  const context = contexts[contextKey]
+  const check = imported?.checklist?.checks[checkIndex]
   const rangePx = synthetic ? 5000 : open.recording.rangePx
+  const compatibility = check && (
+    !context.revision.trim() || !context.section.trim() ? 'Enter the current direction revision and section for this evidence.'
+    : check.expected.revision !== context.revision.trim()
+      || (synthetic && check.expected.revision !== exampleRule.revision) ? 'Checklist is stale for this direction revision or evidence.'
+    : check.expected.section !== context.section.trim()
+      || (synthetic && check.expected.section !== exampleRule.section) ? 'The checklist check belongs to a different section.'
+    : check.expected.thresholdPx > rangePx ? 'The checklist threshold exceeds the selected evidence scroll range.'
+    : undefined
+  )
+  const rule = imported ? (compatibility ? undefined : check?.expected)
+    : synthetic ? syntheticRule ?? exampleRule : manualRule
+  const ruleOrigin = imported ? 'checklist' : synthetic && !syntheticRule ? 'synthetic-example' : 'manual'
   const evidence = useMemo(() => source === 'recording'
     ? recordingEvidence(open, observations)
     : exampleEvidence(source), [open, observations, source])
@@ -79,11 +102,12 @@ function ValidationSession({ open, onReviewChange }: Props) {
   useEffect(() => {
     onReviewChange?.(validating && result ? {
       recordingId: open.recording.id,
-      ruleOrigin: synthetic && !syntheticRule ? 'synthetic-example' : 'manual',
+      ruleOrigin,
+      checklist: imported?.checklist && check ? { file: imported.file, version: imported.checklist.version, shot: check.shot } : undefined,
       humanJudgments: synthetic ? [] : judgments,
       results: result,
     } : undefined)
-  }, [onReviewChange, validating, result, open.recording.id, synthetic, syntheticRule, judgments])
+  }, [onReviewChange, validating, result, open.recording.id, synthetic, ruleOrigin, imported, check, judgments])
 
   return <section className="return-validation" aria-labelledby="return-validation-heading">
     <div className="validation-heading">
@@ -96,20 +120,74 @@ function ValidationSession({ open, onReviewChange }: Props) {
       </div>
     </div>
     {validating && <label>Evidence source
-      <select value={source} onChange={event => setSource(event.currentTarget.value as Source)}>
+      <select value={source} onChange={event => {
+        setObservations({})
+        setSource(event.currentTarget.value as Source)
+      }}>
         <option value="recording">Opened recording</option>
-        <optgroup label="Synthetic Tide Court example">
+        <optgroup label="Synthetic Studio Return example">
           <option value="lingering">Lingering invitation</option>
           <option value="corrected">Corrected return</option>
           <option value="truncated">Truncated return</option>
         </optgroup>
       </select>
     </label>}
-    {synthetic && <p>Synthetic Tide Court example · 82% → 96% → 82% in a 5,000 CSS px section.
+    {synthetic && <p>Synthetic Studio Return example · 82% → 96% → 82% in a 5,000 CSS px section.
       {source === 'truncated' && ' The return capture ends after 0.85 s.'}</p>}
     {synthetic && <p>Turn · 96% · 4,800 CSS px · invitation visible</p>}
     {validating && <>
-      <form key={synthetic ? 'synthetic' : 'recording'} className="validation-fields" onSubmit={event => {
+      <div className="validation-fields">
+        <label>Acceptance checklist
+          <input type="file" accept=".json,application/json" onChange={async event => {
+            const file = event.currentTarget.files?.[0]
+            event.currentTarget.value = ''
+            if (!file) return
+            const request = ++importRequest.current
+            setImported({ file: file.name })
+            setCheckIndex(0)
+            setObservations({})
+            try {
+              const checklist = readChecklist(await file.text())
+              if (request === importRequest.current) setImported({ file: file.name, checklist })
+            } catch (error) {
+              if (request === importRequest.current) setImported({
+                file: file.name,
+                error: error instanceof SyntaxError ? 'The checklist contains invalid JSON.'
+                  : error instanceof Error ? error.message : 'The checklist could not be read.',
+              })
+            }
+          }} />
+        </label>
+        {imported && <button className="secondary" type="button" onClick={() => {
+          importRequest.current++
+          setImported(undefined)
+          setObservations({})
+        }}>Use manual rule</button>}
+      </div>
+      {imported && <p role="status">{imported.file} · {imported.error ?? compatibility
+        ?? (imported.checklist ? 'Checklist loaded' : 'Reading checklist…')}</p>}
+      {imported?.checklist && check && <>
+        <div className="validation-fields">
+          <label>Checklist shot<select value={checkIndex} onChange={event => {
+            setCheckIndex(Number(event.currentTarget.value))
+            setObservations({})
+          }}>
+            {imported.checklist.checks.map((entry, index) =>
+              <option key={index} value={index}>{entry.expected.section} · {entry.shot}</option>)}
+          </select></label>
+          {(['section', 'revision'] as const).map(field => <label key={field}>
+            {field === 'section' ? 'Current section' : 'Current direction revision'}
+            <input value={context[field]} onChange={event => {
+              const value = event.currentTarget.value
+              setObservations({})
+              setContexts(previous => ({ ...previous, [contextKey]: { ...previous[contextKey], [field]: value } }))
+            }} />
+          </label>)}
+        </div>
+        <p>{check.preconditions} {check.action}</p>
+        <p>Required evidence · Matched visibility frames at arrival, +1 s and +5 s.</p>
+      </>}
+      {!imported && <form key={synthetic ? 'synthetic' : 'recording'} className="validation-fields" onSubmit={event => {
         event.preventDefault()
         const fields = new FormData(event.currentTarget)
         const section = String(fields.get('section')).trim()
@@ -122,7 +200,9 @@ function ValidationSession({ open, onReviewChange }: Props) {
         const nextRule = { section, revision, control, thresholdPx }
         if (synthetic) setSyntheticRule(nextRule)
         else {
-          if (manualRule?.control !== control) setObservations({})
+          if (manualRule?.control !== control || manualRule?.section !== section
+            || manualRule?.revision !== revision) setObservations({})
+          setContexts(previous => ({ ...previous, recording: { section, revision } }))
           setManualRule(nextRule)
         }
       }}>
@@ -134,9 +214,9 @@ function ValidationSession({ open, onReviewChange }: Props) {
             defaultValue={rule?.thresholdPx} />
         </label>
         <button className="secondary" type="submit">Apply rule</button>
-      </form>
-      {!synthetic && manualRule && <>
-        <p>Mark {manualRule.control} in each first matching frame. The archive leaves the +1 s and +5 s
+      </form>}
+      {!synthetic && rule && <>
+        <p>Mark {rule.control} in each first matching frame. The archive leaves the +1 s and +5 s
           states unknown because it does not establish those capture times after arrival.</p>
         <div className="validation-fields">
           {(['forward', 'reverse'] as const).map(direction => {
@@ -155,6 +235,7 @@ function ValidationSession({ open, onReviewChange }: Props) {
     </>}
     {result && (validating || synthetic) && <>
       {validating && <>
+        <p>{ruleOrigin === 'checklist' ? 'Imported checklist' : ruleOrigin === 'manual' ? 'Manual rule' : 'Synthetic example rule'}</p>
         <p><strong>{result.rule.section}</strong> · {result.rule.revision} · {result.rule.control} is visible
           at or above {result.rule.thresholdPx.toLocaleString()} CSS px.</p>
         {!result.comparable && <p>The arrivals do not meet the layout, offset or threshold matching criteria.</p>}
