@@ -44,3 +44,31 @@ Choose an approach and a time interval in **Evidence selection**. For Room, time
 Select frames individually. Mask private image regions with black rectangles defined as percentages of the frame. Use a verified source excerpt only when it adds evidence, and remove private text from the excerpt before previewing. Check the previewed pixels, JSON and file size before saving. Frames export as re-encoded PNG pixels in the JSON file.
 
 Saving prepares a local file for a separate, manual handoff. Closing the evidence session drops the draft and preview. The recording and previously saved files remain available.
+## Archive recordings
+
+Use **ATMOS archive** for a wheel input followed by an idle hold. Four retained
+JPEGs have image-space shift and sky-color estimates. Earlier capture windows
+are in the log and their JPEGs are absent. Zero native offset was recorded in
+this hold. Its native range and virtual controller values are unavailable.
+
+Use **Igloo archive** to switch between the unmodified reversal, instrumented
+matched reversal and the unmodified journey map. The map recorded a 600 CSS px
+body at a 600 CSS px viewport with zero native offset, yielding zero native
+range. It provides sequence order without timestamped capture windows. The
+instrumented reversal includes controller readings bounding each capture
+request. The JPEGs alone leave the camera transform unknown.
+
+The archives are version 2 manifests with separate JPEGs. To import locally,
+select the manifest and the retained JPEGs together. Logs are retained under
+[evidence](evidence). Manifest paths are relative to the repository root.
+Capture windows bracket screenshot requests and do not resolve exact GPU
+presentation times. The archive transcribes approved research from
+[ATMOS #10](https://github.com/AlesSystems/Skills/issues/10) and
+[Igloo #11](https://github.com/AlesSystems/Skills/issues/11).
+
+Each run has its own clock. To relate two timed runs, select the reference
+clock, enter the offset in milliseconds and record how you determined it.
+The viewer adds that offset to the selected run’s original timestamps and
+labels the derived windows as manual. Download **Recording manifest** to save
+the alignment with the original measurements. Reopening the downloaded
+manifest with its JPEGs restores it.

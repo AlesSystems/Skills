@@ -1,0 +1,117 @@
+{
+  "version": 2,
+  "id": "atmos",
+  "title": "ATMOS",
+  "source": "https://atmos.leeroy.ca/",
+  "runs": [
+    {
+      "id": "atmos-idle",
+      "title": "Idle hold",
+      "instrumented": false,
+      "source": "widget/evidence/atmos/replay-idle.txt",
+      "clock": {
+        "id": "atmos-idle",
+        "origin": "Milliseconds after the recorded +6,000 CSS px wheel dispatch, which occurred at 16,103 ms after DOMContentLoaded.",
+        "source": "widget/evidence/atmos/replay-idle.txt"
+      },
+      "input": [
+        {
+          "ms": 0,
+          "deltaPx": 6000
+        }
+      ],
+      "frames": [
+        {
+          "id": "idle0",
+          "window": [
+            2,
+            40
+          ],
+          "nativePx": 0,
+          "gap": "The capture window is logged. Its JPEG is absent from the research archive."
+        },
+        {
+          "id": "idle4000",
+          "window": [
+            4002,
+            4039
+          ],
+          "nativePx": 0,
+          "gap": "The capture window is logged. Its JPEG is absent from the research archive."
+        },
+        {
+          "id": "idle8500",
+          "window": [
+            8502,
+            8538
+          ],
+          "nativePx": 0,
+          "gap": "The capture window is logged. Its JPEG is absent from the research archive."
+        },
+        {
+          "id": "idle15000",
+          "window": [
+            15002,
+            15027
+          ],
+          "nativePx": 0,
+          "gap": "The capture window is logged. Its JPEG is absent from the research archive."
+        },
+        {
+          "id": "idle20000",
+          "window": [
+            20001,
+            20028
+          ],
+          "nativePx": 0,
+          "file": "replay-idle20000.jpg",
+          "estimates": {
+            "description": "Aircraft image shift (0, 0) screenshot px relative to idle20000. Heading and left cloud best shifts (0, 0) screenshot px. Open sky mean RGB (220,192,197).",
+            "source": "widget/evidence/atmos/replay-idle-data.txt"
+          }
+        },
+        {
+          "id": "idle25000",
+          "window": [
+            25001,
+            25025
+          ],
+          "nativePx": 0,
+          "file": "replay-idle25000.jpg",
+          "estimates": {
+            "description": "Aircraft image shift (14, -15) screenshot px relative to idle20000. Heading and left cloud best shifts (0, 0) screenshot px. Open sky mean RGB (213,189,200).",
+            "source": "widget/evidence/atmos/replay-idle-data.txt"
+          }
+        },
+        {
+          "id": "idle30000",
+          "window": [
+            30000,
+            30025
+          ],
+          "nativePx": 0,
+          "file": "replay-idle30000.jpg",
+          "estimates": {
+            "description": "Aircraft image shift (0, -29) screenshot px relative to idle20000. Heading and left cloud best shifts (0, 0) screenshot px. Open sky mean RGB (211,188,201).",
+            "source": "widget/evidence/atmos/replay-idle-data.txt"
+          }
+        },
+        {
+          "id": "idle35000",
+          "window": [
+            35001,
+            35027
+          ],
+          "nativePx": 0,
+          "file": "replay-idle35000.jpg",
+          "estimates": {
+            "description": "Aircraft image shift (8, -23) screenshot px relative to idle20000. Heading and left cloud best shifts (0, 0) screenshot px. Open sky mean RGB (223,194,195).",
+            "source": "widget/evidence/atmos/replay-idle-data.txt"
+          }
+        }
+      ],
+      "notes": "Chrome 159.0.8154.59, 960 \u00d7 540 CSS px, DPR 1. Native scrollY was zero. Camera transform and virtual controller position are unavailable in this run."
+    }
+  ],
+  "alignments": []
+}
