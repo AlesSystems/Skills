@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "directionRevision": "studio-example-v1",
+  "checks": [
+    {
+      "shot": "Dusk return",
+      "section": "Dusk",
+      "preconditions": "Use the same desktop layout and viewport for both approaches. Measure offsets in CSS pixels from the start of the 5,000 CSS px Dusk section.",
+      "action": "On a forward approach, stop at 4,100 CSS px. In a separate approach, reach 4,800 CSS px and confirm Arrange a visit is visible, then reverse to 4,100 CSS px. On both approaches, capture invitation visibility at arrival, after 1 second, and after 5 seconds at 4,100 CSS px.",
+      "expected": {
+        "type": "visibility-at-or-above",
+        "control": "Arrange a visit",
+        "thresholdPx": 4500
+      },
+      "sampleTimesMs": [0, 1000, 5000],
+      "requiredEvidence": "matched-visibility-frames"
+    }
+  ]
+}

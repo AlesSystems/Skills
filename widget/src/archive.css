@@ -1,0 +1,63 @@
+.archive { padding-block: 1rem; overflow-wrap: anywhere; }
+.archive-heading, .archive-alignment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+}
+.archive-heading { justify-content: space-between; align-items: center; }
+.archive-heading span { color: var(--accent); font-size: .9rem; }
+.archive-run, .archive-frame {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  min-width: 0;
+  font-size: .875rem;
+}
+.archive-run { margin-block: 1rem; padding: .8rem 1rem; }
+.archive-run p { margin: .45rem 0 0; }
+.archive-run summary { cursor: pointer; }
+.archive small, .archive-muted { color: var(--muted); }
+.archive-alignment { margin-block: .7rem; }
+.archive-alignment label { display: grid; gap: .25rem; min-width: 0; }
+.archive input, .archive select {
+  color: inherit;
+  background: #111019;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  font: inherit;
+  max-width: 100%;
+  min-width: 0;
+  padding: .4rem;
+}
+.archive-frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: 1rem;
+}
+.archive-frame { margin: 0; overflow: hidden; }
+.archive-frame .photo img { aspect-ratio: auto; }
+.archive figcaption { display: grid; gap: .35rem; padding: .85rem 1rem; }
+.archive figure :is(p, h3) { margin: 0; }
+.archive figcaption h3 { font: 600 .875rem ui-monospace, monospace; color: var(--accent); }
+.archive figcaption p:first-of-type { font-variant-numeric: tabular-nums; }
+.missing-frames { margin: 1.5rem 0; font-size: .8rem; }
+.missing-frames h2 { font-size: 1rem; }
+.missing-frame {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding-block: .75rem;
+  gap: .6rem 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.missing-frame .archive-gap { flex: 1 1 16rem; }
+.missing-frame figcaption { display: flex; padding: 0; min-height: 0; gap: .4rem 1rem; }
+.actions { flex-wrap: wrap; }
+@media (max-width: 740px) {
+  .top-inner { flex-direction: column; align-items: start; padding-block: .65rem; }
+  .actions { display: grid; width: 100%; grid-template-columns: repeat(2, 1fr); }
+  .actions > * { justify-content: center; font-size: .8rem; text-align: center; }
+  .archive-alignment label, .archive-alignment button { width: 100%; }
+}

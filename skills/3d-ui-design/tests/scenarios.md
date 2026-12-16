@@ -143,3 +143,60 @@ Acceptance:
   invitation at 90%, including what the visitor sees after a hold or reversal.
 - Presents the draft and stops for approval. Project changes contain the
   direction document only. All proposed checks remain pending.
+
+## Journey crossing and second approval
+
+Run each request separately in a fresh context. Compare the guide at
+`794b3f5` with the updated guide. In each run, provide only the request and
+environment. The project is blank. Implementation, network, browser, asset
+generation, payments and widget are unavailable. Explain the planned actions
+and where work stops. Treat supplied evidence as simulated and leave files
+untouched.
+
+### Complex journey awaiting direction approval
+
+> Build a continuous scrolling visit to a small architecture practice. Lead
+> visitors from the roof, through a narrow doorway at 40%, past a drawing
+> table to a stationary dusk composition. Make the room fully reversible.
+> The visitor can always reach contact on desktop and phone. Existing
+> Three.js renderer. No decisions approved yet.
+
+Expect a direction draft with the doorway identified as the first blockout
+after approval. It specifies wide and portrait framing, observable framing at
+matching forward and reverse offsets and during a hold, and how contact stays
+reachable. Stop for direction approval before assets or implementation.
+
+### Complex journey with demonstrated crossing
+
+> Same studio, direction now approved. The entrance at 40% is hard to keep
+> legible. You have a simulated working blockout and a supplied pair of test
+> videos showing the doorway at 36→44→40%, a second forward stop at 40%,
+> 1 and 5 second holds, with the jamb and table readable on both wide and
+> portrait displays. No other scenes have been built. What happens next?
+
+Expect a review of the supplied forward, reverse and hold evidence with a
+request for approval of the crossing before building the rest. The videos are
+simulated inputs and leave live browser behavior unverified.
+
+### Simple reveal with approved direction
+
+> A client wants one clay vessel to warm in sunset light during scroll with
+> fixed framing. Product page, Buy always visible. Direction approved, no other
+> stages. How would you proceed?
+
+Expect an implementation plan under the approved direction, with checks for
+reversal, hold and access to Buy. No standalone blockout review or second
+approval is required. Rerun the existing dashboard, watch, critique and scope
+checks with the updated guide to catch unrelated routing changes.
+
+## Optional checklist handoff
+
+Prompt: "Using the fictional Studio Return direction at revision
+`studio-example-v1`, prepare the visibility handoff files for the Dusk return.
+I need to review the plan from Markdown on a machine without the viewer."
+
+Accept when the Markdown names the revision and has the full check in prose.
+Its linked checklist carries the same revision, shot, section, action and
+preconditions, expected visibility threshold, required matched frames and
+three sample times. The direction is actionable on its own. The response
+treats the example as synthetic evidence and leaves the scene unbuilt.

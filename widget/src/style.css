@@ -91,3 +91,84 @@ figcaption strong { color: var(--direction); font: 700 13px/1.5 ui-monospace, mo
   .phase { font-size: 10px; left: 5px; bottom: 5px; }
   .photo a::after { top: 5px; right: 5px; }
 }
+
+.review-actions, .review-actions nav, .report-action {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+}
+.review-actions { justify-content: space-between; margin-block: .9rem; font-size: .88rem; }
+.report-action small { color: var(--muted); font-size: .76rem; }
+.evidence-selection {
+  margin-block: 1.5rem;
+  padding: clamp(.85rem, 3vw, 1.4rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+.evidence-selection h2 { margin: 0; font-size: 1.15rem; }
+.evidence-selection :is(h2,h3), #return-validation-heading { scroll-margin-block: 1rem; }
+.evidence-selection :is(p, dd, span) { color: var(--muted); }
+.evidence-selection :is(fieldset, .evidence-json) {
+  min-width: 0;
+  margin: 1rem 0;
+  border-radius: .6rem;
+  border: 1px solid var(--line);
+  background: #171521;
+  padding: .8rem;
+}
+.evidence-selection :is(legend, dt) { color: var(--accent); font-weight: 650; }
+.evidence-selection legend { padding-inline: .35rem; }
+.evidence-selection fieldset p { margin: 0 0 .6rem; }
+.evidence-selection :is(input:not([type="checkbox"]), select, textarea) {
+  max-width: 100%;
+  min-width: 0;
+  padding: .5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #111019;
+  color: inherit;
+  font: inherit;
+}
+.evidence-selection input[type="checkbox"] { accent-color: var(--accent); }
+.evidence-selection :is(summary, select) { cursor: pointer; }
+.evidence-selection dd { margin: .2rem 0 .75rem; }
+.evidence-selection button:disabled { opacity: .6; cursor: default; }
+
+.evidence-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 0.75rem;
+}
+
+.evidence-controls label {
+  min-width: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.evidence-controls input[type="number"] {
+  width: 8rem;
+}
+
+.evidence-json {
+  max-height: 20rem;
+  overflow: auto;
+  font-size: .78rem;
+}
+
+.evidence-frame {
+  display: block;
+  max-width: 100%;
+  margin-block: 0.75rem;
+}
+
+.evidence-excerpt {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}

@@ -25,9 +25,9 @@ The [Frame product demo example](examples/product-demo-js/README.md) provides an
 
 ## Infrastructure analysis widget
 
-The [Journey Viewer](widget/README.md) opens a local recording and compares two approaches to the same scroll position. Try the included 3D Room example to inspect the first and held frames, input requests and capture windows. The [roadmap](https://github.com/AlesSystems/Skills/issues/16) covers later work on recording, Three.js instrumentation and optional Astra interpretation.
+The [Journey Viewer](widget/README.md) compares recorded visits to 3D Room, ATMOS and Igloo. Inspect the captured frames, check a return against a visibility rule and export a complete offline report. For optional Astra 6.3 interpretation, preview a separate selection and transfer it manually. See the [Milestone 2 checks](docs/validation/journey-m2.md) and [roadmap](https://github.com/AlesSystems/Skills/issues/16).
 
-To plan a new journey, use [3d-ui-design](skills/3d-ui-design/SKILL.md) with a brief describing how scrolling should move the camera or change the environment. The skill works independently of the viewer. See the [Tide Court direction draft](docs/examples/tide-court/direction.md) and [first demonstration checks](docs/validation/journey-m1.md).
+To plan a new journey, use [3d-ui-design](skills/3d-ui-design/SKILL.md) with a brief describing how scrolling should move the camera or change the environment. The skill works independently of the viewer. Compare the [Tide Court direction draft](docs/examples/tide-court/direction.md) with the smaller [Studio Return example](docs/examples/studio-return/direction.md) and its optional checklist.
 
 ## Use
 

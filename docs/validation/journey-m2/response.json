@@ -1,0 +1,18 @@
+{
+  "recordingRevision": "7b914692-f6c6-41f2-b1ed-4d9e1c902f7d",
+  "selectionId": "bbdd2720-207c-4d2e-88d2-283a22c93e23",
+  "model": "gpt-6.3-astra",
+  "claims": [
+    {
+      "statement": "Both samples report 1,080 CSS px and 25% progress, so the measured positions differ by zero.",
+      "sampleIds": [
+        "c2a910d3-061e-4acf-8e4d-70f7bc4e0696",
+        "acea55dc-587a-416d-a4f0-05938a908393"
+      ],
+      "rationale": "The capture windows cover 73\u2013113 ms and 2,727\u20132,784 ms. The repeated 432 px input value does not establish two events or actual displacement.",
+      "confidence": "high",
+      "competingExplanation": "The page could have stayed still or moved and returned between samples.",
+      "missingEvidence": "A continuous position trace covering 0\u20132,784 ms would resolve intervening motion. Timestamped input events would establish the event count."
+    }
+  ]
+}

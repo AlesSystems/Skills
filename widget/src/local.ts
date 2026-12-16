@@ -1,3 +1,4 @@
+import { readArchive, type ArchiveAlignment, type ArchiveRecording } from './archive-recording'
 import { readRecording, type Recording } from './recording'
 
 export type OpenRecording = {
@@ -7,14 +8,19 @@ export type OpenRecording = {
   local: boolean
 }
 
-export function closeRecording(open: OpenRecording) {
+export type OpenArchive = Omit<OpenRecording, 'recording'> & {
+  recording: ArchiveRecording
+  rawManifest: Record<string, unknown> & { alignments: ArchiveAlignment[] }
+}
+
+export function closeRecording(open: OpenRecording | OpenArchive) {
   URL.revokeObjectURL(open.manifest)
   for (const url of open.media.values()) URL.revokeObjectURL(url)
 }
 
 const exampleFiles = new Map<string, Blob>()
 
-export async function openRecording(files?: File[]): Promise<OpenRecording> {
+export async function openJourney(files?: File[], example: 'room' | 'atmos' | 'igloo' = 'room'): Promise<OpenRecording | OpenArchive> {
   const local = files !== undefined
   const byName = new Map(files?.map(file => [file.name, file]))
   if (files && byName.size !== files.length) throw new Error('Choose files with unique names.')
@@ -27,24 +33,37 @@ export async function openRecording(files?: File[]): Promise<OpenRecording> {
       if (!file) throw new Error(`Missing evidence file ${name}.`)
       return file
     }
-    const cached = exampleFiles.get(name)
+    const cached = exampleFiles.get(`${example}/${name}`)
     if (cached) return cached
-    const response = await fetch(`${import.meta.env.BASE_URL}recordings/room/${name}`)
+    const response = await fetch(`${import.meta.env.BASE_URL}recordings/${example}/${name}`)
     if (!response.ok) throw new Error(`Could not load ${name}.`)
     const blob = await response.blob()
-    exampleFiles.set(name, blob)
+    exampleFiles.set(`${example}/${name}`, blob)
     return blob
   }
 
   const original = manifests?.[0] ?? await get('recording.json')
-  let recording: Recording
+  let recording: Recording | ArchiveRecording
+  let rawManifest: OpenArchive['rawManifest'] | undefined
   try {
-    recording = readRecording(await original.text())
+    const contents = await original.text()
+    const value = JSON.parse(contents)
+    if (value?.version === 2) {
+      recording = readArchive(value)
+      rawManifest = value
+    } else recording = readRecording(contents)
   } catch (error) {
     if (error instanceof SyntaxError) throw new Error('Choose a valid JSON recording manifest.')
     throw error
   }
-  const sources = await Promise.all(recording.arrivals.flatMap(({ samples }) => samples).map(async frame => {
+  const frames = recording.version === 1
+    ? recording.arrivals.flatMap(({ samples }) => samples)
+    : recording.runs.flatMap(({ frames }) => frames)
+  const mediaFiles = frames.flatMap(({ id, file }) => {
+    if (!file || (recording.version === 2 && local && !byName.has(file))) return []
+    return [{ id, file }]
+  })
+  const sources = await Promise.all(mediaFiles.map(async frame => {
     const file = await get(frame.file)
     const header = new Uint8Array(await file.slice(0, 3).arrayBuffer())
     if (header[0] !== 255 || header[1] !== 216 || header[2] !== 255) {
@@ -59,10 +78,14 @@ export async function openRecording(files?: File[]): Promise<OpenRecording> {
     }
     return [frame.id, jpeg] as const
   }))
-  return {
-    recording,
+  const resources = {
     local,
     manifest: URL.createObjectURL(original.slice(0, original.size, 'application/json')),
     media: new Map(sources.map(([id, blob]) => [id, URL.createObjectURL(blob)])),
   }
+  return recording.version === 1 ? { ...resources, recording } : { ...resources, recording, rawManifest: rawManifest! }
+}
+
+export function isArchive(open: OpenRecording | OpenArchive): open is OpenArchive {
+  return open.recording.version === 2
 }
