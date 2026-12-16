@@ -31,3 +31,81 @@ test('exports only the measurements in the previewed interval', async ({ context
   }
   expect(bytes.toString()).not.toMatch(/https?:|room-desktop|jump|\.jpg|framePng|sourceExcerpts/)
 })
+
+test('exports a masked frame and drops clip state when the session closes', async ({ context, page }) => {
+  await page.goto('/')
+  const panel = page.getByRole('region', { name: 'Evidence selection' })
+  await expect(panel).toBeVisible()
+  const privateMarker = 'PRIVATE_TEST_MARKER'
+  const original = await page.evaluate(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 40
+    const pixels = canvas.getContext('2d')!
+    pixels.fillStyle = '#ff00ff'
+    pixels.fillRect(0, 0, 20, 40)
+    pixels.fillStyle = '#ffffff'
+    pixels.fillRect(20, 0, 20, 40)
+    return Array.from(atob(canvas.toDataURL('image/jpeg').split(',')[1]), c => c.charCodeAt(0))
+  })
+  const marker = Buffer.from(privateMarker)
+  const jpeg = Buffer.concat([
+    Buffer.from(original.slice(0, 2)), Buffer.from([255, 254, 0, marker.length + 2]), marker,
+    Buffer.from(original.slice(2)),
+  ])
+  const fixture = new URL('../public/recordings/room/', import.meta.url)
+  const manifest = JSON.parse(await readFile(new URL('recording.json', fixture), 'utf8'))
+  manifest.source = 'https://private.example/' + privateMarker
+  manifest.title = privateMarker
+  manifest.arrivals[0].samples[0].id = privateMarker
+  manifest.arrivals[0].samples[0].file = privateMarker + '.jpg'
+  await context.setOffline(true)
+  await page.getByLabel('Open recording').setInputFiles([
+    { name: 'recording.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(manifest)) },
+    { name: privateMarker + '.jpg', mimeType: 'image/jpeg', buffer: jpeg },
+    ...await Promise.all(['jump-held.jpg', 'back.jpg', 'back-held.jpg'].map(async name => ({
+      name, mimeType: 'image/jpeg', buffer: await readFile(new URL(name, fixture)),
+    }))),
+  ])
+  await expect(page.getByRole('heading', { name: privateMarker })).toBeVisible()
+  await panel.getByLabel('Start (ms)').fill('70')
+  await panel.getByLabel('End (ms)').fill('150')
+  await panel.getByLabel('Include frame 1').check()
+  await panel.getByRole('button', { name: 'Add mask' }).click()
+  await panel.getByLabel('Width (%)').fill('50')
+  await panel.getByRole('button', { name: 'Preview export' }).click()
+  const image = panel.getByRole('img', { name: 'Exported frame 1' })
+  await expect(image).toBeVisible()
+  const previewSrc = await image.getAttribute('src')
+  const download = page.waitForEvent('download')
+  await panel.getByRole('link', { name: 'Save evidence file' }).click()
+  const bytes = await readFile(await (await download).path())
+  const data = JSON.parse(bytes.toString())
+  expect(bytes.toString()).not.toContain(privateMarker)
+  expect(data.samples[0]).not.toHaveProperty('signedInputPx')
+  expect(data.samples[0].framePng).toBe(previewSrc)
+  expect(Buffer.from(previewSrc!.split(',')[1], 'base64').includes(marker)).toBe(false)
+  const pixels = await image.evaluate(async (frame: HTMLImageElement) => {
+    await frame.decode()
+    const canvas = document.createElement('canvas')
+    canvas.width = frame.naturalWidth
+    canvas.height = frame.naturalHeight
+    const context = canvas.getContext('2d')!
+    context.drawImage(frame, 0, 0)
+    return [10, 30].map(x => Array.from(context.getImageData(x, 20, 1, 1).data))
+  })
+  expect(pixels[0]).toEqual([0, 0, 0, 255])
+  expect(pixels[1].slice(0, 3).every(value => value > 240)).toBe(true)
+  const originalUrl = await page.getByRole('link', { name: 'Open ' + privateMarker + ' evidence' }).getAttribute('href')
+  const originalBytes = await page.evaluate(async url => Array.from(new Uint8Array(
+    await (await fetch(url!)).arrayBuffer(),
+  )), originalUrl)
+  expect(Buffer.from(originalBytes)).toEqual(jpeg)
+  const objectUrl = await panel.getByRole('link', { name: 'Save evidence file' }).getAttribute('href')
+  await panel.getByRole('button', { name: 'Close evidence session' }).click()
+  await expect(panel.getByRole('link', { name: 'Save evidence file' })).toHaveCount(0)
+  expect(await page.evaluate(async url => fetch(url!).then(() => true, () => false), objectUrl)).toBe(false)
+  expect(await readFile(await (await download).path())).toEqual(bytes)
+  await panel.getByRole('button', { name: 'Start evidence session' }).click()
+  await expect(panel.getByLabel('Start (ms)')).toHaveValue('0')
+  await expect(panel.getByLabel('Include frame 1')).not.toBeChecked()
+})

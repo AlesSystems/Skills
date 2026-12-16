@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { roomEvidence, type EvidenceSelection, type EvidenceSource } from './evidence'
+import { exportFrame, fullMask, maskFields, validMask, type Mask } from './evidence-frame'
 import type { OpenRecording } from './local'
 
 export function EvidencePanel({ open }: { open: OpenRecording }) {
@@ -28,7 +29,7 @@ function revisionFor(source: EvidenceSource) {
   return revision
 }
 
-type Preview = EvidenceSelection & { text: string; file: Blob }
+type Preview = EvidenceSelection & { text: string; file: Blob; frames: { number: number; png: string }[] }
 
 function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () => void }) {
   const [trackIndex, setTrackIndex] = useState(0)
@@ -36,49 +37,86 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
   const [start, setStart] = useState('0')
   const [end, setEnd] = useState('')
   const [preview, setPreview] = useState<Preview>()
-  const [url, setUrl] = useState('')
+  const [download, setDownload] = useState<{ preview: Preview; url: string }>()
+  const [frames, setFrames] = useState<Record<string, Mask[]>>({})
+  const [error, setError] = useState('')
+  const [preparing, setPreparing] = useState(false)
+  const generation = useRef(0)
+  const revision = revisionFor(source)
+
+  useEffect(() => () => { ++generation.current }, [])
+
+  function invalidate() {
+    ++generation.current
+    setPreview(undefined)
+    setPreparing(false)
+    setError('')
+  }
+
+  function changeFrames(id: string, masks?: Mask[]) {
+    const next = { ...frames }
+    if (masks) next[id] = masks
+    else delete next[id]
+    setFrames(next)
+    invalidate()
+  }
   const effectiveEnd = end || String(Math.max(0, ...track.samples.map(sample => sample.captureMs.end)))
   const intervalMs = { start: Number(start), end: Number(effectiveEnd) }
   const inInterval = (timeMs: number) => intervalMs.start <= timeMs && timeMs <= intervalMs.end
   const samples = track.samples.filter(({ captureMs }) => inInterval(captureMs.start) && inInterval(captureMs.end))
   const valid = start.trim() !== '' && Number.isFinite(intervalMs.start) && Number.isFinite(intervalMs.end)
     && intervalMs.start <= intervalMs.end && samples.length > 0
-  const revision = useRef(crypto.randomUUID())
+  const validFrames = samples.every(sample => (frames[sample.localId] ?? []).every(validMask))
 
   useEffect(() => {
     if (!preview) return
     const download = URL.createObjectURL(preview.file)
-    setUrl(download)
+    setDownload({ preview, url: download })
     return () => URL.revokeObjectURL(download)
   }, [preview])
 
-  function buildPreview() {
-    const selection: EvidenceSelection = {
-      recordingRevision: revision.current,
-      selectionId: crypto.randomUUID(),
-      localSampleIds: new Map<string, string>(),
-    }
+  async function buildPreview() {
+    invalidate()
+    setPreparing(true)
+    const current = generation.current
+    const selectionId = crypto.randomUUID()
     const localSampleIds = new Map<string, string>()
-    const evidence = {
-      version: 1,
-      recordingRevision: selection.recordingRevision,
-      selectionId: selection.selectionId,
-      approach: track.approach,
-      intervalMs,
-      samples: samples.map(sample => {
+    try {
+      const entries = await Promise.all(samples.map(async sample => {
         const id = crypto.randomUUID()
         localSampleIds.set(id, sample.localId)
+        const masks = frames[sample.localId]
         return {
           id,
           captureMs: { start: sample.captureMs.start, end: sample.captureMs.end },
           positionCssPx: sample.positionCssPx,
           progress: sample.progress,
           signedInputPx: track.input && inInterval(track.input.timeMs) ? track.input.signedInputPx : undefined,
+          framePng: masks && sample.frameUrl ? await exportFrame(sample.frameUrl, masks) : undefined,
         }
-      }),
+      }))
+      if (current !== generation.current) return
+      const text = JSON.stringify({
+        version: 1,
+        recordingRevision: revision,
+        selectionId,
+        approach: track.approach,
+        intervalMs,
+        samples: entries,
+      }, null, 2)
+      setPreview({
+        recordingRevision: revision,
+        selectionId,
+        localSampleIds,
+        text,
+        file: new Blob([text], { type: 'application/json' }),
+        frames: entries.flatMap(({ framePng }, index) => framePng ? [{ number: index + 1, png: framePng }] : []),
+      })
+    } catch (failure) {
+      if (current === generation.current) setError(failure instanceof Error ? failure.message : 'Could not preview evidence.')
+    } finally {
+      if (current === generation.current) setPreparing(false)
     }
-    const text = JSON.stringify(evidence, null, 2)
-    setPreview({ ...selection, localSampleIds, text, file: new Blob([text], { type: 'application/json' }) })
   }
 
   return <>
@@ -86,28 +124,64 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
     <div className="evidence-controls">
       <label>Approach <select value={trackIndex} onChange={event => {
         setTrackIndex(Number(event.currentTarget.value))
-        setPreview(undefined)
+        setFrames({})
+        invalidate()
       }}>
         {source.tracks.map(({ label }, index) => <option key={index} value={index}>{label}</option>)}
       </select></label>
       <label>Start (ms) <input type="number" step="any" value={start} onChange={event => {
         setStart(event.currentTarget.value)
-        setPreview(undefined)
+        setFrames({})
+        invalidate()
       }} /></label>
       <label>End (ms) <input type="number" step="any" placeholder={effectiveEnd} value={end} onChange={event => {
         setEnd(event.currentTarget.value)
-        setPreview(undefined)
+        setFrames({})
+        invalidate()
       }} /></label>
     </div>
+    {samples.some(sample => sample.frameUrl) && <fieldset>
+      <legend>Optional frames</legend>
+      <p>Review visible text and private details. Add black masks where needed, then review the exported image.</p>
+      {samples.map((sample, index) => {
+        if (!sample.frameUrl) return null
+        const masks = frames[sample.localId]
+        return <div key={sample.localId}>
+          <label><input type="checkbox" checked={Boolean(masks)} onChange={event => {
+            changeFrames(sample.localId, event.currentTarget.checked ? [] : undefined)
+          }} /> Include frame {index + 1}</label>
+          <span> · {sample.captureMs.start}–{sample.captureMs.end} ms</span>
+          {masks && <fieldset>
+            <legend>Frame {index + 1} masks</legend>
+            {masks.map((mask, maskIndex) => <fieldset key={maskIndex} className="evidence-controls">
+              <legend>Mask {maskIndex + 1}</legend>
+              {maskFields.map(field => <label key={field}>{field} (%)
+                <input type="number" step="any" min="0" max="100" value={mask[field]} onChange={event => {
+                  const value = event.currentTarget.value
+                  changeFrames(sample.localId, masks.map((item, index) => index === maskIndex ? { ...item, [field]: value } : item))
+                }} />
+              </label>)}
+              <button className="secondary" onClick={() => {
+                changeFrames(sample.localId, masks.filter((_, index) => index !== maskIndex))
+              }}>Remove mask</button>
+            </fieldset>)}
+            <button className="secondary" onClick={() => changeFrames(sample.localId, [...masks, fullMask])}>Add mask</button>
+          </fieldset>}
+        </div>
+      })}
+    </fieldset>}
+    {!validFrames && <p role="status">Each mask needs a positive size and must fit inside the frame.</p>}
+    {error && <p role="alert">{error}</p>}
     {!valid && <p role="status">Choose an interval containing a full capture window.</p>}
     <div className="evidence-controls">
-      <button className="secondary" disabled={!valid} onClick={buildPreview}>Preview export</button>
+      <button className="secondary" disabled={!valid || !validFrames || preparing} onClick={() => void buildPreview()}>{preparing ? "Preparing preview…" : "Preview export"}</button>
       <button className="secondary" onClick={close}>Close evidence session</button>
     </div>
     {preview && <div>
       <p>{preview.file.size} bytes</p>
+      {preview.frames.map(({ number, png }) => <img className="evidence-frame" key={number} src={png} alt={`Exported frame ${number}`} />)}
       <pre className="evidence-json" tabIndex={0}><code>{preview.text}</code></pre>
-      {url && <a href={url} download="journey-evidence.json">Save evidence file</a>}
+      {download?.preview === preview && <a href={download.url} download="journey-evidence.json">Save evidence file</a>}
     </div>}
   </>
 }

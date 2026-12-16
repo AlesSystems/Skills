@@ -118,3 +118,9 @@ figcaption strong { color: var(--direction); font: 700 13px/1.5 ui-monospace, mo
   padding: 1rem;
   border: 1px solid currentColor;
 }
+
+.evidence-frame {
+  display: block;
+  max-width: 100%;
+  margin-block: 0.75rem;
+}
