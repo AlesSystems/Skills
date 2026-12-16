@@ -1,24 +1,30 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { closeRecording, openRecording, type OpenRecording } from './local'
+import { closeRecording, isArchive, openJourney, type OpenArchive, type OpenRecording } from './local'
 import { formatNumber } from './format'
+import type { ArchiveAlignment } from './archive-recording'
+import { ArchiveView } from './archive-view'
 import { Comparison } from './comparison'
 import { ReturnValidation } from './return-validation'
 import './style.css'
 
 function App() {
-  const [opened, setOpened] = useState<OpenRecording>()
+  const [opened, setOpened] = useState<OpenRecording | OpenArchive>()
+  const [edit, setEdit] = useState<{ manifest: string; alignments: ArchiveAlignment[] }>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(true)
   const request = useRef(0)
 
-  async function load(files?: File[]) {
+  async function load(files?: File[], example?: 'room' | 'atmos' | 'igloo') {
     const current = ++request.current
     setBusy(true)
     setError('')
     try {
-      const next = await openRecording(files)
-      if (current === request.current) setOpened(next)
+      const next = await openJourney(files, example)
+      if (current === request.current) {
+        setEdit(undefined)
+        setOpened(next)
+      }
       else closeRecording(next)
     } catch (failure) {
       if (current === request.current) {
@@ -32,12 +38,20 @@ function App() {
   useEffect(() => { void load() }, [])
   useEffect(() => () => { if (opened) closeRecording(opened) }, [opened])
 
+  const archive = useMemo(() => opened && isArchive(opened) && { ...opened,
+    recording: edit?.manifest === opened.manifest
+      ? { ...opened.recording, alignments: edit.alignments }
+      : opened.recording,
+  }, [opened, edit])
+
   return <>
     <header className="top">
       <div className="top-inner">
         <a href="./" className="brand"><span className="brand-icon" aria-hidden="true">◈</span> Journey Viewer</a>
         <div className="actions">
           <button type="button" className="secondary" onClick={() => void load()}>Room example</button>
+          <button type="button" className="secondary" onClick={() => void load(undefined, 'atmos')}>ATMOS archive</button>
+          <button type="button" className="secondary" onClick={() => void load(undefined, 'igloo')}>Igloo archive</button>
           <label className="picker">
             Open recording
             <input type="file" aria-label="Open recording" aria-describedby="open-help"
@@ -54,7 +68,9 @@ function App() {
       <p className="open-help" id="open-help">Select the manifest and its JPEG files together.</p>
       {busy && <p role="status">Opening recording…</p>}
       {error && <p role="alert">{error}</p>}
-      {opened && <>
+      {archive && <ArchiveView key={archive.manifest} open={archive}
+        onAlignmentsChange={alignments => setEdit({ manifest: archive.manifest, alignments })} />}
+      {opened && !isArchive(opened) && <>
         <section className="overview">
           <div>
             <p className="mode" role="status"><span aria-hidden="true" />

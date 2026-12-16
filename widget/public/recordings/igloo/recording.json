@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "id": "igloo",
+  "title": "Igloo",
+  "source": "https://www.igloo.inc/",
+  "runs": [
+    {
+      "id": "igloo-reversal",
+      "title": "Unmodified reversal",
+      "instrumented": false,
+      "source": "widget/evidence/igloo/replay-hold.txt",
+      "clock": {
+        "id": "igloo-reversal",
+        "origin": "Navigation-relative milliseconds in the hold run.",
+        "source": "widget/evidence/igloo/replay-hold.txt"
+      },
+      "input": [
+        {
+          "ms": 72066,
+          "deltaPx": 400
+        },
+        {
+          "ms": 72348,
+          "deltaPx": 400
+        },
+        {
+          "ms": 72632,
+          "deltaPx": 400
+        },
+        {
+          "ms": 72916,
+          "deltaPx": 400
+        },
+        {
+          "ms": 73416,
+          "deltaPx": -400
+        },
+        {
+          "ms": 73699,
+          "deltaPx": -400
+        },
+        {
+          "ms": 73982,
+          "deltaPx": -400
+        },
+        {
+          "ms": 74266,
+          "deltaPx": -400
+        }
+      ],
+      "frames": [
+        {
+          "id": "turn",
+          "window": [
+            73339,
+            73373
+          ],
+          "nativePx": 0,
+          "file": "replay-turn.jpg"
+        },
+        {
+          "id": "turnback",
+          "window": [
+            74266,
+            74307
+          ],
+          "nativePx": 0,
+          "file": "replay-turnback.jpg"
+        },
+        {
+          "id": "turnlate",
+          "window": [
+            75209,
+            75240
+          ],
+          "nativePx": 0,
+          "file": "replay-turnlate.jpg"
+        },
+        {
+          "id": "turnend",
+          "window": [
+            82241,
+            82272
+          ],
+          "nativePx": 0,
+          "file": "replay-turnend.jpg"
+        }
+      ],
+      "notes": "Chrome 159.0.8154.59, 960 \u00d7 600 CSS px, DPR 1. Capture listener recorded wheel input. Camera transform unavailable. The input reversal began 500 ms after the preceding burst."
+    },
+    {
+      "id": "igloo-instrumented",
+      "title": "Instrumented matched reversal",
+      "instrumented": true,
+      "source": "widget/evidence/igloo/replay-match.txt",
+      "clock": {
+        "id": "igloo-instrumented",
+        "origin": "Navigation-relative milliseconds in a separate instrumented run.",
+        "source": "widget/evidence/igloo/replay-match.txt"
+      },
+      "input": [
+        {
+          "ms": 37542,
+          "deltaPx": -573.3333129882812
+        }
+      ],
+      "frames": [
+        {
+          "id": "down0",
+          "window": [
+            37543,
+            37568
+          ],
+          "nativePx": 0,
+          "file": "replay-down0.jpg",
+          "virtual": {
+            "position": [
+              2.3444102975251053,
+              2.336084252221905
+            ],
+            "target": [
+              1.9200000152587893,
+              1.9200000152587893
+            ],
+            "autoCenter": [
+              false,
+              false
+            ],
+            "source": "widget/evidence/igloo/replay-match.txt"
+          }
+        },
+        {
+          "id": "down1",
+          "window": [
+            38421,
+            38434
+          ],
+          "nativePx": 0,
+          "file": "replay-down1.jpg",
+          "virtual": {
+            "position": [
+              1.9327233913033728,
+              1.931698152693429
+            ],
+            "target": [
+              1.9200000152587893,
+              1.9200000152587893
+            ],
+            "autoCenter": [
+              false,
+              false
+            ],
+            "source": "widget/evidence/igloo/replay-match.txt"
+          }
+        },
+        {
+          "id": "down2",
+          "window": [
+            39637,
+            39650
+          ],
+          "nativePx": 0,
+          "file": "replay-down2.jpg",
+          "virtual": {
+            "position": [
+              2.096904,
+              2.116249
+            ],
+            "target": [
+              2.096904,
+              2.116249
+            ],
+            "autoCenter": [
+              true,
+              true
+            ],
+            "source": "widget/evidence/igloo/replay-match.txt"
+          }
+        },
+        {
+          "id": "down8",
+          "window": [
+            45152,
+            45166
+          ],
+          "nativePx": 0,
+          "file": "replay-down8.jpg",
+          "virtual": {
+            "position": [
+              2.35,
+              2.35
+            ],
+            "target": [
+              2.35,
+              2.35
+            ],
+            "autoCenter": [
+              false,
+              false
+            ],
+            "source": "widget/evidence/igloo/replay-match.txt"
+          }
+        }
+      ],
+      "notes": "Chrome 159.0.8154.59, 960 \u00d7 600 CSS px, DPR 1. The routed controller module was modified to expose its state. Routing disabled normal caching. Camera transform unavailable."
+    },
+    {
+      "id": "igloo-map",
+      "title": "Unmodified journey map",
+      "instrumented": false,
+      "source": "widget/evidence/igloo/replay-map.txt",
+      "clock": {
+        "id": "igloo-map",
+        "origin": "Sequence index only. The map log does not timestamp individual frames.",
+        "source": "widget/evidence/igloo/replay-map.txt"
+      },
+      "input": [],
+      "frames": [
+        {
+          "id": "map-0",
+          "nativePx": 0,
+          "file": "replay-0.jpg"
+        },
+        {
+          "id": "map-1",
+          "nativePx": 0,
+          "file": "replay-1.jpg"
+        },
+        {
+          "id": "map-2",
+          "nativePx": 0,
+          "file": "replay-2.jpg"
+        }
+      ],
+      "notes": "Chrome 159.0.8154.59, 960 \u00d7 600 CSS px, DPR 1. The map logged body height 600 CSS px and scrollY 0. Camera transform unavailable.",
+      "nativeRangePx": 0
+    }
+  ],
+  "alignments": []
+}
