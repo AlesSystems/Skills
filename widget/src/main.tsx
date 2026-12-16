@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { closeRecording, openRecording, type OpenRecording } from './local'
+import { formatNumber } from './format'
 import { Comparison } from './comparison'
 import './style.css'
 
@@ -63,7 +64,7 @@ function App() {
           </div>
           <div className="offset">
             <span>Matched offset</span>
-            <strong>{opened.recording.offsetPx.toLocaleString('en-US')} / {opened.recording.rangePx.toLocaleString('en-US')}</strong>
+            <strong>{formatNumber(opened.recording.offsetPx)} / {formatNumber(opened.recording.rangePx)}</strong>
             <small>CSS px · {new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 2 })
               .format(opened.recording.offsetPx / opened.recording.rangePx)} of scroll range</small>
           </div>

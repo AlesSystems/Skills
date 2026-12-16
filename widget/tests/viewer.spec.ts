@@ -9,29 +9,54 @@ const bundle = ['recording.json', 'jump.jpg', 'jump-held.jpg', 'back.jpg', 'back
 test('reopen a local recording and preserve its original manifest and media', async ({ page }) => {
   await page.goto('/')
   const picker = page.getByLabel('Open recording')
-  await picker.setInputFiles(bundle)
-  await expect(page.getByText('Local recording opened')).toBeVisible()
-  await expect(page.getByText('room-desktop-2026-12-15', { exact: true })).toBeVisible()
-
-  await picker.setInputFiles(bundle.slice(0, -1))
-  await expect(page.getByRole('alert')).toContainText('back-held.jpg')
-  await expect(page.getByText('room-desktop-2026-12-15', { exact: true })).toBeVisible()
-
-  const corrupt = { name: 'back-held.jpg', mimeType: 'image/jpeg', buffer: Buffer.from([255, 216, 255]) }
-  const valid = await Promise.all(bundle.slice(0, -1).map(async (path, i) => ({
+  const files = await Promise.all(bundle.map(async (path, i) => ({
     name: basename(path),
     mimeType: i === 0 ? 'application/json' : 'image/jpeg',
     buffer: await readFile(path),
   })))
-  await picker.setInputFiles([...valid, corrupt])
-  await expect(page.getByRole('alert')).toContainText('back-held.jpg')
-  await expect(page.getByText('room-desktop-2026-12-15', { exact: true })).toBeVisible()
+  const manifest = JSON.parse(files[0].buffer.toString())
+  manifest.id = 'locally-reopened-room'
+  manifest.arrivals[0].input.deliveredMs = 25528
+  const fixture = (recording: unknown) => ({
+    ...files[0],
+    buffer: Buffer.from(JSON.stringify(recording, null, 2)),
+  })
+  const original = fixture(manifest)
+  const localBundle = [original, ...files.slice(1)]
+  const forward = page.getByRole('region', { name: 'Forward arrival' })
+  await picker.setInputFiles(localBundle)
+  await expect(page.getByText('Local recording opened')).toBeVisible()
+  await expect(page.getByText('locally-reopened-room', { exact: true })).toBeVisible()
+  await expect(forward.getByText('25,528 ms', { exact: true })).toBeVisible()
+  await expect(forward.getByText('25,528–25,567 ms', { exact: true })).toBeVisible()
+  await expect(forward.getByText('73–113 ms', { exact: true })).toBeVisible()
+
+  for (const invalidMs of [25493, 25568]) {
+    const invalid = structuredClone(manifest)
+    invalid.arrivals[0].input.deliveredMs = invalidMs
+    await picker.setInputFiles([fixture(invalid), ...files.slice(1)])
+    await expect(page.getByRole('alert')).toContainText('Delivery time')
+    await expect(page.getByText('locally-reopened-room', { exact: true })).toBeVisible()
+  }
+
+  await picker.setInputFiles(localBundle.slice(0, -1))
+  await expect(page.getByRole('alert')).toHaveText('Missing evidence file back-held.jpg.')
+  await expect(page.getByText('locally-reopened-room', { exact: true })).toBeVisible()
+  await expect(forward.getByText('25,528 ms', { exact: true })).toBeVisible()
+
+  const corrupt = { ...files[4], buffer: Buffer.from([255, 216, 255]) }
+  await picker.setInputFiles([...localBundle.slice(0, -1), corrupt])
+  await expect(page.getByRole('alert')).toHaveText('Evidence file back-held.jpg could not be decoded as JPEG.')
+  await expect(page.getByText('locally-reopened-room', { exact: true })).toBeVisible()
+  await expect(forward.getByText('25,528 ms', { exact: true })).toBeVisible()
 
   await page.reload()
-  await picker.setInputFiles(bundle)
+  await picker.setInputFiles(localBundle)
+  await expect(page.getByText('Local recording opened')).toBeVisible()
+  await expect(page.getByText('locally-reopened-room', { exact: true })).toBeVisible()
   const download = page.waitForEvent('download')
   await page.getByRole('link', { name: 'Recording manifest' }).click()
-  expect(await readFile(await (await download).path())).toEqual(await readFile(bundle[0]))
+  expect(await readFile(await (await download).path())).toEqual(original.buffer)
 })
 
 test('repeat the matched comparison and open original frames with the browser offline', async ({ context, page }) => {
@@ -47,7 +72,11 @@ test('repeat the matched comparison and open original frames with the browser of
   await expect(reverse.getByText('2,743–2,787 ms')).toBeVisible()
   await expect(forward.getByText('25,494 ms')).toBeVisible()
   await expect(reverse.getByText('20,422 ms')).toBeVisible()
-  await expect(page.getByText(/exact delivery and arrival times/)).toBeVisible()
+  await expect(forward.getByText('Last delivered input')).toBeVisible()
+  await expect(forward.getByText('Unknown', { exact: true })).toBeVisible()
+  await expect(reverse.getByText('Unknown', { exact: true })).toBeVisible()
+  await expect(forward.getByText('25,494–25,567 ms', { exact: true })).toBeVisible()
+  await expect(reverse.getByText('20,422–20,496 ms', { exact: true })).toBeVisible()
 
   await context.setOffline(true)
   for (const [region, sample, file] of [

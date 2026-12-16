@@ -13,7 +13,7 @@ const sample = z.object({
 })
 const arrival = z.object({
   direction: z.enum(['forward', 'reverse']),
-  input: z.object({ kind: z.literal('instant'), targetPx: px, beforePx: px, requestedMs: ms }),
+  input: z.object({ kind: z.literal('instant'), targetPx: px, beforePx: px, requestedMs: ms, deliveredMs: z.optional(ms) }),
   samples: z.tuple([sample, sample]),
 })
 const manifest = z.object({
@@ -33,7 +33,6 @@ const manifest = z.object({
 
 export type Recording = z.infer<typeof manifest>
 export type Arrival = z.infer<typeof arrival>
-export type Sample = z.infer<typeof sample>
 
 export function readRecording(contents: string): Recording {
   const unknown: unknown = JSON.parse(contents)
@@ -51,6 +50,10 @@ export function readRecording(contents: string): Recording {
     if (input.beforePx > rangePx || input.beforePx === offsetPx || input.targetPx !== offsetPx
       || forward !== (direction === 'forward')) {
       throw new Error('The input must match the direction and target of its arrival.')
+    }
+    if (input.deliveredMs !== undefined
+      && (input.deliveredMs < input.requestedMs || input.deliveredMs > samples[0].startMs)) {
+      throw new Error('Delivery time must fall between the input request and the first matching sample.')
     }
     let previousMs = input.requestedMs
     for (const frame of samples) {
@@ -73,6 +76,8 @@ export function alignArrival({ input, samples }: Arrival) {
   return {
     signedInputPx: input.targetPx - input.beforePx,
     inputMs: input.requestedMs,
+    deliveredMs: input.deliveredMs,
+    earliestArrivalMs: input.deliveredMs ?? input.requestedMs,
     observedBeforePx: input.beforePx,
     observedArrivalPx: samples[0].startPx,
     firstMatchMs: samples[0].startMs,
