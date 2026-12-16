@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "recordingRevision": "7b914692-f6c6-41f2-b1ed-4d9e1c902f7d",
+  "selectionId": "bbdd2720-207c-4d2e-88d2-283a22c93e23",
+  "approach": "forward",
+  "trackId": "6e2d6275-e7f7-40ac-9e3b-3b1b4b11f60e",
+  "intervalMs": {
+    "start": 0,
+    "end": 2784
+  },
+  "samples": [
+    {
+      "id": "c2a910d3-061e-4acf-8e4d-70f7bc4e0696",
+      "captureMs": {
+        "start": 73,
+        "end": 113
+      },
+      "positionCssPx": 1080,
+      "progress": 0.25,
+      "signedInputPx": 432
+    },
+    {
+      "id": "acea55dc-587a-416d-a4f0-05938a908393",
+      "captureMs": {
+        "start": 2727,
+        "end": 2784
+      },
+      "positionCssPx": 1080,
+      "progress": 0.25,
+      "signedInputPx": 432
+    }
+  ]
+}
