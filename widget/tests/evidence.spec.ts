@@ -176,4 +176,17 @@ test('keeps archive runs separate and exports only bounded timing and explicit g
   expect(gap.trackId).toMatch(/^[a-f0-9-]{36}$/)
   expect(gap.trackId).not.toBe(JSON.parse(json).trackId)
   await expect(panel.getByLabel('Include frame 1')).toHaveCount(0)
+
+  const atmos = new URL('../public/recordings/atmos/recording.json', import.meta.url)
+  await page.getByLabel('Open recording').setInputFiles({
+    name: 'recording.json', mimeType: 'application/json', buffer: await readFile(atmos),
+  })
+  await expect(page.getByText('Local archive opened')).toBeVisible()
+  await panel.getByLabel('Start (ms)').fill('20000')
+  await panel.getByLabel('End (ms)').fill('20050')
+  await panel.getByRole('button', { name: 'Preview export' }).click()
+  expect(JSON.parse((await code.textContent())!).samples[0]).toMatchObject({
+    captureMs: { start: 20001, end: 20028 },
+    missingFrame: true,
+  })
 })

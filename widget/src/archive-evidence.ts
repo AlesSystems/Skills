@@ -13,13 +13,14 @@ export function archiveEvidence(open: OpenArchive): EvidenceSource {
         inputs: run.input.map(input => ({ timeMs: input.ms - origin, signedInputPx: input.deltaPx })),
         samples: run.frames.flatMap(frame => {
           if (!frame.window) return []
+          const frameUrl = open.media.get(frame.id)
           return [{
             localId: frame.id,
             captureMs: { start: frame.window[0] - origin, end: frame.window[1] - origin },
             positionCssPx: frame.nativePx,
-            progress: range && frame.nativePx !== undefined ? frame.nativePx / range : undefined,
-            frameUrl: open.media.get(frame.id),
-            missingFrame: frame.gap ? true : undefined,
+            progress: range !== undefined && range > 0 && frame.nativePx !== undefined ? frame.nativePx / range : undefined,
+            frameUrl,
+            missingFrame: frameUrl ? undefined : true,
           }]
         }),
       }
