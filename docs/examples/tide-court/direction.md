@@ -1,6 +1,6 @@
 # Tide Court Studio direction
 
-**Draft 2 · `tide-court-v2` · Awaiting direction approval**
+**Approved direction · `tide-court-v2` · 16 December 2026**
 
 Tide Court is a fictional architecture studio. Prospective clients follow the
 copper gutter to a drawing table, see the room at dusk, and can arrange a visit.
@@ -20,7 +20,7 @@ On wide screens, place captions beside the focal subject. On portrait screens,
 keep the gutter, opening, and drawing in the center of the image and reserve
 space below for captions. Adjust framing for the viewport without changing
 chapter timing. Keep “Visit” and “Skip to project” accessible in both layouts.
-In this draft, “Skip to project” jumps directly to the project details and
+“Skip to project” jumps directly to the project details and
 moves focus to their heading. The offsets and checks below are proposed targets
 for the first prototype. Keep “Visit” available throughout. If “Arrange
 a visit” has focus when it hides below 90%, move focus to “Visit.” Both
@@ -135,5 +135,5 @@ measurement from displayed frame rate.
 
 Review the entrance first in wide and portrait. Verify the shot checks and
 direct jumps, reachable keyboard and touch controls, reduced motion, blocked
-assets and recovery at the current chapter. Device selection and framing are
-open decisions. All checks are pending. Approve this direction before scene work.
+assets and recovery at the current chapter. Physical device selection and final framing remain
+open. The user approved the visual direction, reversible journey and entrance-first sequence in Q1–Q3. Approval of the working entrance is pending.
