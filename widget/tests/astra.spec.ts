@@ -91,6 +91,6 @@ test('rejects invalid handoffs and clears claims when the preview changes or clo
   await expect(panel.getByRole('status')).toContainText('different evidence selection')
   await panel.getByRole('button', { name: 'Close evidence session' }).click()
   await expect(panel.getByLabel('Import Astra response')).toHaveCount(0)
-  await expect(observed).toHaveText(before)
+  await expect(observed).toHaveText(before, { useInnerText: true })
   expect(requests).toEqual([])
 })

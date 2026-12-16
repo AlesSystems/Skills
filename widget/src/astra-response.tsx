@@ -3,7 +3,7 @@ import { z } from 'zod'
 import type { EvidenceSelection, EvidenceSample } from './evidence'
 
 const model = 'gpt-6.3-astra'
-const nonempty = z.string().trim().min(1)
+const nonempty = z.string().refine(value => value.trim().length > 0)
 const responseSchema = z.object({
   recordingRevision: nonempty,
   selectionId: nonempty,
