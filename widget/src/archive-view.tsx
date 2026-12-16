@@ -14,8 +14,12 @@ function ArchiveFrame({ frame, run, media, alignments }: {
   alignments: ArchiveAlignment[]
 }) {
   const virtual = frame.virtual
-  return <figure className="archive-frame">
-    {media ? <img src={media} alt={frame.id} /> : <div className="archive-gap">
+  return <figure className={media ? "archive-frame" : "missing-frame"}>
+    {media ? <div className="photo">
+      <a href={media} target="_blank" rel="noopener noreferrer" aria-label={`Open ${frame.id} evidence`}>
+        <img src={media} alt={frame.id} />
+      </a>
+    </div> : <div className="archive-gap">
       <strong>Frame unavailable</strong><p>{frame.gap ?? `JPEG ${frame.file} was not selected.`}</p>
     </div>}
     <figcaption>
@@ -59,6 +63,12 @@ export function ArchiveView({ open, onAlignmentsChange }: {
   const timedReferences = references.filter(hasTimestamps)
   const alignments = recording.alignments.filter(item => item.from === run.clock.id)
 
+  const retained = run.frames.filter(frame => media.has(frame.id))
+  const gaps = run.frames.filter(frame => !media.has(frame.id))
+  const renderFrame = (frame: ArchiveRun['frames'][number]) =>
+    <ArchiveFrame key={frame.id} frame={frame} run={run}
+      media={media.get(frame.id)} alignments={alignments} />
+
   function align(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
@@ -74,7 +84,10 @@ export function ArchiveView({ open, onAlignmentsChange }: {
 
   return <section className="archive">
     <p className="mode"><span aria-hidden="true" />{open.local ? 'Local archive opened' : 'Built-in archive'}</p>
-    <h1>{recording.title}</h1>
+    <div className="archive-heading">
+      <h1>{recording.title}</h1>
+      <span>{retained.length} images · {gaps.length} missing</span>
+    </div>
     <section className="archive-run" aria-label="Run evidence">
       <label>Run <select value={selected} onChange={event => setSelected(event.target.value)}>
         {recording.runs.map(run => <option key={run.id} value={run.id}>{run.title}</option>)}
@@ -108,10 +121,11 @@ export function ArchiveView({ open, onAlignmentsChange }: {
         {run.input.map(event => <li key={event.ms}>{ms(event.ms)} · {event.deltaPx > 0 ? '+' : ''}{formatNumber(event.deltaPx)} CSS px</li>)}
       </ul> : <p>Timestamped wheel input unavailable</p>}
     </details>
-    <div className="archive-frames">
-      {run.frames.map(frame => <ArchiveFrame key={frame.id} frame={frame} run={run}
-        media={media.get(frame.id)} alignments={alignments} />)}
-    </div>
+    <div className="archive-frames">{retained.map(renderFrame)}</div>
+    {gaps.length > 0 && <section className="missing-frames" aria-label="Missing frames">
+      <h2>Missing frames</h2>
+      {gaps.map(renderFrame)}
+    </section>}
     <footer className="recording-meta">
       <div className="source"><span>Source</span><strong>{recording.source}</strong></div>
       <a href={download} download="recording.json">Recording manifest</a>
