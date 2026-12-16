@@ -47,3 +47,18 @@ test('keeps Igloo clocks separate and carries manual alignment into the manifest
   await expect(page.getByText('JPEG replay-turn.jpg was not selected.')).toBeVisible()
   await expect(page.getByText('73,216–73,250 ms', { exact: false })).toBeVisible()
 })
+
+test('keeps the first retained ATMOS image in view and opens it offline beside its gaps', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'ATMOS archive' }).click()
+  const image = page.getByRole('img', { name: 'idle20000', exact: true })
+  await expect(image).toBeInViewport({ ratio: 0.5, timeout: 1500 })
+  await expect(page.getByText('Frame unavailable', { exact: true })).toHaveCount(4)
+  await page.context().setOffline(true)
+  const popup = page.waitForEvent('popup')
+  await page.getByRole('link', { name: 'Open idle20000 evidence' }).click()
+  const original = await popup
+  await expect(original.locator('img')).toBeVisible()
+  expect(await original.locator('img').evaluate(img => img.naturalWidth)).toBe(960)
+})
