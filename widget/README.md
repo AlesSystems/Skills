@@ -36,3 +36,11 @@ npm test
 ```
 
 Set `PLAYWRIGHT_CHROME=1` when testing with an installed Chrome instead of Playwright’s Chromium.
+
+## Export selected evidence
+
+Choose an approach and a time interval in **Evidence selection**. For Room, times are relative to the approach's input request. Only complete capture windows inside the interval are eligible. The signed input is included when its request falls inside that interval.
+
+Select frames individually. Mask private image regions with black rectangles defined as percentages of the frame. Use a verified source excerpt only when it adds evidence, and remove private text from the excerpt before previewing. Check the previewed pixels, JSON and file size before saving. Frames export as re-encoded PNG pixels in the JSON file.
+
+Saving prepares a local file for a separate, manual handoff. Closing the evidence session drops the draft and preview. The recording and previously saved files remain available.

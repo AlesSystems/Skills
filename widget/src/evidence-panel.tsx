@@ -40,7 +40,7 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
   const [download, setDownload] = useState<{ preview: Preview; url: string }>()
   const [includeExcerpt, setIncludeExcerpt] = useState(false)
   const [excerpt, setExcerpt] = useState('')
-  const [frames, setFrames] = useState<Record<string, Mask[]>>({})
+  const [frames, setFrames] = useState(new Map<string, Mask[]>())
   const [error, setError] = useState('')
   const [preparing, setPreparing] = useState(false)
   const generation = useRef(0)
@@ -51,14 +51,15 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
   function invalidate() {
     ++generation.current
     setPreview(undefined)
+    setDownload(undefined)
     setPreparing(false)
     setError('')
   }
 
   function changeFrames(id: string, masks?: Mask[]) {
-    const next = { ...frames }
-    if (masks) next[id] = masks
-    else delete next[id]
+    const next = new Map(frames)
+    if (masks) next.set(id, masks)
+    else next.delete(id)
     setFrames(next)
     invalidate()
   }
@@ -69,7 +70,7 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
   const valid = start.trim() !== '' && Number.isFinite(intervalMs.start) && Number.isFinite(intervalMs.end)
     && intervalMs.start <= intervalMs.end && samples.length > 0
   const validExcerpt = !includeExcerpt || excerpt.trim() !== ''
-  const validFrames = samples.every(sample => (frames[sample.localId] ?? []).every(validMask))
+  const validFrames = samples.every(sample => (frames.get(sample.localId) ?? []).every(validMask))
 
   useEffect(() => {
     if (!preview) return
@@ -88,7 +89,7 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
       const entries = await Promise.all(samples.map(async sample => {
         const id = crypto.randomUUID()
         localSampleIds.set(id, sample.localId)
-        const masks = frames[sample.localId]
+        const masks = frames.get(sample.localId)
         return {
           id,
           captureMs: { start: sample.captureMs.start, end: sample.captureMs.end },
@@ -129,19 +130,25 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
     <div className="evidence-controls">
       <label>Approach <select value={trackIndex} onChange={event => {
         setTrackIndex(Number(event.currentTarget.value))
-        setFrames({})
+        setFrames(new Map())
+        setIncludeExcerpt(false)
+        setExcerpt('')
         invalidate()
       }}>
         {source.tracks.map(({ label }, index) => <option key={index} value={index}>{label}</option>)}
       </select></label>
       <label>Start (ms) <input type="number" step="any" value={start} onChange={event => {
         setStart(event.currentTarget.value)
-        setFrames({})
+        setFrames(new Map())
+        setIncludeExcerpt(false)
+        setExcerpt('')
         invalidate()
       }} /></label>
       <label>End (ms) <input type="number" step="any" placeholder={effectiveEnd} value={end} onChange={event => {
         setEnd(event.currentTarget.value)
-        setFrames({})
+        setFrames(new Map())
+        setIncludeExcerpt(false)
+        setExcerpt('')
         invalidate()
       }} /></label>
     </div>
@@ -150,7 +157,7 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
       <p>Review visible text and private details. Add black masks where needed, then review the exported image.</p>
       {samples.map((sample, index) => {
         if (!sample.frameUrl) return null
-        const masks = frames[sample.localId]
+        const masks = frames.get(sample.localId)
         return <div key={sample.localId}>
           <label><input type="checkbox" checked={Boolean(masks)} onChange={event => {
             changeFrames(sample.localId, event.currentTarget.checked ? [] : undefined)

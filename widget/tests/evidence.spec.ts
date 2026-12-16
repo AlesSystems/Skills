@@ -5,6 +5,10 @@ test('exports only the measurements in the previewed interval', async ({ context
   await page.goto('/')
   const panel = page.getByRole('region', { name: 'Evidence selection' })
   await expect(panel).toBeVisible()
+  const outboundRequests: string[] = []
+  page.on('request', request => {
+    if (/^https?:/.test(request.url())) outboundRequests.push(request.url())
+  })
   await context.setOffline(true)
   await panel.getByLabel('End (ms)').fill('150')
   await panel.getByRole('button', { name: 'Preview export' }).click()
@@ -26,6 +30,7 @@ test('exports only the measurements in the previewed interval', async ({ context
     }],
   })
   expect(data.samples).toHaveLength(1)
+  expect(outboundRequests).toEqual([])
   for (const id of [data.recordingRevision, data.selectionId, data.samples[0].id]) {
     expect(id).toMatch(/^[a-f0-9-]{36}$/)
   }
