@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "room-desktop-2026-12-15",
+  "title": "Room reversal",
+  "source": "https://3-d-template-website.vercel.app/",
+  "capturedAt": "2026-12-15T21:16:57.516Z",
+  "browser": "159.0.8154.59",
+  "clock": "page-performance-now-ms",
+  "inputConvention": "pre-command-absolute-css-px",
+  "viewport": {
+    "width": 960,
+    "height": 540
+  },
+  "rangePx": 4320,
+  "offsetPx": 1080,
+  "arrivals": [
+    {
+      "direction": "forward",
+      "input": {
+        "kind": "instant",
+        "targetPx": 1080,
+        "beforePx": 648,
+        "requestedMs": 25494
+      },
+      "samples": [
+        {
+          "id": "jump",
+          "file": "jump.jpg",
+          "startMs": 25567,
+          "endMs": 25607,
+          "startPx": 1080,
+          "endPx": 1080
+        },
+        {
+          "id": "jump-held",
+          "file": "jump-held.jpg",
+          "startMs": 28221,
+          "endMs": 28278,
+          "startPx": 1080,
+          "endPx": 1080
+        }
+      ]
+    },
+    {
+      "direction": "reverse",
+      "input": {
+        "kind": "instant",
+        "targetPx": 1080,
+        "beforePx": 1512,
+        "requestedMs": 20422
+      },
+      "samples": [
+        {
+          "id": "back",
+          "file": "back.jpg",
+          "startMs": 20496,
+          "endMs": 20543,
+          "startPx": 1080,
+          "endPx": 1080
+        },
+        {
+          "id": "back-held",
+          "file": "back-held.jpg",
+          "startMs": 23165,
+          "endMs": 23209,
+          "startPx": 1080,
+          "endPx": 1080
+        }
+      ]
+    }
+  ]
+}
