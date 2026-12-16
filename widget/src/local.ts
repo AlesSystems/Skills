@@ -78,10 +78,3 @@ export async function openJourney(files?: File[], example: 'room' | 'atmos' | 'i
 export function isArchive(open: OpenRecording | OpenArchive): open is OpenArchive {
   return open.recording.version === 2
 }
-
-export async function openRecording(files?: File[]): Promise<OpenRecording> {
-  const opened = await openJourney(files)
-  if (!isArchive(opened)) return opened
-  closeRecording(opened)
-  throw new Error('Choose a valid version 1 Room recording manifest.')
-}

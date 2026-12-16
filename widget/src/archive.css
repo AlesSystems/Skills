@@ -5,3 +5,34 @@
 }
 .archive-frames figure { margin: 0; }
 .archive-frames img { display: block; width: 100%; }
+.archive { padding-block: 1rem; }
+.archive-run, .archive-frame {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  margin-block: 1rem;
+  padding: 1rem;
+  min-width: 0;
+}
+.archive-run summary { cursor: pointer; }
+.archive-run small, .archive-frame small { overflow-wrap: anywhere; color: var(--muted); }
+.archive-alignment { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.archive-alignment label { display: grid; gap: .25rem; }
+.archive input, .archive select {
+  color: inherit;
+  background: #111019;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  font: inherit;
+  max-width: 100%;
+  padding: .35rem;
+}
+.archive-gap {
+  display: grid;
+  align-content: center;
+  aspect-ratio: 16 / 9;
+  padding: 1rem;
+  border: 1px dashed var(--line);
+}
+.archive-muted { color: var(--muted); }
+.actions { flex-wrap: wrap; }

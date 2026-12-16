@@ -9,7 +9,7 @@ const frame = z.object({
   id,
   file: z.optional(z.string().check(z.regex(/^[a-zA-Z0-9][a-zA-Z0-9_-]*\.jpg$/i))),
   gap: z.optional(label),
-  window: window,
+  window: z.optional(window),
   nativePx: z.optional(z.number()),
   virtual: z.optional(z.object({
     position: z.tuple([z.number(), z.number()]),
@@ -50,6 +50,7 @@ export function readArchive(value: unknown): ArchiveRecording {
   const recording = result.data
   const runIds = new Set<string>()
   const clocks = new Set<string>()
+  const timedClocks = new Set<string>()
   const frames = new Set<string>()
   for (const run of recording.runs) {
     if (runIds.has(run.id) || clocks.has(run.clock.id)) {
@@ -57,8 +58,9 @@ export function readArchive(value: unknown): ArchiveRecording {
     }
     runIds.add(run.id)
     clocks.add(run.clock.id)
+    if (run.frames.some(frame => frame.window) || run.input.length) timedClocks.add(run.clock.id)
     for (const frame of run.frames) {
-      if (frames.has(frame.id) || Boolean(frame.file) === Boolean(frame.gap) || frame.window[1] < frame.window[0]) {
+      if (frames.has(frame.id) || Boolean(frame.file) === Boolean(frame.gap) || (frame.window && frame.window[1] < frame.window[0])) {
         throw new Error('Each archive sample needs a unique ID, a capture window and either a JPEG or a gap.')
       }
       frames.add(frame.id)
@@ -67,8 +69,8 @@ export function readArchive(value: unknown): ArchiveRecording {
   const pairs = new Set<string>()
   for (const { from, to } of recording.alignments) {
     const pair = `${from}:${to}`
-    if (from === to || !clocks.has(from) || !clocks.has(to) || pairs.has(pair)) {
-      throw new Error('Manual alignment must identify two distinct archive clocks and be unique.')
+    if (from === to || !timedClocks.has(from) || !timedClocks.has(to) || pairs.has(pair)) {
+      throw new Error('Manual alignment must identify two distinct timestamped archive clocks and be unique.')
     }
     pairs.add(pair)
   }
