@@ -32,6 +32,9 @@ test("keyboard and touch visitors can reach project and visit details", async ({
   const visitLink = page.getByRole("link", { name: "Visit", exact: true });
 
   if (isMobile) {
+    await projectLink.tap();
+    await expect(page.locator("#project")).toBeFocused();
+    await page.getByRole("link", { name: /Return to the entrance/ }).tap();
     await visitLink.tap();
   } else {
     await page.keyboard.press("Tab");
@@ -84,4 +87,48 @@ test("retry restores the 3D entrance at the current offset after a blocked scene
   await expect(page.locator("#still")).toBeHidden();
   await expect(page.locator("#progress")).toHaveText("40%");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(800);
+});
+
+test("retry recovers the current view after the WebGL context is lost", async ({ page }) => {
+  await page.goto("/");
+  const scene = page.locator("#scene");
+  await expect(scene).toBeVisible();
+  await scrollTo(page, 800, "40%");
+  await scene.evaluate((canvas) => {
+    canvas.getContext("webgl2").getExtension("WEBGL_lose_context").loseContext();
+  });
+
+  const retry = page.getByRole("button", { name: /retry/i });
+  await expect(retry).toBeVisible();
+  await expect(page.locator("#still")).toBeVisible();
+  await retry.click();
+  await expect(scene).toBeVisible();
+  await expect(page.locator("#still")).toBeHidden();
+  await expect(page.locator("#progress")).toHaveText("40%");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(800);
+});
+
+test("the entrance controls move the same native scroll position", async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const advance = page.getByRole("button", { name: "Scroll to enter" });
+
+  if (isMobile) {
+    await advance.tap();
+  } else {
+    await advance.focus();
+    await page.keyboard.press("Space");
+  }
+  await expect(page.locator("#progress")).toHaveText("36%");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(400);
+
+  const rail = page.getByRole("slider", { name: "Entrance position" });
+  await rail.focus();
+  await page.keyboard.press("End");
+  await expect(page.locator("#progress")).toHaveText("46%");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(1400);
+
+  await page.getByRole("button", { name: "Return to start" }).click();
+  await expect(page.locator("#progress")).toHaveText("32%");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
