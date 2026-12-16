@@ -21,7 +21,7 @@ export const recordedArrivalTiming = 'Actual arrival timing is unknown. The firs
 
 export function validationSampleLabel(source: ValidationEvidence['source'], delayMs: number) {
   if (delayMs !== 0) return `+${delayMs / 1000} s`
-  return source === 'recording' ? 'First matching capture' : 'Arrival timing'
+  return source === 'recording' ? 'First matching capture' : 'Arrival'
 }
 
 type Verdict = 'pass' | 'fail' | 'unknown'

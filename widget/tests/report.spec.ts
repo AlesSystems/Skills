@@ -107,7 +107,7 @@ test('attributes imported checklist results and separates synthetic evidence', a
   await expect(page.getByText('Imported checklist', { exact: false })).toBeVisible()
   await expect(page.getByText('acceptance.json', { exact: false })).toBeVisible()
   await expect(page.getByText('Synthetic example evidence', { exact: false })).toBeVisible()
-  const arrival = page.getByRole('row', { name: /^Arrival timing/ })
+  const arrival = page.getByRole('row', { name: /^Arrival/ })
   await expect(arrival).toBeVisible()
   await expect(arrival.getByRole('link')).toHaveCount(0)
 })

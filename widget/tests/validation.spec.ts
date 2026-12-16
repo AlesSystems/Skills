@@ -15,7 +15,7 @@ test('reviews synthetic returns and preserves the opened recording in exploratio
   await check.getByLabel('Evidence source').selectOption('corrected')
   await expect(check.getByRole('cell', { name: 'Pass', exact: true })).toHaveCount(3)
   await check.getByLabel('Evidence source').selectOption('truncated')
-  await expect(check.getByRole('row', { name: /Arrival timing.*Pass/ })).toHaveCount(1)
+  await expect(check.getByRole('row', { name: /Arrival.*Pass/ })).toHaveCount(1)
   await expect(check.getByRole('cell', { name: 'Unknown', exact: true })).toHaveCount(2)
   await check.getByRole('button', { name: 'Exploration', exact: true }).click()
   await expect(check.getByRole('columnheader', { name: 'Verdict' })).toHaveCount(0)
