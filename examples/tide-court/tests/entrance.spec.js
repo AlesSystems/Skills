@@ -60,6 +60,7 @@ test("reduced motion follows preference changes at the current position", async 
   const still = page.locator("#still");
   const scene = page.locator("#scene");
   await expect(still).toBeVisible();
+  await still.evaluate(image => image.decode());
   await expect(scene).toBeHidden();
   await scrollTo(page, 800, "40%");
 
