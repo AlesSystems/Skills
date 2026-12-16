@@ -82,7 +82,7 @@ function App() {
         </nav>
         <ReportExport key={opened.manifest} open={archive || opened} review={review} response={response} />
       </div>}
-      {archive && <ArchiveView key={archive.manifest} open={archive}
+      {archive && <ArchiveView key={archive.manifest} open={archive} edited={edit?.manifest === archive.manifest}
         onAlignmentsChange={alignments => setEdit({ manifest: archive.manifest, alignments })} />}
       {opened && isArchive(opened) && <EvidencePanel open={opened} onResponseChange={setResponse} />}
       {opened && !isArchive(opened) && <>

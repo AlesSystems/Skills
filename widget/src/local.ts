@@ -1,4 +1,4 @@
-import { readArchive, type ArchiveRecording } from './archive-recording'
+import { readArchive, type ArchiveAlignment, type ArchiveRecording } from './archive-recording'
 import { readRecording, type Recording } from './recording'
 
 export type OpenRecording = {
@@ -8,7 +8,10 @@ export type OpenRecording = {
   local: boolean
 }
 
-export type OpenArchive = Omit<OpenRecording, 'recording'> & { recording: ArchiveRecording }
+export type OpenArchive = Omit<OpenRecording, 'recording'> & {
+  recording: ArchiveRecording
+  rawManifest: Record<string, unknown> & { alignments: ArchiveAlignment[] }
+}
 
 export function closeRecording(open: OpenRecording | OpenArchive) {
   URL.revokeObjectURL(open.manifest)
@@ -41,10 +44,14 @@ export async function openJourney(files?: File[], example: 'room' | 'atmos' | 'i
 
   const original = manifests?.[0] ?? await get('recording.json')
   let recording: Recording | ArchiveRecording
+  let rawManifest: OpenArchive['rawManifest'] | undefined
   try {
     const contents = await original.text()
     const value = JSON.parse(contents)
-    recording = value?.version === 2 ? readArchive(value) : readRecording(contents)
+    if (value?.version === 2) {
+      recording = readArchive(value)
+      rawManifest = value
+    } else recording = readRecording(contents)
   } catch (error) {
     if (error instanceof SyntaxError) throw new Error('Choose a valid JSON recording manifest.')
     throw error
@@ -76,7 +83,7 @@ export async function openJourney(files?: File[], example: 'room' | 'atmos' | 'i
     manifest: URL.createObjectURL(original.slice(0, original.size, 'application/json')),
     media: new Map(sources.map(([id, blob]) => [id, URL.createObjectURL(blob)])),
   }
-  return recording.version === 1 ? { ...resources, recording } : { ...resources, recording }
+  return recording.version === 1 ? { ...resources, recording } : { ...resources, recording, rawManifest: rawManifest! }
 }
 
 export function isArchive(open: OpenRecording | OpenArchive): open is OpenArchive {

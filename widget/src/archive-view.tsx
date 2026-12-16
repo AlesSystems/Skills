@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import type { ArchiveAlignment, ArchiveRun } from './archive-recording'
+import { alignmentsForClock, hasTimestamps, sameClockPair, type ArchiveAlignment, type ArchiveRun } from './archive-recording'
 import { formatNumber } from './format'
 import type { OpenArchive } from './local'
 import './archive.css'
@@ -43,25 +43,32 @@ function ArchiveFrame({ frame, run, media, alignments }: {
   </figure>
 }
 
-export function ArchiveView({ open, onAlignmentsChange }: {
+export function ArchiveView({ open, edited, onAlignmentsChange }: {
   open: OpenArchive
+  edited: boolean
   onAlignmentsChange: (alignments: ArchiveAlignment[]) => void
 }) {
   const { recording, media } = open
-  const [download, setDownload] = useState(open.manifest)
+  const [editedDownload, setEditedDownload] = useState<string>()
   useEffect(() => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(recording, null, 2) + '\n'], {
+    if (!edited) return
+    const alignments = recording.alignments.map(entry => {
+      const original = open.rawManifest.alignments.find(raw => raw.from === entry.from && raw.to === entry.to)
+        ?? open.rawManifest.alignments.find(raw => sameClockPair(raw, entry.from, entry.to))
+      return { ...original, ...entry }
+    })
+    const manifest = { ...open.rawManifest, alignments }
+    const url = URL.createObjectURL(new Blob([JSON.stringify(manifest, null, 2) + '\n'], {
       type: 'application/json',
     }))
-    setDownload(url)
+    setEditedDownload(url)
     return () => URL.revokeObjectURL(url)
-  }, [recording])
+  }, [edited, open.rawManifest, recording.alignments])
   const [selected, setSelected] = useState(recording.runs[0].id)
   const run = recording.runs.find(run => run.id === selected)!
   const references = recording.runs.filter(candidate => candidate.id !== run.id)
-  const hasTimestamps = (run: ArchiveRun) => run.input.length > 0 || run.frames.some(frame => frame.window)
   const timedReferences = references.filter(hasTimestamps)
-  const alignments = recording.alignments.filter(item => item.from === run.clock.id)
+  const alignments = alignmentsForClock(recording.alignments, run.clock.id)
 
   const retained = run.frames.filter(frame => media.has(frame.id))
   const gaps = run.frames.filter(frame => !media.has(frame.id))
@@ -77,7 +84,7 @@ export function ArchiveView({ open, onAlignmentsChange }: {
     const offsetMs = Number(form.get('offset'))
     if (!origin || !Number.isFinite(offsetMs)) return
     const from = run.clock.id
-    onAlignmentsChange([...recording.alignments.filter(item => item.from !== from || item.to !== to),
+    onAlignmentsChange([...recording.alignments.filter(item => !sameClockPair(item, from, to)),
       { from, to, origin, offsetMs }])
     event.currentTarget.reset()
   }
@@ -101,7 +108,7 @@ export function ArchiveView({ open, onAlignmentsChange }: {
         {references.map(ref => {
           const alignment = alignments.find(item => item.to === ref.clock.id)
           return <p key={ref.clock.id}>{alignment
-            ? `Manual alignment to ${ref.title} · ${ms(alignment.offsetMs)} · Origin ${alignment.origin}`
+            ? `${alignment.derived ? 'Derived' : 'Manual'} alignment to ${ref.title} · ${ms(alignment.offsetMs)} · Origin ${alignment.origin}`
             : `Clock alignment unavailable · ${ref.title}`}</p>
         })}
         {hasTimestamps(run) && timedReferences.length > 0 && <form className="archive-alignment" key={run.id} onSubmit={align}>
@@ -128,7 +135,7 @@ export function ArchiveView({ open, onAlignmentsChange }: {
     </section>}
     <footer className="recording-meta">
       <div className="source"><span>Source</span><strong>{recording.source}</strong></div>
-      <a href={download} download="recording.json">Recording manifest</a>
+      <a href={editedDownload ?? open.manifest} download="recording.json">Recording manifest</a>
     </footer>
   </section>
 }

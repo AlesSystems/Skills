@@ -44,6 +44,26 @@ export type ArchiveRecording = z.infer<typeof archive>
 export type ArchiveRun = z.infer<typeof run>
 export type ArchiveAlignment = z.infer<typeof alignment>
 
+export function hasTimestamps(run: ArchiveRun) {
+  return run.input.length > 0 || run.frames.some(frame => frame.window)
+}
+
+export function sameClockPair(alignment: ArchiveAlignment, from: string, to: string) {
+  return (alignment.from === from && alignment.to === to) || (alignment.from === to && alignment.to === from)
+}
+
+export function alignmentsForClock(alignments: ArchiveAlignment[], clock: string) {
+  const references = new Map<string, ArchiveAlignment & { derived: boolean }>()
+  for (const entry of alignments) {
+    if (entry.from === clock && !references.has(entry.to)) {
+      references.set(entry.to, { ...entry, derived: false })
+    } else if (entry.to === clock && !references.has(entry.from)) {
+      references.set(entry.from, { ...entry, from: clock, to: entry.from, offsetMs: -entry.offsetMs, derived: true })
+    }
+  }
+  return [...references.values()]
+}
+
 export function readArchive(value: unknown): ArchiveRecording {
   const result = archive.safeParse(value)
   if (!result.success) throw new Error('Choose a valid version 2 journey archive.')
@@ -58,7 +78,7 @@ export function readArchive(value: unknown): ArchiveRecording {
     }
     runIds.add(run.id)
     clocks.add(run.clock.id)
-    if (run.frames.some(frame => frame.window) || run.input.length) timedClocks.add(run.clock.id)
+    if (hasTimestamps(run)) timedClocks.add(run.clock.id)
     for (const frame of run.frames) {
       if (frames.has(frame.id) || Boolean(frame.file) === Boolean(frame.gap) || (frame.window && frame.window[1] < frame.window[0])) {
         throw new Error('Each archive sample needs a unique ID, a capture window and either a JPEG or a gap.')

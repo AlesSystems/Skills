@@ -14,6 +14,16 @@ test('opens the ATMOS archive with unknown native range and an explicit missing 
 test('keeps Igloo clocks separate and carries manual alignment into the manifest', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Igloo archive' }).click()
+  const original = JSON.parse(readFileSync('public/recordings/igloo/recording.json', 'utf8'))
+  original.runs[0].customEvidence = { preserved: true }
+  const raw = Buffer.from(JSON.stringify(original) + '\n\n')
+  await page.getByLabel('Open recording').setInputFiles({
+    name: 'recording.json', mimeType: 'application/json', buffer: raw,
+  })
+  await expect(page.getByText('Local archive opened')).toBeVisible()
+  const originalDownload = page.waitForEvent('download')
+  await page.getByRole('link', { name: 'Recording manifest' }).click()
+  expect(readFileSync((await (await originalDownload).path())!)).toEqual(raw)
   await expect(page.getByText('Clock alignment unavailable · Instrumented matched reversal', { exact: true })).toBeVisible()
   await expect(page.getByText('Camera transform unavailable', { exact: false })).toBeVisible()
   await page.getByRole('combobox', { name: 'Run', exact: true }).selectOption('igloo-map')
@@ -25,6 +35,11 @@ test('keeps Igloo clocks separate and carries manual alignment into the manifest
   await page.getByRole('button', { name: 'Apply manual alignment' }).click()
   await expect(page.getByText('Analyst compared visible reversal landmarks', { exact: false })).toBeVisible()
   await expect(page.getByText('73,216–73,250 ms', { exact: false })).toBeVisible()
+  await page.getByRole('combobox', { name: 'Run', exact: true }).selectOption('igloo-instrumented')
+  await expect(page.getByText(/Derived alignment.*123 ms.*Analyst compared/)).toBeVisible()
+  await page.getByLabel('Offset (ms)').fill('123')
+  await page.getByLabel('Alignment origin').fill('Analyst compared visible reversal landmarks')
+  await page.getByRole('button', { name: 'Apply manual alignment' }).click()
   const download = page.waitForEvent('download')
   await page.getByRole('link', { name: 'Recording manifest' }).click()
   const saved = await download
@@ -32,8 +47,9 @@ test('keeps Igloo clocks separate and carries manual alignment into the manifest
   const chunks = []
   for await (const chunk of stream) chunks.push(chunk)
   const manifest = Buffer.concat(chunks)
+  expect(JSON.parse(manifest.toString()).runs).toEqual(original.runs)
   expect(JSON.parse(manifest.toString()).alignments).toEqual([
-    { from: 'igloo-reversal', to: 'igloo-instrumented', offsetMs: -123, origin: 'Analyst compared visible reversal landmarks' },
+    { from: 'igloo-instrumented', to: 'igloo-reversal', offsetMs: 123, origin: 'Analyst compared visible reversal landmarks' },
   ])
   const igloo = resolve('public/recordings/igloo')
   const jpegs = readdirSync(igloo).filter(file => file.endsWith('.jpg') && file !== 'replay-turn.jpg').map(name => ({ name, mimeType: 'image/jpeg', buffer: readFileSync(resolve(igloo, name)) }))
@@ -45,6 +61,10 @@ test('keeps Igloo clocks separate and carries manual alignment into the manifest
   ])
   await expect(page.getByText('Local archive opened')).toBeVisible()
   await expect(page.getByText('JPEG replay-turn.jpg was not selected.')).toBeVisible()
+  const reportDownload = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export offline report' }).click()
+  const report = readFileSync((await (await reportDownload).path())!, 'utf8')
+  expect(report).toContain('Original source logs were unavailable in this local import.')
   await expect(page.getByText('73,216–73,250 ms', { exact: false })).toBeVisible()
 })
 

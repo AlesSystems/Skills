@@ -52,7 +52,10 @@ test('exports the latest manual alignment as inert text alongside the original c
   const requests: string[] = []
   page.on('request', request => { if (/^https?:/.test(request.url())) requests.push(request.url()) })
   await page.goto(pathToFileURL(reportPath).href)
-  await expect(page.getByText(origin, { exact: false })).toBeVisible()
+  const manual = page.locator('p').filter({ hasText: 'Manual alignment to' })
+  const derived = page.locator('p').filter({ hasText: 'Derived alignment to' })
+  await expect(manual).toContainText(`-123 ms · Origin ${origin}`)
+  await expect(derived).toContainText(`123 ms · Origin ${origin}`)
   await expect(page.getByText('Earlier offset', { exact: false })).toHaveCount(0)
   await expect(page.getByText('Capture window 73,339–73,373 ms', { exact: false })).toBeVisible()
   await expect(page.getByText('Manual window 73,216–73,250 ms', { exact: false })).toBeVisible()

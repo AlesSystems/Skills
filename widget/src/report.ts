@@ -1,4 +1,5 @@
 import styles from './report.css?inline'
+import { alignmentsForClock } from './archive-recording'
 import { formatNumber } from './format'
 import { isArchive, type OpenArchive, type OpenRecording } from './local'
 import type { ValidationReview } from './return-validation'
@@ -75,7 +76,7 @@ function archiveEvidence(
     return path ? link(sources.get(path)!.anchor, label) : escape(label)
   }
   return recording.runs.map(run => {
-    const alignments = recording.alignments.filter(alignment => alignment.from === run.clock.id)
+    const alignments = alignmentsForClock(recording.alignments, run.clock.id)
     return `<article id="${anchor('run', run.id)}"><h3>${escape(run.title)}</h3>
       ${item('Manifest', `${run.instrumented ? 'Instrumented' : 'Unmodified'} run · ${escape(run.notes)}`)}
       ${item('Source', source(run.source))}
@@ -86,7 +87,7 @@ function archiveEvidence(
       ${recording.runs.length > 1 ? recording.runs.filter(other => other !== run).map(other => {
         const alignment = alignments.find(entry => entry.to === other.clock.id)
         return alignment
-          ? item('Human judgment', `Manual alignment to ${link(anchor('run', other.id), other.title)}
+          ? item('Human judgment', `${alignment.derived ? 'Derived' : 'Manual'} alignment to ${link(anchor('run', other.id), other.title)}
               · ${ms(alignment.offsetMs)} · Origin ${escape(alignment.origin)}`)
           : item('Unknown', `Clock alignment unavailable · ${link(anchor('run', other.id), other.title)}`)
       }).join('') : ''}
@@ -187,6 +188,7 @@ export async function renderReport(open: OpenRecording | OpenArchive, review?: V
     + item('Unknown', 'Verified source findings unavailable in the recording.')
   const sections = [
     ['camera', 'Camera trajectories', item('Observation', frames) + item('Unknown', 'Camera pose, lens and trajectory measurements unavailable.')],
+    + (archived && open.local ? item('Unknown', 'Original source logs were unavailable in this local import. Source attributions come from the manifest.') : '')
     ['scroll', 'Scroll mechanics', item('Observation', motion) + virtual + item('Unknown',
       'Exact arrival and hold timing unavailable where the evidence supplies only capture windows. See the run for clock and alignment coverage.')],
     ['environment', 'Environment and materials', (estimates || item('Unknown', 'Attributed visual estimates unavailable.')) + item('Unknown', 'Lighting and material measurements unavailable.')],
