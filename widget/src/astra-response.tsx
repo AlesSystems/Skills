@@ -18,7 +18,7 @@ const responseSchema = z.object({
   })),
 })
 
-export type AcceptedAstraResponse = z.infer<typeof responseSchema> & EvidenceSelection
+export type AcceptedAstraResponse = z.infer<typeof responseSchema> & EvidenceSelection & { excerpt?: { id: string; text: string } }
 export type AstraResponseObserver = (response: AcceptedAstraResponse | undefined) => void
 
 export function AstraResponseImport({ selection, samples, excerpt, onResponseChange }: {
@@ -60,7 +60,7 @@ export function AstraResponseImport({ selection, samples, excerpt, onResponseCha
           throw new Error('The response cites evidence outside this selection.')
         }
       }
-      setResponse({ ...data, localSampleIds: selection.localSampleIds })
+      setResponse({ ...data, excerpt, localSampleIds: selection.localSampleIds })
       setStatus(data.claims.length ? '' : 'Astra returned no claims for this selection.')
     } catch (failure) {
       if (current !== generation.current) return

@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import type { OpenArchive, OpenRecording } from './local'
-import { renderReport, type ReportClaim } from './report'
+import type { AcceptedAstraResponse } from './astra-response'
+import { renderReport } from './report'
 import type { ValidationReview } from './return-validation'
 
-export function ReportExport({ open, review, claims }: {
+export function ReportExport({ open, review, response }: {
   open: OpenRecording | OpenArchive
   review?: ValidationReview
-  claims?: readonly ReportClaim[]
+  response?: AcceptedAstraResponse
 }) {
   const [exporting, setExporting] = useState(false)
   const [error, setError] = useState('')
@@ -15,7 +16,7 @@ export function ReportExport({ open, review, claims }: {
     setExporting(true)
     setError('')
     try {
-      const html = await renderReport(open, review, claims)
+      const html = await renderReport(open, review, response)
       const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }))
       const download = document.createElement('a')
       download.href = url

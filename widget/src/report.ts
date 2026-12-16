@@ -3,11 +3,7 @@ import { formatNumber } from './format'
 import { isArchive, type OpenArchive, type OpenRecording } from './local'
 import type { ValidationReview } from './return-validation'
 
-export type ReportClaim = {
-  text: string
-  source: string
-  frameIds: readonly string[]
-}
+import type { AcceptedAstraResponse } from './astra-response'
 
 const escape = (value: string) => value.replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!)
@@ -143,7 +139,27 @@ function validation(review: ValidationReview | undefined, frameIds: ReadonlySet<
     ${humanJudgments.map(judgment => item('Human judgment', `${escape(judgment.reviewer)} · ${escape(judgment.note)}`)).join('')}`
 }
 
-export async function renderReport(open: OpenRecording | OpenArchive, review?: ValidationReview, claims: readonly ReportClaim[] = []) {
+function interpretations(response: AcceptedAstraResponse) {
+  function citation(id: string) {
+    const frame = response.localSampleIds.get(id)
+    if (frame) return frameLink(frame)
+    if (response.excerpt?.id === id) return link('cited-excerpt', 'Source excerpt')
+    return 'Evidence unavailable'
+  }
+  const citedExcerpt = response.excerpt && response.claims.some(claim => claim.sampleIds.includes(response.excerpt!.id))
+  return `<aside><h2>Accepted Astra interpretations</h2>
+    <p>${escape(response.model)} · Selection ${escape(response.selectionId)} · Revision ${escape(response.recordingRevision)}</p>
+    ${response.claims.map(claim => item('Inference', escape(claim.statement)) +
+      `<dl><dt>Rationale</dt><dd>${escape(claim.rationale)}</dd>
+      <dt>Confidence</dt><dd>${escape(claim.confidence)}</dd>
+      <dt>Competing explanation</dt><dd>${escape(claim.competingExplanation)}</dd>
+      <dt>Missing evidence</dt><dd>${escape(claim.missingEvidence)}</dd>
+      <dt>Evidence</dt><dd>${[...new Set(claim.sampleIds)].map(citation).join(' · ')}</dd></dl>`).join('')}
+    ${citedExcerpt ? `<pre id="cited-excerpt">${escape(response.excerpt!.text)}</pre>` : ''}
+  </aside>`
+}
+
+export async function renderReport(open: OpenRecording | OpenArchive, review?: ValidationReview, response?: AcceptedAstraResponse) {
   const images = new Map(await Promise.all([...open.media].map(async ([id, url]) => {
     const response = await fetch(url)
     return [id, await imageData(await response.blob())] as const
@@ -189,9 +205,7 @@ export async function renderReport(open: OpenRecording | OpenArchive, review?: V
 <nav aria-label="Report contents">${sections.map(([id, title]) => link(id, title)).join('')}
 ${link('evidence', 'Evidence and sources')}</nav></header>
 ${sections.map(([id, title, body]) => `<section id="${id}"><h2>${title}</h2>${body}</section>`).join('')}
-${claims.length ? `<aside><h2>Accepted Astra interpretations</h2>${claims.map(claim => item('Inference',
-  `${escape(claim.text)} · ${escape(claim.source)} · ${claim.frameIds.filter(id => frameIds.has(id)).map(id => frameLink(id)).join(' · ')
-  || 'Supporting frames unavailable.'}`)).join('')}</aside>` : ''}
+${response?.claims.length ? interpretations(response) : ''}
 <section id="evidence"><h2>Evidence and sources</h2>
   ${coverage}
   ${item('Source', escape(recording.source))}

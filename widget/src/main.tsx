@@ -5,6 +5,7 @@ import { formatNumber } from './format'
 import type { ArchiveAlignment } from './archive-recording'
 import { ArchiveView } from './archive-view'
 import { Comparison } from './comparison'
+import type { AcceptedAstraResponse } from './astra-response'
 import { EvidencePanel } from './evidence-panel'
 import { ReportExport } from './report-export'
 import { ReturnValidation, type ValidationReview } from './return-validation'
@@ -13,6 +14,7 @@ import './style.css'
 function App() {
   const [opened, setOpened] = useState<OpenRecording | OpenArchive>()
   const [edit, setEdit] = useState<{ manifest: string; alignments: ArchiveAlignment[] }>()
+  const [response, setResponse] = useState<AcceptedAstraResponse>()
   const [review, setReview] = useState<ValidationReview>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(true)
@@ -27,6 +29,7 @@ function App() {
       if (current === request.current) {
         setEdit(undefined)
         setReview(undefined)
+        setResponse(undefined)
         setOpened(next)
       }
       else closeRecording(next)
@@ -72,10 +75,10 @@ function App() {
       <p className="open-help" id="open-help">Select the manifest and its JPEG files together.</p>
       {busy && <p role="status">Opening recording…</p>}
       {error && <p role="alert">{error}</p>}
-      {!busy && opened && <ReportExport key={`report-${opened.manifest}`} open={archive || opened} review={review} />}
+      {!busy && opened && <ReportExport key={`report-${opened.manifest}`} open={archive || opened} review={review} response={response} />}
       {archive && <ArchiveView key={archive.manifest} open={archive}
         onAlignmentsChange={alignments => setEdit({ manifest: archive.manifest, alignments })} />}
-      {opened && isArchive(opened) && <EvidencePanel open={opened} />}
+      {opened && isArchive(opened) && <EvidencePanel open={opened} onResponseChange={setResponse} />}
       {opened && !isArchive(opened) && <>
         <section className="overview">
           <div>
@@ -93,7 +96,7 @@ function App() {
           </div>
         </section>
         <Comparison open={opened} />
-        <EvidencePanel open={opened} />
+        <EvidencePanel open={opened} onResponseChange={setResponse} />
         <ReturnValidation open={opened} onReviewChange={setReview} />
         <footer className="recording-meta">
           <div><span>Run ID</span><strong>{opened.recording.id}</strong></div>
