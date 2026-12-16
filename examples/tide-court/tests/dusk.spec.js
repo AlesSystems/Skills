@@ -7,9 +7,29 @@ async function scrollTo(page, progress) {
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(offset);
 }
 
+async function measureScene(page, fault = false) {
+  await page.addInitScript(() => window.addEventListener("tide-pose", event => {
+    window.lastPose = event.detail;
+  }));
+  await page.goto(fault ? "/?fault=persistent&measure=pose" : "/?measure=pose");
+}
+
+async function sampleAt(page, progress) {
+  const handle = await page.waitForFunction(
+    value => window.lastPose?.progress === value && window.lastPose, progress
+  );
+  return handle.jsonValue();
+}
+
+function captureScene(page) {
+  return page.locator("#scene").screenshot({
+    style: "header, .controls, .chapter-caption, #arrange-visit, .stage::before { visibility: hidden }",
+  });
+}
+
 test("the invitation follows native progress and returns focus to Visit", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await expect(page.locator("#scene")).toBeVisible();
   const invite = page.locator("#arrange-visit");
   const visit = page.getByRole("link", { name: "Visit", exact: true });
   await scrollTo(page, 89.99);
@@ -33,28 +53,28 @@ test("the invitation follows native progress and returns focus to Visit", async 
 });
 
 test("dusk changes the light while the fixed view returns to its earlier appearance", async ({ page }) => {
-  await page.addInitScript(() => window.addEventListener("tide-pose", event => {
-    window.lastPose = event.detail;
-  }));
-  await page.goto("/?measure=pose");
-  const scene = page.locator("#scene");
-  await expect(scene).toBeVisible();
-  const capture = () => scene.screenshot({
-    style: "header, .controls, .chapter-caption, #arrange-visit, .stage::before { visibility: hidden }",
-  });
-  const pose = progress => page.waitForFunction(value => window.lastPose?.progress === value && window.lastPose, progress)
-    .then(handle => handle.jsonValue())
-    .then(({ world, projection }) => ({ world, projection }));
+  await measureScene(page);
+  await expect(page.locator("#scene")).toBeVisible();
+  const pose = async progress => {
+    const { world, projection } = await sampleAt(page, progress);
+    return { world, projection };
+  };
 
   await scrollTo(page, 82);
   const firstPose = await pose(82);
-  const forward = await capture();
+  await expect(page.locator("#arrange-visit")).toBeHidden();
+  await expect(page.getByText("At dusk", { exact: true })).toBeVisible();
+  expect((await sampleAt(page, 82)).skyMix).toBeGreaterThan(0);
+  await scrollTo(page, 76);
+  expect(await pose(76)).toEqual(firstPose);
+  await scrollTo(page, 82);
+  const forward = await captureScene(page);
   await scrollTo(page, 96);
   expect(await pose(96)).toEqual(firstPose);
-  expect((await capture()).equals(forward)).toBe(false);
+  expect((await captureScene(page)).equals(forward)).toBe(false);
   await scrollTo(page, 82);
   expect(await pose(82)).toEqual(firstPose);
-  expect((await capture()).equals(forward)).toBe(true);
+  expect((await captureScene(page)).equals(forward)).toBe(true);
   await expect(page.locator("#arrange-visit")).toBeHidden();
 });
 
@@ -63,17 +83,14 @@ test("returning from dusk restores the drawing caption and interior view", async
   const scene = page.locator("#scene");
   await expect(scene).toBeVisible();
   const caption = page.getByText("The drawing table", { exact: true });
-  const capture = () => scene.screenshot({
-    style: "header, .controls, .chapter-caption, #arrange-visit, .stage::before { visibility: hidden }",
-  });
   await scrollTo(page, 64);
   await expect(caption).toBeVisible();
-  const firstView = await capture();
+  const firstView = await captureScene(page);
   await scrollTo(page, 82);
   await expect(caption).toBeHidden();
   await scrollTo(page, 64);
   await expect(caption).toBeVisible();
-  expect((await capture()).equals(firstView)).toBe(true);
+  expect((await captureScene(page)).equals(firstView)).toBe(true);
 });
 
 test("reduced motion restores the dusk still after a failed image at the current chapter", async ({ page }) => {
@@ -101,14 +118,12 @@ test("reduced motion restores the dusk still after a failed image at the current
 });
 
 test("the explicit persistent fault retains late dusk and the invitation on return", async ({ page }) => {
-  await page.addInitScript(() => window.addEventListener("tide-pose", event => {
-    window.lastPose = event.detail;
-  }));
-  await page.goto("/?fault=persistent&measure=pose");
+  await measureScene(page, true);
   const invite = page.locator("#arrange-visit");
-  const lighting = progress => page.waitForFunction(value => window.lastPose?.progress === value && window.lastPose, progress)
-    .then(handle => handle.jsonValue())
-    .then(({ lampIntensity, skyMix }) => ({ lampIntensity, skyMix }));
+  const lighting = async progress => {
+    const { lampIntensity, skyMix } = await sampleAt(page, progress);
+    return { lampIntensity, skyMix };
+  };
   await scrollTo(page, 82);
   await expect(invite).toBeHidden();
   const first = await lighting(82);
