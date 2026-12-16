@@ -113,6 +113,10 @@ test('exports a masked frame and drops clip state when the session closes', asyn
   await panel.getByRole('button', { name: 'Start evidence session' }).click()
   await expect(panel.getByLabel('Start (ms)')).toHaveValue('0')
   await expect(panel.getByLabel('Include frame 1')).not.toBeChecked()
+  await panel.getByRole('button', { name: 'Preview export' }).click()
+  const restarted = JSON.parse((await panel.getByRole('code').textContent())!)
+  expect(restarted.recordingRevision).not.toBe(data.recordingRevision)
+  expect(restarted.trackId).not.toBe(data.trackId)
 })
 
 test('exports a verified excerpt only after the user opts in and edits private text', async ({ context, page }) => {
