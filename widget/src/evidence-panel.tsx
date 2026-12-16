@@ -3,19 +3,20 @@ import { roomEvidence, type EvidenceSelection, type EvidenceSource } from './evi
 import { exportFrame, fullMask, maskFields, validMask, type Mask } from './evidence-frame'
 import { isArchive, type OpenArchive, type OpenRecording } from './local'
 import { archiveEvidence } from './archive-evidence'
+import { AstraResponseImport, type AstraResponseObserver } from './astra-response'
 
-export function EvidencePanel({ open }: { open: OpenRecording | OpenArchive }) {
+export function EvidencePanel({ open, onResponseChange }: { open: OpenRecording | OpenArchive; onResponseChange?: AstraResponseObserver }) {
   const source = useMemo(() => isArchive(open) ? archiveEvidence(open) : roomEvidence(open), [open])
-  return <EvidenceSession source={source} />
+  return <EvidenceSession source={source} onResponseChange={onResponseChange} />
 }
 
-export function EvidenceSession({ source }: { source: EvidenceSource }) {
+export function EvidenceSession({ source, onResponseChange }: { source: EvidenceSource; onResponseChange?: AstraResponseObserver }) {
   const [closedSource, setClosedSource] = useState<EvidenceSource>()
   return <section className="evidence-selection" aria-labelledby="evidence-heading">
     <h2 id="evidence-heading">Evidence selection</h2>
     {closedSource === source
       ? <button className="secondary" onClick={() => setClosedSource(undefined)}>Start evidence session</button>
-      : <EvidenceEditor key={opaqueId(source)} source={source} close={() => setClosedSource(source)} />}
+      : <EvidenceEditor key={opaqueId(source)} source={source} onResponseChange={onResponseChange} close={() => setClosedSource(source)} />}
   </section>
 }
 
@@ -30,9 +31,9 @@ function opaqueId(source: object) {
   return revision
 }
 
-type Preview = EvidenceSelection & { text: string; file: Blob; frames: { number: number; png: string }[] }
+type Preview = EvidenceSelection & { text: string; file: Blob; frames: { number: number; png: string }[]; excerpt?: { id: string; text: string } }
 
-function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () => void }) {
+function EvidenceEditor({ source, close, onResponseChange }: { source: EvidenceSource; close: () => void; onResponseChange?: AstraResponseObserver }) {
   const [trackIndex, setTrackIndex] = useState(0)
   const track = source.tracks[trackIndex]
   const [start, setStart] = useState('0')
@@ -122,6 +123,7 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
         selectionId,
         localSampleIds,
         text,
+        excerpt: sourceExcerpts?.[0],
         file: new Blob([text], { type: 'application/json' }),
         frames: entries.flatMap(({ framePng }, index) => framePng ? [{ number: index + 1, png: framePng }] : []),
       })
@@ -220,6 +222,8 @@ function EvidenceEditor({ source, close }: { source: EvidenceSource; close: () =
       {preview.frames.map(({ number, png }) => <img className="evidence-frame" key={number} src={png} alt={`Exported frame ${number}`} />)}
       <pre className="evidence-json" tabIndex={0}><code>{preview.text}</code></pre>
       {download?.preview === preview && <a href={download.url} download="journey-evidence.json">Save evidence file</a>}
+      <AstraResponseImport key={preview.selectionId} selection={preview} samples={samples}
+        excerpt={preview.excerpt} onResponseChange={onResponseChange} />
     </div>}
   </>
 }
