@@ -142,3 +142,42 @@ test("the entrance controls move the same native scroll position", async ({ page
   await expect(page.locator("#progress")).toHaveText("32%");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+test("a failed still offers recovery without starting 3D in reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route(/\/entrance(?:-portrait)?\.jpg(?:\?.*)?$/, (route) => route.abort(), { times: 1 });
+  await page.goto("/");
+  const description = page.getByText("The deep plaster threshold frames a drawing table overlooking the coast.", { exact: true });
+  await expect(description).toBeVisible();
+  await scrollTo(page, 800, "40%");
+  await page.getByRole("button", { name: "Retry still" }).click();
+  await expect.poll(() => page.locator("#still").evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator("#still")).toBeVisible();
+  await expect(description).toBeHidden();
+  await expect(page.locator("#scene")).toBeHidden();
+  await expect(page.locator("#progress")).toHaveText("40%");
+});
+
+test("a failed still remains recoverable while 3D loads and after it fails", async ({ page }) => {
+  let releaseScene;
+  const sceneHeld = new Promise((resolve) => { releaseScene = resolve; });
+  await page.route("**/src/scene.js", async (route) => {
+    await sceneHeld;
+    await route.abort();
+  }, { times: 1 });
+  await page.route(/\/entrance(?:-portrait)?\.jpg(?:\?.*)?$/, (route) => route.abort(), { times: 1 });
+  await page.goto("/", { waitUntil: "commit" });
+
+  try {
+    await expect(page.getByText("The deep plaster threshold frames a drawing table overlooking the coast.", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Retry still" })).toBeVisible();
+  } finally {
+    releaseScene();
+  }
+
+  await scrollTo(page, 800, "40%");
+  await page.getByRole("button", { name: "Retry 3D" }).click();
+  await expect(page.locator("#scene")).toBeVisible();
+  await expect(page.locator("#still")).toBeHidden();
+  await expect(page.locator("#progress")).toHaveText("40%");
+});
