@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 
 test('imports an Astra response offline and links the cited original', async ({ context, page }) => {
@@ -28,6 +29,19 @@ test('imports an Astra response offline and links the cited original', async ({ 
   }
   const original = page.getByRole('link', { name: 'Open jump evidence', exact: true }).first()
   await expect(panel.getByRole('link', { name: 'jump', exact: true })).toHaveAttribute('href', (await original.getAttribute('href'))!)
+  async function report() {
+    const download = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Export offline report' }).click()
+    return readFile(await (await download).path(), 'utf8')
+  }
+  const html = await report()
+  const interpretation = html.split('<aside>').at(-1)!.split('</aside>')[0]
+  for (const value of ['Inference', 'Synthetic interpretation', 'Synthetic rationale', 'low',
+    'Synthetic alternative', 'Synthetic gap', 'gpt-6.3-astra', preview.selectionId, 'href="#frame-jump"']) {
+    expect(interpretation.includes(value)).toBe(true)
+  }
+  await panel.getByRole('button', { name: 'Close evidence session' }).click()
+  expect((await report()).includes('Synthetic interpretation')).toBe(false)
 })
 
 test('rejects invalid handoffs and clears claims when the preview changes or closes', async ({ context, page }) => {
