@@ -1,12 +1,20 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { copyFile, mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { copyFile, mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import { chromium, devices } from "@playwright/test";
 import { preview } from "vite";
 
-const root = process.argv.slice(2).find(arg => !arg.startsWith("--")) ?? "test-results/dusk";
+const explicitRoot = process.argv.slice(2).find(arg => !arg.startsWith("--"));
+const root = explicitRoot ? resolve(explicitRoot) : await defaultRoot();
+
+async function defaultRoot() {
+  const parent = resolve("test-results");
+  await mkdir(parent, { recursive: true });
+  const timestamp = new Date().toISOString().replaceAll(":", "-");
+  return mkdtemp(join(parent, `dusk-${timestamp}-`));
+}
 const layouts = {
   desktop: { width: 1440, height: 900 },
   portrait: { width: 390, height: 844 },
@@ -27,15 +35,21 @@ function observe() {
   });
 }
 
-async function travel(page, targetPx, fast) {
+async function travel(page, targetPx, fast, instrumented, wheelRequests) {
   const fromPx = await page.evaluate(() => scrollY);
   const step = Math.sign(targetPx - fromPx) * (fast ? 200 : 25);
   assert.ok(step && (targetPx - fromPx) % step === 0, "Unexpected wheel starting position");
   const requestedMs = await page.evaluate(clock);
   for (let px = fromPx; px !== targetPx; px += step) {
+    if (!instrumented) wheelRequests.push({ ms: await page.evaluate(clock), deltaPx: step });
     await page.mouse.wheel(0, step);
   }
   await page.waitForFunction(px => scrollY === px && Number(document.querySelector("#rail").value) === 32 + px / 100, targetPx);
+  if (!instrumented) {
+    return page.evaluate(({ fromPx, requestedMs }) => ({
+      fromPx, requestedMs, toPx: scrollY, observedMs: performance.now(),
+    }), { fromPx, requestedMs });
+  }
   return page.evaluate(({ fromPx, requestedMs }) => {
     const { input, scroll } = window.duskTrace;
     const arrival = scroll.find(event => event.ms >= requestedMs && event.px === scrollY);
@@ -103,31 +117,35 @@ async function record(browser, base, layout, variant) {
   if (instrumented) url.searchParams.set("measure", "pose");
   if (variant === "persistent") url.searchParams.set("fault", "persistent");
   try {
-    await page.addInitScript(observe);
+    if (instrumented) await page.addInitScript(observe);
     await page.goto(url.href);
     await page.locator("#scene").waitFor();
     await page.evaluate(() => scrollTo(0, 4400));
     await page.getByText("76%", { exact: true }).waitFor();
     await page.mouse.move(viewport.width / 2, viewport.height / 2);
     const nativeRangePx = await page.evaluate(() => document.querySelector("#journey").offsetHeight - innerHeight);
-    const legs = [], frames = [];
+    const legs = [], frames = [], wheelRequests = [];
     for (const [label, target] of [["forward", 5000], ["turn", 6400], ["return", 5000]]) {
-      const leg = await travel(page, target, variant.startsWith("fast"));
+      const leg = await travel(page, target, variant.startsWith("fast"), instrumented, wheelRequests);
       legs.push(leg);
       for (const delay of label === "turn" ? [0] : [0, 1000, 5000]) {
         frames.push(await capture(page, directory, label + "-" + delay, leg.observedMs, delay));
       }
       if (label === "turn") await wait(850);
     }
-    const trace = await page.evaluate(() => window.duskTrace);
-    assert.equal(trace.poses.length > 0, instrumented, "Check the camera measurement flag");
+    const trace = instrumented
+      ? await page.evaluate(() => window.duskTrace)
+      : { input: [], scroll: [], poses: [], wheelRequests };
+    if (instrumented) assert.ok(trace.poses.length > 0, "Check the camera measurement flag");
     const run = {
       id, title: layout + " · " + variant, instrumented, source: url.href,
       clock: { id, origin: "Navigation start", source: "performance.now() in milliseconds" },
       recordedAt: await page.evaluate(() => new Date(performance.timeOrigin).toISOString()),
       browser: browser.version(), viewport, dpr: 1, revision: "tide-court-v2",
       nativeRangePx, ...trace, travel: legs, frames,
-      notes: "Journey 82 → 96 → 82%. The excerpt starts at 32%. Measured wheel input and native scroll. " +
+      notes: "Journey 82 → 96 → 82%. The excerpt starts at 32%. " +
+        (instrumented ? "Measured wheel input and native scroll. " :
+          "Plain comparison without injected listeners. Wheel request times and native landing reads only. Delivered input, scroll events and poses were not measured. ") +
         (variant === "persistent" ? "Deliberately retained late light and invitation." : "Check the light and invitation on return."),
     };
     await save(directory, run, url.href);
@@ -140,7 +158,11 @@ async function record(browser, base, layout, variant) {
   }
 }
 
-await mkdir(root, { recursive: true });
+if (explicitRoot) {
+  await mkdir(dirname(root), { recursive: true });
+  await mkdir(root);
+}
+console.log("Recording output:", root);
 const server = await preview({ preview: { host: "127.0.0.1", port: 0 } });
 try {
   const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHROME ? "chrome" : undefined });
