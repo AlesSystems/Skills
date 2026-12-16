@@ -5,6 +5,7 @@ import { formatNumber } from './format'
 import type { ArchiveAlignment } from './archive-recording'
 import { ArchiveView } from './archive-view'
 import { Comparison } from './comparison'
+import { EvidencePanel } from './evidence-panel'
 import { ReturnValidation } from './return-validation'
 import './style.css'
 
@@ -70,6 +71,7 @@ function App() {
       {error && <p role="alert">{error}</p>}
       {archive && <ArchiveView key={archive.manifest} open={archive}
         onAlignmentsChange={alignments => setEdit({ manifest: archive.manifest, alignments })} />}
+      {opened && isArchive(opened) && <EvidencePanel open={opened} />}
       {opened && !isArchive(opened) && <>
         <section className="overview">
           <div>
@@ -87,6 +89,7 @@ function App() {
           </div>
         </section>
         <Comparison open={opened} />
+        <EvidencePanel open={opened} />
         <ReturnValidation open={opened} />
         <footer className="recording-meta">
           <div><span>Run ID</span><strong>{opened.recording.id}</strong></div>
