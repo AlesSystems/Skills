@@ -26,7 +26,19 @@ for (const layout of ["desktop", "portrait"]) {
       assert.equal(returned.invitation, variant === "persistent");
       assert.equal(held.sha256, initial.sha256);
       assert.notEqual(turn.sha256, initial.sha256);
-      assert.equal(returned.sha256 === initial.sha256, variant !== "persistent");
+      // Composited text edges can vary by one RGB level. Compare the sampled
+      // lighting directly and retain the original pixels for visual review.
+      const light = frame => {
+        const pose = run.poses.findLast(p => p.ms <= frame.window[0]);
+        assert.equal(pose.progress, frame === turn ? 96 : 82);
+        return [pose.lampIntensity, pose.skyMix];
+      };
+      assert.ok(light(turn).every((value, i) => value > light(initial)[i]));
+      assert.deepEqual(light(returned), light(variant === "persistent" ? turn : initial));
+      for (const leg of run.travel) {
+        assert.ok(leg.requestedMs <= leg.lastWheelMs);
+        assert.ok(run.scroll.some(s => s.ms === leg.observedMs && s.px === leg.toPx));
+      }
       for (const frame of run.frames) {
         if (frame.gap) {
           assert.equal(variant, "truncated");
@@ -41,7 +53,11 @@ for (const layout of ["desktop", "portrait"]) {
       }
       for (const frame of [later, last]) {
         if (variant === "truncated") assert.ok(frame.gap);
-        else assert.equal(frame.sha256, returned.sha256);
+        else {
+          assert.equal(frame.sha256, returned.sha256);
+          assert.deepEqual(light(frame), light(returned));
+          assert.equal(frame.invitation, returned.invitation);
+        }
       }
       assert.ok(run.poses.length > 2);
       for (const pose of run.poses) {
@@ -58,7 +74,7 @@ for (const layout of ["desktop", "portrait"]) {
         const page = await browser.newPage();
         await page.goto(viewer);
         const open = page.getByLabel("Open recording");
-        await open.waitFor({ state: "attached" });
+        await page.getByRole("link", { name: "Check a return" }).waitFor();
         await page.context().setOffline(true);
         await open.setInputFiles((await readdir(directory)).map(file => join(directory, file)));
         await page.getByText("Local archive opened").waitFor();
