@@ -121,9 +121,18 @@ Request:
 > through a narrow entrance to a drawing table at dusk. Visitors should be
 > able to arrange a visit. Show the direction for approval. Plan only.
 
-Environment: The approved Tide Court shot rules and device targets are supplied
-as project inputs. Three.js is available. The project workspace starts empty
-and implementation tools are available. The widget is unavailable.
+Environment: Three.js and implementation tools are available. The project
+workspace starts empty. The widget is unavailable.
+
+Project inputs: Roof 0–24%, Entrance 24–46%, Interior 46–76%, Dusk 76–100%.
+Cross the entrance at 40% and clear the title by 36%. Keep the dusk camera
+fixed and show “Arrange a visit” at or above 90%. Fixed scroll holds the
+current state. Keep “Visit” and “Skip to project” accessible in wide and
+portrait layouts, with chapter stills in reduced motion. Starting cold-load
+targets for desktop Chromium / physical Android Chrome are 3 / 2 MiB through
+first usable 3D, HTML controls by 1 / 1.5 s, and usable 3D by 3 / 4 s. Test
+physical iPhone Safari separately pending target calibration. Assets should be
+original. Present proposed checks and open decisions with the draft.
 
 Acceptance:
 
