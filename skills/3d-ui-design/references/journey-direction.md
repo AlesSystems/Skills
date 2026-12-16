@@ -69,11 +69,35 @@ entry against its shot in the Markdown before delivery. Use the
 [Studio Return checklist](../../../docs/examples/studio-return/acceptance.json)
 as the version 1 example.
 
-For each supported check, record the shot, section, preconditions, action,
-expected state, sample times and required evidence. Version 1 accepts
-`visibility-at-or-above` for one named HTML control with a threshold in CSS
-pixels, and `matched-visibility-frames` at 0, 1000 and 5000 ms. Keep framing,
-camera pose and other checks in the Markdown with their evidence requirements.
+Use this shape even when the viewer and example files are unavailable. Replace
+the example values with the approved revision, shot, section, steps, control
+and threshold. Use nonempty strings for the steps and a nonnegative number
+of CSS pixels for the threshold.
+
+```json
+{
+  "version": 1,
+  "directionRevision": "gallery-v2",
+  "checks": [{
+    "shot": "Exit",
+    "section": "Gallery",
+    "preconditions": "Keep the layout and viewport fixed.",
+    "action": "Stop at 700 CSS px, then compare a return from 900 to 700.",
+    "expected": {
+      "type": "visibility-at-or-above",
+      "control": "Book a tour",
+      "thresholdPx": 800
+    },
+    "sampleTimesMs": [0, 1000, 5000],
+    "requiredEvidence": "matched-visibility-frames"
+  }]
+}
+```
+
+Each entry pairs one visibility rule with its evidence. Keep `expected.type`,
+`sampleTimesMs` and `requiredEvidence` exactly as shown. Keep framing,
+camera pose and other unsupported checks in the Markdown with their evidence
+requirements. Skip the JSON file when there are no supported checks.
 
 When the approved revision changes, reconcile each checklist entry with the
 new direction before updating its revision. In the viewer, choose the evidence,
