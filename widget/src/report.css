@@ -1,0 +1,29 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #10191c; color: #eef4ed; line-height: 1.65 }
+* { box-sizing: border-box }
+body { margin: 0 }
+main { width: min(72rem, 93vw); margin: 0 auto; padding: 3rem 0 }
+header { padding: clamp(1.5rem, 6vw, 4rem); border: 1px solid #3c5754; background: #172a2b; border-radius: 1.4rem }
+h1, h2, h3, h4 { line-height: 1.15; overflow-wrap: anywhere }
+h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.4rem, 7vw, 5rem); margin: 0 }
+h2 { font-size: clamp(1.35rem, 3vw, 2rem); margin-top: 0 }
+h4 { font-size: 1rem; margin: .25rem 0 }
+p { overflow-wrap: anywhere }
+a { color: #9ce1ca; text-underline-offset: .24em }
+a:focus-visible { outline: 2px solid #f9cc90; outline-offset: .3rem }
+nav { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-top: 1.5rem }
+.eyebrow, .kind { color: #f9cc90; font-size: .73rem; letter-spacing: .08em; text-transform: uppercase }
+.kind { margin-right: .4rem }
+section, aside { border-top: 1px solid #3c5754; margin-top: 1.5rem; padding: 1.25rem clamp(.25rem, 3vw, 1.6rem) }
+article { margin: 1.4rem 0; padding: 1rem; background: #172526; border-radius: 1rem }
+.frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem }
+figure { margin: 0; background: #10191c; padding: .8rem; border-radius: .65rem }
+img { width: 100%; height: auto; display: block; border-radius: .35rem; margin-bottom: .7rem }
+:target { outline: 2px solid #9ce1ca; outline-offset: .2rem }
+.table { overflow-x: auto }
+table { width: 100%; border-collapse: collapse }
+td, th { text-align: left; padding: .55rem; border-bottom: 1px solid #3c5754 }
+@media print {
+  :root, header, article, figure { background: white; color: black }
+  a, .eyebrow, .kind { color: #174e43 }
+  figure { break-inside: avoid }
+}

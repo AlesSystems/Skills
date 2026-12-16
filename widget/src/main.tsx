@@ -5,12 +5,14 @@ import { formatNumber } from './format'
 import type { ArchiveAlignment } from './archive-recording'
 import { ArchiveView } from './archive-view'
 import { Comparison } from './comparison'
-import { ReturnValidation } from './return-validation'
+import { ReportExport } from './report-export'
+import { ReturnValidation, type ValidationReview } from './return-validation'
 import './style.css'
 
 function App() {
   const [opened, setOpened] = useState<OpenRecording | OpenArchive>()
   const [edit, setEdit] = useState<{ manifest: string; alignments: ArchiveAlignment[] }>()
+  const [review, setReview] = useState<ValidationReview>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(true)
   const request = useRef(0)
@@ -23,6 +25,7 @@ function App() {
       const next = await openJourney(files, example)
       if (current === request.current) {
         setEdit(undefined)
+        setReview(undefined)
         setOpened(next)
       }
       else closeRecording(next)
@@ -68,6 +71,7 @@ function App() {
       <p className="open-help" id="open-help">Select the manifest and its JPEG files together.</p>
       {busy && <p role="status">Opening recording…</p>}
       {error && <p role="alert">{error}</p>}
+      {!busy && opened && <ReportExport key={`report-${opened.manifest}`} open={archive || opened} review={review} />}
       {archive && <ArchiveView key={archive.manifest} open={archive}
         onAlignmentsChange={alignments => setEdit({ manifest: archive.manifest, alignments })} />}
       {opened && !isArchive(opened) && <>
@@ -87,7 +91,7 @@ function App() {
           </div>
         </section>
         <Comparison open={opened} />
-        <ReturnValidation open={opened} />
+        <ReturnValidation open={opened} onReviewChange={setReview} />
         <footer className="recording-meta">
           <div><span>Run ID</span><strong>{opened.recording.id}</strong></div>
           <div><span>Captured (UTC)</span><strong>{opened.recording.capturedAt}</strong></div>
