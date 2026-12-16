@@ -126,7 +126,19 @@ test('exports a verified excerpt only after the user opts in and edits private t
   await context.setOffline(true)
   await panel.getByLabel('Include a verified source excerpt').check()
   const excerpt = panel.getByLabel('Source excerpt text')
-  await excerpt.fill('progress = target; // PRIVATE_SOURCE_MARKER')
+  for (const blocked of [
+    'progress = target; // PRIVATE_SOURCE_MARKER',
+    'fetch("https://example.test/a")',
+    'const file = "/Users/example/notes.txt";',
+    'X-Trace-Id: abc',
+    'document.cookie = "id=value";',
+    'new FormData(form)',
+    'const apiToken = "value";',
+  ]) {
+    await excerpt.fill(blocked)
+    await expect(panel.getByText(/Manually redact/)).toBeVisible()
+    await expect(panel.getByRole('button', { name: 'Preview export' })).toBeDisabled()
+  }
   await excerpt.fill('progress = target;')
   await panel.getByRole('button', { name: 'Preview export' }).click()
   const download = page.waitForEvent('download')

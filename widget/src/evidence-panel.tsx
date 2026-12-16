@@ -1,3 +1,4 @@
+import { containsSensitiveExcerpt } from './source-excerpt'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { roomEvidence, type EvidenceSelection, type EvidenceSource } from './evidence'
 import { exportFrame, fullMask, maskFields, validMask, type Mask } from './evidence-frame'
@@ -61,7 +62,8 @@ function EvidenceEditor({ source, close, onResponseChange }: { source: EvidenceS
   const samples = track.samples.filter(({ captureMs }) => inInterval(captureMs.start) && inInterval(captureMs.end))
   const valid = start.trim() !== '' && Number.isFinite(intervalMs.start) && Number.isFinite(intervalMs.end)
     && intervalMs.start <= intervalMs.end && samples.length > 0
-  const validExcerpt = !includeExcerpt || excerpt.trim() !== ''
+  const sensitiveExcerpt = includeExcerpt && containsSensitiveExcerpt(excerpt)
+  const validExcerpt = !includeExcerpt || (excerpt.trim() !== '' && !sensitiveExcerpt)
   const validFrames = samples.every(sample => (frames.get(sample.localId) ?? []).every(validMask))
 
   useEffect(() => {
@@ -72,6 +74,7 @@ function EvidenceEditor({ source, close, onResponseChange }: { source: EvidenceS
   }, [preview])
 
   async function buildPreview() {
+    if (!validExcerpt) return
     invalidate()
     setPreparing(true)
     const current = generation.current
@@ -198,6 +201,7 @@ function EvidenceEditor({ source, close, onResponseChange }: { source: EvidenceS
         }} />
       </label>}
     </fieldset>
+    {sensitiveExcerpt && <p role="status">Manually redact private markers, URLs, paths, headers, cookies, form data and credentials before previewing.</p>}
     {!validFrames && <p role="status">Each mask needs a positive size and must fit inside the frame.</p>}
     {error && <p role="alert">{error}</p>}
     {!valid && <p role="status">{track.samples.length
