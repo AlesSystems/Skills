@@ -36,7 +36,7 @@ test('keeps Igloo clocks separate and carries manual alignment into the manifest
     { from: 'igloo-reversal', to: 'igloo-instrumented', offsetMs: -123, origin: 'Analyst compared visible reversal landmarks' },
   ])
   const igloo = resolve('public/recordings/igloo')
-  const jpegs = readdirSync(igloo).filter(file => file.endsWith('.jpg')).map(name => ({ name, mimeType: 'image/jpeg', buffer: readFileSync(resolve(igloo, name)) }))
+  const jpegs = readdirSync(igloo).filter(file => file.endsWith('.jpg') && file !== 'replay-turn.jpg').map(name => ({ name, mimeType: 'image/jpeg', buffer: readFileSync(resolve(igloo, name)) }))
   await page.getByRole('button', { name: 'Room example' }).click()
   await page.context().setOffline(true)
   await page.getByLabel('Open recording').setInputFiles([
@@ -44,5 +44,6 @@ test('keeps Igloo clocks separate and carries manual alignment into the manifest
     ...jpegs,
   ])
   await expect(page.getByText('Local archive opened')).toBeVisible()
+  await expect(page.getByText('JPEG replay-turn.jpg was not selected.')).toBeVisible()
   await expect(page.getByText('73,216–73,250 ms', { exact: false })).toBeVisible()
 })
