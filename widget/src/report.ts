@@ -118,7 +118,8 @@ function archiveEvidence(
 
 function validation(review: ValidationReview | undefined, frameIds: ReadonlySet<string>) {
   if (!review) return item('Unknown', 'No active return validation review was exported.')
-  const { results, ruleOrigin, humanJudgments } = review
+  const { results, ruleOrigin, checklist, humanJudgments } = review
+  const origin = { checklist: 'Imported checklist', manual: 'Manual rule', 'synthetic-example': 'Synthetic example rule' }
   const { rule } = results
   const sample = (value: (typeof results.rows)[number]['forward']) => {
     if (!value) return 'Unavailable'
@@ -127,9 +128,11 @@ function validation(review: ValidationReview | undefined, frameIds: ReadonlySet<
   }
   return `<h3>Return validation</h3>
     ${item('Provenance', results.source === 'synthetic' ? 'Synthetic example evidence' : 'Opened recording evidence')}
-    ${item('Expectation', `${ruleOrigin === 'manual' ? 'Manual rule' : 'Synthetic example rule'}
+    ${item('Expectation', `${origin[ruleOrigin]}
       · ${escape(rule.section)} · ${escape(rule.revision)} · ${escape(rule.control)} visible at or above
       ${formatNumber(rule.thresholdPx)} CSS px.`)}
+    ${checklist ? item('Source', `${escape(checklist.file)} · Checklist version ${checklist.version} · Shot ${escape(checklist.shot)}`) : ''}
+    ${results.turn ? item('Synthetic example', `Turn at ${formatNumber(results.turn.offsetPx)} CSS px · ${results.turn.visibility}`) : ''}
     ${item('Rule result', results.comparable ? 'Comparable arrivals.' : 'Comparable arrivals unavailable.')}
     <div class="table"><table><thead><tr><th scope="col">Sample</th><th scope="col">Forward</th>
       <th scope="col">Return</th><th scope="col">Expected</th><th scope="col">Verdict</th></tr></thead>
