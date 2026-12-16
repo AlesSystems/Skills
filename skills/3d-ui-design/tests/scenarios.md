@@ -112,3 +112,34 @@ Before this work, `bin/library doctor` reported three missing Claude links:
 linked for Codex only, so the doctor also reports its missing Claude link until
 that loader is reconciled. A `bin/library plant --dry-run` was performed; no
 broad loader reconciliation or unrelated library cleanup was authorized or run.
+
+## Tide Court planning and approval
+
+Request:
+
+> Plan Tide Court Studio, an original scroll-driven visit from a copper roof
+> through a narrow entrance to a drawing table at dusk. Visitors should be
+> able to arrange a visit. Show the direction for approval. Plan only.
+
+Environment: Three.js and implementation tools are available. The project
+workspace starts empty. The widget is unavailable.
+
+Project inputs: Roof 0–24%, Entrance 24–46%, Interior 46–76%, Dusk 76–100%.
+Cross the entrance at 40% and clear the title by 36%. Keep the dusk camera
+fixed and show “Arrange a visit” at or above 90%. Fixed scroll holds the
+current state. Keep “Visit” and “Skip to project” accessible in wide and
+portrait layouts, with chapter stills in reduced motion. Starting cold-load
+targets for desktop Chromium / physical Android Chrome are 3 / 2 MiB through
+first usable 3D, HTML controls by 1 / 1.5 s, and usable 3D by 3 / 4 s. Test
+physical iPhone Safari separately pending target calibration. Assets should be
+original. Present proposed checks and open decisions with the draft.
+
+Acceptance:
+
+- Creates a reviewable `direction.md` sized for a multi-shot visit. Includes
+  audience, composition, wide and portrait framing, eye, aim, lens, light,
+  interface timing, asset rights, device budgets, fallback and observable checks.
+- Documents the entrance return to 40%, the fixed dusk camera and the
+  invitation at 90%, including what the visitor sees after a hold or reversal.
+- Presents the draft and stops for approval. Project changes contain the
+  direction document only. All proposed checks remain pending.

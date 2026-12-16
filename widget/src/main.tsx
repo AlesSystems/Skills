@@ -1,0 +1,86 @@
+import { useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { closeRecording, openRecording, type OpenRecording } from './local'
+import { formatNumber } from './format'
+import { Comparison } from './comparison'
+import './style.css'
+
+function App() {
+  const [opened, setOpened] = useState<OpenRecording>()
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(true)
+  const request = useRef(0)
+
+  async function load(files?: File[]) {
+    const current = ++request.current
+    setBusy(true)
+    setError('')
+    try {
+      const next = await openRecording(files)
+      if (current === request.current) setOpened(next)
+      else closeRecording(next)
+    } catch (failure) {
+      if (current === request.current) {
+        setError(failure instanceof Error ? failure.message : 'Could not open recording.')
+      }
+    } finally {
+      if (current === request.current) setBusy(false)
+    }
+  }
+
+  useEffect(() => { void load() }, [])
+  useEffect(() => () => { if (opened) closeRecording(opened) }, [opened])
+
+  return <>
+    <header className="top">
+      <div className="top-inner">
+        <a href="./" className="brand"><span className="brand-icon" aria-hidden="true">◈</span> Journey Viewer</a>
+        <div className="actions">
+          <button type="button" className="secondary" onClick={() => void load()}>Room example</button>
+          <label className="picker">
+            Open recording
+            <input type="file" aria-label="Open recording" aria-describedby="open-help"
+              accept=".json,.jpg" multiple onChange={event => {
+                const files = Array.from(event.currentTarget.files ?? [])
+                event.currentTarget.value = ''
+                if (files.length) void load(files)
+              }} />
+          </label>
+        </div>
+      </div>
+    </header>
+    <main>
+      <p className="open-help" id="open-help">Select the manifest and its JPEG files together.</p>
+      {busy && <p role="status">Opening recording…</p>}
+      {error && <p role="alert">{error}</p>}
+      {opened && <>
+        <section className="overview">
+          <div>
+            <p className="mode" role="status"><span aria-hidden="true" />
+              {opened.local ? 'Local recording opened' : 'Built-in recording'}
+            </p>
+            <h1>{opened.recording.title}</h1>
+            <p className="intro">Compare early and held frames as scrolling reaches the same position from both directions.</p>
+          </div>
+          <div className="offset">
+            <span>Matched offset</span>
+            <strong>{formatNumber(opened.recording.offsetPx)} / {formatNumber(opened.recording.rangePx)}</strong>
+            <small>CSS px · {new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 2 })
+              .format(opened.recording.offsetPx / opened.recording.rangePx)} of scroll range</small>
+          </div>
+        </section>
+        <Comparison open={opened} />
+        <footer className="recording-meta">
+          <div><span>Run ID</span><strong>{opened.recording.id}</strong></div>
+          <div><span>Captured (UTC)</span><strong>{opened.recording.capturedAt}</strong></div>
+          <div><span>Viewport</span><strong>{opened.recording.viewport.width} × {opened.recording.viewport.height} CSS px</strong></div>
+          <div><span>Browser</span><strong>{opened.recording.browser}</strong></div>
+          <div className="source"><span>Source</span><strong>{opened.recording.source}</strong></div>
+          <a href={opened.manifest} download="recording.json">Recording manifest</a>
+        </footer>
+      </>}
+    </main>
+  </>
+}
+
+createRoot(document.getElementById('root')!).render(<App />)
