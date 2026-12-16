@@ -5,6 +5,7 @@ import { formatNumber } from './format'
 import type { ArchiveAlignment } from './archive-recording'
 import { ArchiveView } from './archive-view'
 import { Comparison } from './comparison'
+import { ReturnValidation } from './return-validation'
 import './style.css'
 
 function App() {
@@ -86,6 +87,7 @@ function App() {
           </div>
         </section>
         <Comparison open={opened} />
+        <ReturnValidation open={opened} />
         <footer className="recording-meta">
           <div><span>Run ID</span><strong>{opened.recording.id}</strong></div>
           <div><span>Captured (UTC)</span><strong>{opened.recording.capturedAt}</strong></div>
