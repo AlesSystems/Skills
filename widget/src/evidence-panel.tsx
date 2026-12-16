@@ -7,28 +7,17 @@ import { AstraResponseImport, type AstraResponseObserver } from './astra-respons
 
 export function EvidencePanel({ open, onResponseChange }: { open: OpenRecording | OpenArchive; onResponseChange?: AstraResponseObserver }) {
   const source = useMemo(() => isArchive(open) ? archiveEvidence(open) : roomEvidence(open), [open])
-  return <EvidenceSession source={source} onResponseChange={onResponseChange} />
+  return <EvidenceSession key={open.manifest} source={source} onResponseChange={onResponseChange} />
 }
 
-export function EvidenceSession({ source, onResponseChange }: { source: EvidenceSource; onResponseChange?: AstraResponseObserver }) {
+function EvidenceSession({ source, onResponseChange }: { source: EvidenceSource; onResponseChange?: AstraResponseObserver }) {
   const [closedSource, setClosedSource] = useState<EvidenceSource>()
   return <section className="evidence-selection" aria-labelledby="evidence-heading">
     <h2 id="evidence-heading">Evidence selection</h2>
     {closedSource === source
       ? <button className="secondary" onClick={() => setClosedSource(undefined)}>Start evidence session</button>
-      : <EvidenceEditor key={opaqueId(source)} source={source} onResponseChange={onResponseChange} close={() => setClosedSource(source)} />}
+      : <EvidenceEditor source={source} onResponseChange={onResponseChange} close={() => setClosedSource(source)} />}
   </section>
-}
-
-const opaqueIds = new WeakMap<object, string>()
-
-function opaqueId(source: object) {
-  let revision = opaqueIds.get(source)
-  if (!revision) {
-    revision = crypto.randomUUID()
-    opaqueIds.set(source, revision)
-  }
-  return revision
 }
 
 type Preview = EvidenceSelection & { text: string; file: Blob; frames: { number: number; png: string }[]; excerpt?: { id: string; text: string } }
@@ -46,7 +35,8 @@ function EvidenceEditor({ source, close, onResponseChange }: { source: EvidenceS
   const [error, setError] = useState('')
   const [preparing, setPreparing] = useState(false)
   const generation = useRef(0)
-  const revision = opaqueId(source)
+  const [revision] = useState(() => crypto.randomUUID())
+  const [trackIds] = useState(() => source.tracks.map(() => crypto.randomUUID()))
 
   useEffect(() => () => { ++generation.current }, [])
 
@@ -109,7 +99,7 @@ function EvidenceEditor({ source, close, onResponseChange }: { source: EvidenceS
         recordingRevision: revision,
         selectionId,
         approach: track.approach,
-        trackId: opaqueId(track),
+        trackId: trackIds[trackIndex],
         inputs: track.inputs?.filter(input => inInterval(input.timeMs)).map(input => ({
           timeMs: input.timeMs,
           signedInputPx: input.signedInputPx,
