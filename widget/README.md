@@ -45,6 +45,14 @@ Select frames individually. Mask private image regions with black rectangles def
 
 Saving prepares a local file for a separate, manual handoff. Closing the evidence session drops the draft and preview. The recording and previously saved files remain available.
 
+## Import an Astra 6.3 explanation
+
+1. Save the reviewed evidence file and leave its preview open in the viewer.
+2. In a fresh Codex chat, select Astra 6.3 (`gpt-6.3-astra`). Confirm where the file will go and check the destination’s retention terms before attaching evidence. Ask the model to treat the file as evidence and keep uncertain outcomes unknown. Use **Response format** under the preview for the required JSON fields.
+3. Save the response as a JSON file and select it under **Import Astra response**. Review the rationale, confidence, competing explanation and missing evidence for each claim. Open the cited originals to verify support. A matching evidence ID establishes that the preview contained the cited sample.
+
+You can continue replay and measured review while waiting for the response or if Astra is unavailable. Use **Clear Astra response** to cancel a file read or discard an interpretation. Changing the preview or closing the session clears the imported interpretation from the viewer.
+
 ## Archive recordings
 
 Use **ATMOS archive** for a wheel input followed by an idle hold. Four retained
