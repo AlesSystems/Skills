@@ -88,15 +88,15 @@ function buildCourt(scene) {
     block(timber, x, .22, -4.28, .105, .076, .72)
   }
   block(timber, .18, .275, -4.28, 2, .08, .075)
-  block(paper, .12, .849, -4.26, 1.16, .005, .79).rotation.y = -.13
-  const sheet = mesh(new T.PlaneGeometry(1.13, .79), material(0xffffff, plan()), .035, .854, -4.16)
+  block(paper, .005, .849, -4.26, .81, .005, .568).rotation.y = -.13
+  const sheet = mesh(new T.PlaneGeometry(.79, .553), material(0xffffff, plan()), -.028, .854, -4.23)
   sheet.rotation.set(-Math.PI / 2, 0, .075)
   sheet.castShadow = false
   for (const [x, z] of [[.74, -3.97], [.88, -4.04]]) {
     rod(paper, [x, .9, z], [x + .14, .9, z - .71], .052)
     rod(metal, [x, .9, z], [x - .0006, .9, z + .003], .041)
   }
-  block(end, -.12, .865, -3.86, .36, .012, .014).rotation.y = .36
+  block(end, -.12, .865, -4.04, .36, .012, .014).rotation.y = .36
   // Articulated task lamp.
   const enamel = material(0xb64520)
   rod(metal, [-.78, .846, -4.38], [-.78, .882, -4.38], .153)
