@@ -22,6 +22,14 @@ for (const example of ['Room example', 'ATMOS archive', 'Igloo archive']) {
     await page.getByRole('link', { name: 'Supporting frame', exact: false }).first().click()
     await expect.poll(() => page.evaluate(() => document.querySelector(':target img') instanceof HTMLImageElement
       && (document.querySelector(':target img') as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+    if (example === 'ATMOS archive') {
+      await page.locator('#environment').getByRole('link', { name: 'idle20000', exact: true }).click()
+      await expect(page).toHaveURL(/#frame-idle20000$/)
+    }
+    if (example === 'Igloo archive') {
+      await expect(page.locator('#scroll').getByText('Virtual controller samples', { exact: false })).toBeVisible()
+      await expect(page.locator('#scroll a[href^="#frame-"]').first()).toBeVisible()
+    }
     expect(requests).toEqual([])
   })
 }
