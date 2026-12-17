@@ -104,7 +104,7 @@ function ValidationSession({ open, run, onReviewChange }: Props) {
   const evidence = useMemo(() => source !== 'recording' ? exampleEvidence(source)
     : run ? tideEvidence(run, open.media, rule)
     : !isArchive(open) ? recordingEvidence(open, observations) : undefined, [open, observations, source, run, rule])
-  const tide = useMemo(() => run && evidence ? tideMeasurements(run, evidence) : undefined, [run, evidence])
+  const tide = useMemo(() => run && evidence?.source === 'tide-court' ? tideMeasurements(run, evidence) : undefined, [run, evidence])
   const result = useMemo(() => rule && evidence ? validateVisibility(rule, evidence) : undefined, [rule, evidence])
 
   useEffect(() => {
@@ -256,7 +256,7 @@ function ValidationSession({ open, run, onReviewChange }: Props) {
           <p>Dusk camera lock · {tide.camera}</p>
           <p>{tideCameraCoverage} {tide.poseCount} pose samples.</p>
           {result.turn && <p>Turn at {formatNumber(result.turn.offsetPx)} CSS px · invitation {result.turn.visibility}
-            {' · '}{result.turn.visibility === (result.turn.offsetPx >= result.rule.thresholdPx ? 'visible' : 'hidden') ? 'Pass' : 'Fail'}
+            {' · '}{result.turn.verdict}
             {' · '}<a href={open.media.get(result.turn.id)} target="_blank" rel="noreferrer">{result.turn.id}</a></p>}
           <p>Measured light at the return landing · {tide.light}</p>
           <p>{tideHoldLightSummary(tide)}</p>

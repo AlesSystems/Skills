@@ -123,7 +123,7 @@ function validation(review: ValidationReview | undefined, frameIds: ReadonlySet<
   const sample = (value: (typeof results.rows)[number]['forward']) => {
     if (!value) return 'Unavailable'
     const id = results.source !== 'synthetic' && frameIds.has(value.id) ? frameLink(value.id) : escape(value.id)
-    return `${escape(value.visibility ?? 'Unobserved')} · ${id}${value.elapsedWindow ? ` · ${formatNumber(value.offsetPx!)} CSS px · ${windowText(...value.elapsedWindow)} after observed landing` : ''}`
+    return `${escape(value.visibility ?? 'Unobserved')} · ${id}${value.elapsedWindow ? ` · ${formatNumber(value.offsetPx)} CSS px · ${windowText(...value.elapsedWindow)} after observed landing` : ''}`
   }
   return `<h3>Return validation</h3>
     ${item('Provenance', results.source === 'synthetic' ? 'Synthetic example evidence' : 'Opened recording evidence')}
@@ -133,7 +133,7 @@ function validation(review: ValidationReview | undefined, frameIds: ReadonlySet<
     ${checklist ? item('Source', `${escape(checklist.file)} · Checklist version ${checklist.version} · Shot ${escape(checklist.shot)}`) : ''}
     ${results.turn ? item(results.source === 'synthetic' ? 'Synthetic example' : 'Observation',
       `Turn at ${formatNumber(results.turn.offsetPx)} CSS px · ${results.turn.visibility}`
-      + (results.source === 'tide-court' ? ` · ${results.turn.visibility === (results.turn.offsetPx >= rule.thresholdPx ? 'visible' : 'hidden') ? 'Pass' : 'Fail'} · ${frameLink(results.turn.id)}` : '')) : ''}
+      + (results.source === 'tide-court' ? ` · ${results.turn.verdict} · ${frameLink(results.turn.id)}` : '')) : ''}
     ${item('Rule result', results.comparable ? 'Comparable arrivals.' : 'Comparable arrivals unavailable.')}
     ${results.source === 'recording' ? item('Unknown', recordedArrivalTiming) : ''}
     ${results.source === 'tide-court' ? item('Observation', tideTiming) : ''}

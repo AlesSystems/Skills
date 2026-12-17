@@ -112,3 +112,39 @@ for (const missing of ['world', 'projection', 'sample', 'scroll and pose', 'spar
       : missing === 'duplicate target' ? ['Pass', 'Unknown', 'Pass'] : ['Pass', 'Pass', 'Pass'])
   })
 }
+
+test('offers return validation for the selected run and clears its review on a run switch', async ({ page }) => {
+  const folder = resolve('../docs/validation/tide-dusk/desktop-normal')
+  const manifest = JSON.parse(readFileSync(resolve(folder, 'recording.json'), 'utf8'))
+  const tide = manifest.runs[0]
+  manifest.runs.push({
+    ...tide, id: 'alternate', title: 'Alternate run', revision: 'alternate',
+    clock: { ...tide.clock, id: 'alternate' },
+    frames: [{ ...tide.frames[0], id: 'alternate-frame' }],
+  })
+  await page.goto('/')
+  await page.getByLabel('Open recording').setInputFiles([
+    { name: 'recording.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(manifest)) },
+    ...readdirSync(folder).filter(name => name.endsWith('.jpg')).map(name => ({
+      name, mimeType: 'image/jpeg', buffer: readFileSync(resolve(folder, name)),
+    })),
+  ])
+  await expect(page.getByText('Local archive opened')).toBeVisible()
+  const checkLink = page.getByRole('link', { name: 'Check a return' })
+  const validation = page.getByRole('region', { name: 'Return validation' })
+  await checkLink.click()
+  await validation.getByRole('button', { name: 'Validation', exact: true }).click()
+  await validation.getByLabel('Acceptance checklist').setInputFiles(resolve('../docs/examples/tide-court/dusk-checklist.json'))
+  await expect(validation.getByText('Imported checklist', { exact: true })).toBeVisible()
+  const select = page.getByRole('combobox', { name: 'Run', exact: true })
+  await select.selectOption('alternate')
+  await expect(checkLink).toHaveCount(0)
+  await expect(validation).toHaveCount(0)
+  const pending = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export offline report' }).click()
+  const html = readFileSync((await (await pending).path())!, 'utf8')
+  expect(html).toContain('No active return validation review was exported.')
+  await select.selectOption(tide.id)
+  await expect(checkLink).toBeVisible()
+  await expect(validation.getByText('Imported checklist', { exact: true })).toHaveCount(0)
+})
