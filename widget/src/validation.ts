@@ -6,11 +6,11 @@ export type VisibilityRule = {
   thresholdPx: number
 }
 
-type ValidationSample = { id: string; delayMs: number; visibility?: Visibility }
-type ValidationStop = { layout: string; offsetPx: number; samples: readonly ValidationSample[] }
+type ValidationSample = { id: string; delayMs: number; visibility?: Visibility; offsetPx?: number; elapsedWindow?: [number, number] }
+type ValidationStop = { layout: string; offsetPx?: number; samples: readonly ValidationSample[] }
 
 export type ValidationEvidence = {
-  source: 'recording' | 'synthetic'
+  source: 'recording' | 'synthetic' | 'tide-court'
   control?: string
   turn?: { id: string; offsetPx: number; visibility: Visibility }
   forward: ValidationStop
@@ -20,17 +20,17 @@ export type ValidationEvidence = {
 export const recordedArrivalTiming = 'Actual arrival timing is unknown. The first matching capture is the earliest observed match.'
 
 export function validationSampleLabel(source: ValidationEvidence['source'], delayMs: number) {
-  if (delayMs !== 0) return `+${delayMs / 1000} s`
-  return source === 'recording' ? 'First matching capture' : 'Arrival'
+  if (delayMs !== 0) return `+${delayMs / 1000} s${source === 'tide-court' ? ' target' : ''}`
+  return source !== 'synthetic' ? 'First matching capture' : 'Arrival'
 }
 
 type Verdict = 'pass' | 'fail' | 'unknown'
 
 export function validateVisibility(rule: VisibilityRule, evidence: ValidationEvidence) {
   const { forward, reverse } = evidence
-  const forwardAbove = forward.offsetPx >= rule.thresholdPx
-  const reverseAbove = reverse.offsetPx >= rule.thresholdPx
-  const comparable = forward.layout === reverse.layout
+  const forwardAbove = forward.offsetPx !== undefined && forward.offsetPx >= rule.thresholdPx
+  const reverseAbove = reverse.offsetPx !== undefined && reverse.offsetPx >= rule.thresholdPx
+  const comparable = forward.offsetPx !== undefined && reverse.offsetPx !== undefined && forward.layout === reverse.layout
     && Math.abs(forward.offsetPx - reverse.offsetPx) <= 1
     && forwardAbove === reverseAbove
   const expected: Visibility = reverseAbove ? 'visible' : 'hidden'
@@ -45,7 +45,13 @@ export function validateVisibility(rule: VisibilityRule, evidence: ValidationEvi
       const first = forward.samples.find(sample => sample.delayMs === delayMs)
       const returned = reverse.samples.find(sample => sample.delayMs === delayMs)
       let verdict: Verdict = 'unknown'
-      if (comparable && (!evidence.control || evidence.control === rule.control)) {
+      const matchedOffsets = evidence.source !== 'tide-court' || (
+        first?.offsetPx !== undefined && returned?.offsetPx !== undefined
+        && Math.abs(first.offsetPx - returned.offsetPx) <= 1
+        && (first.offsetPx >= rule.thresholdPx) === forwardAbove
+        && (returned.offsetPx >= rule.thresholdPx) === reverseAbove
+      )
+      if (comparable && matchedOffsets && (!evidence.control || evidence.control === rule.control)) {
         const states = [first?.visibility, returned?.visibility]
         if (states.some(state => state !== undefined && state !== expected)) verdict = 'fail'
         else if (states.every(state => state === expected)) verdict = 'pass'

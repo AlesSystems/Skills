@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "directionRevision": "tide-court-v2",
+  "checks": [{
+    "shot": "Dusk return",
+    "section": "Dusk",
+    "preconditions": "Use the Tide Court excerpt that starts at 32% with a native range of 6,800 CSS px. Keep the viewport and layout the same.",
+    "action": "Hold at 82%, reach 96%, return to 82%. Review the first capture and the +1 s and +5 s targets.",
+    "expected": {
+      "type": "visibility-at-or-above",
+      "control": "Arrange a visit",
+      "thresholdPx": 5800
+    },
+    "sampleTimesMs": [0, 1000, 5000],
+    "requiredEvidence": "matched-visibility-frames"
+  }]
+}
