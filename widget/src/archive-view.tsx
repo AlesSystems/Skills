@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { alignmentsForClock, hasTimestamps, sameClockPair, type ArchiveAlignment, type ArchiveRun } from './archive-recording'
 import { formatNumber } from './format'
+import { ArchiveReplay } from './replay'
 import type { OpenArchive } from './local'
 import { ReturnValidation, type ValidationReview } from './return-validation'
 import { tideContext } from './tide-court-validation'
@@ -102,6 +103,7 @@ export function ArchiveView({ open, edited, onAlignmentsChange, onReviewChange }
       <label>Run <select value={selected} onChange={event => { onReviewChange(undefined); setSelected(event.target.value) }}>
         {recording.runs.map(run => <option key={run.id} value={run.id}>{run.title}</option>)}
       </select></label>
+      {run.frames.some(frame => frame.window) && <> · <a href="#replay-heading">Seek capture samples</a></>}
       <p>{run.instrumented ? 'Instrumented run' : 'Unmodified run'} · {run.notes}</p>
       <p>Native range {run.nativeRangePx === undefined ? 'unavailable' : `${run.nativeRangePx} CSS px`}
         {!run.nativeRangePx && ' · native percentage unavailable'}</p>
@@ -137,6 +139,7 @@ export function ArchiveView({ open, edited, onAlignmentsChange, onReviewChange }
       <h2>Missing frames</h2>
       {gaps.map(renderFrame)}
     </section>}
+    <ArchiveReplay run={run} media={media} alignments={alignments} />
     <footer className="recording-meta">
       <div className="source"><span>Source</span><strong>{recording.source}</strong></div>
       <a href={editedDownload ?? open.manifest} download="recording.json">Recording manifest</a>

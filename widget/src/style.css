@@ -172,3 +172,12 @@ figcaption strong { color: var(--direction); font: 700 13px/1.5 ui-monospace, mo
   gap: 0.25rem;
   margin-top: 0.75rem;
 }
+
+.replay { margin-block: 1.5rem; }
+.replay label { display: grid; gap: .5rem; }
+.replay input { width: 100%; }
+.replay figure { margin: 0; }
+.replay figure .photo { max-width: 46rem; }
+.replay dl { display: flex; flex-wrap: wrap; gap: 1rem; }
+.replay dt { font-weight: 600; }
+.replay dd { margin: .25rem 0 0; }
