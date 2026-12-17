@@ -1,0 +1,7 @@
+Navigation clock ms. Native range 4320 CSS px. Separate instant-scroll requests and their screenshot windows. Native offset read before and after each screenshot.
+Request at 25494 from 648 to 1080
+1.jpg A [25567, 25607] [1080, 1080]
+2.jpg B [28221, 28278] [1080, 1080]
+Request at 20422 from 1512 to 1080
+3.jpg C [20496, 20543] [1080, 1080]
+4.jpg D [23165, 23209] [1080, 1080]

@@ -1,0 +1,117 @@
+{
+  "browser": "159.0.8154.60",
+  "results": [
+    {
+      "layout": "desktop",
+      "y": 5799,
+      "progress": 89.99,
+      "invite": false,
+      "visit": true,
+      "focus": "body"
+    },
+    {
+      "layout": "desktop",
+      "y": 5800,
+      "progress": 90,
+      "invite": true,
+      "visit": true,
+      "focus": "body"
+    },
+    {
+      "layout": "desktop",
+      "y": 5801,
+      "progress": 90.01,
+      "invite": true,
+      "visit": true,
+      "focus": "body"
+    },
+    {
+      "layout": "desktop",
+      "y": 6400,
+      "progress": 96,
+      "invite": true,
+      "visit": true,
+      "focus": "arrange-visit"
+    },
+    {
+      "layout": "desktop",
+      "y": 5801,
+      "progress": 90.01,
+      "invite": true,
+      "visit": true,
+      "focus": "arrange-visit"
+    },
+    {
+      "layout": "desktop",
+      "y": 5800,
+      "progress": 90,
+      "invite": true,
+      "visit": true,
+      "focus": "arrange-visit"
+    },
+    {
+      "layout": "desktop",
+      "y": 5799,
+      "progress": 89.99,
+      "invite": false,
+      "visit": true,
+      "focus": "Visit"
+    },
+    {
+      "layout": "portrait",
+      "y": 5799,
+      "progress": 89.99,
+      "invite": false,
+      "visit": true,
+      "focus": "body"
+    },
+    {
+      "layout": "portrait",
+      "y": 5800,
+      "progress": 90,
+      "invite": true,
+      "visit": true,
+      "focus": "body"
+    },
+    {
+      "layout": "portrait",
+      "y": 5801,
+      "progress": 90.01,
+      "invite": true,
+      "visit": true,
+      "focus": "body"
+    },
+    {
+      "layout": "portrait",
+      "y": 6400,
+      "progress": 96,
+      "invite": true,
+      "visit": true,
+      "focus": "arrange-visit"
+    },
+    {
+      "layout": "portrait",
+      "y": 5801,
+      "progress": 90.01,
+      "invite": true,
+      "visit": true,
+      "focus": "arrange-visit"
+    },
+    {
+      "layout": "portrait",
+      "y": 5800,
+      "progress": 90,
+      "invite": true,
+      "visit": true,
+      "focus": "arrange-visit"
+    },
+    {
+      "layout": "portrait",
+      "y": 5799,
+      "progress": 89.99,
+      "invite": false,
+      "visit": true,
+      "focus": "Visit"
+    }
+  ]
+}

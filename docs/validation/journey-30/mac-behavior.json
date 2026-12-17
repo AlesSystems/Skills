@@ -1,0 +1,230 @@
+{
+  "date": "2026-12-17T14:20:15.908Z",
+  "chrome": "159.0.8154.60",
+  "scenarios": [
+    "delayed scene, chapter retained",
+    "scene module blocked once and retry",
+    "renderer unavailable and retry",
+    "lost context and retry",
+    "live reduced motion, keyboard navigation and contact",
+    "wheel reversal pixel corroboration"
+  ],
+  "imageChecks": [
+    {
+      "target": 700,
+      "delta": -400,
+      "stamp": 843.6999999880791,
+      "delivered": 870.5,
+      "end": 926.5,
+      "upperBoundMs": 82.80000001192093,
+      "digest": "0b8a9438f95d1ddf64643f84e6ebff78f5c9b7c0fc117f3d887b85bc27ad0dad"
+    },
+    {
+      "target": 1100,
+      "delta": 400,
+      "stamp": 928,
+      "delivered": 954.2999999821186,
+      "end": 1010,
+      "upperBoundMs": 82,
+      "digest": "feb77eec88e8d207f7e23f1f0a842434ff7906ef71c6f0d0279d3682d45f17a4"
+    },
+    {
+      "target": 700,
+      "delta": -400,
+      "stamp": 1011.1999999880791,
+      "delivered": 1037.5,
+      "end": 1093.2999999821186,
+      "upperBoundMs": 82.09999999403954,
+      "digest": "0b8a9438f95d1ddf64643f84e6ebff78f5c9b7c0fc117f3d887b85bc27ad0dad"
+    },
+    {
+      "target": 1100,
+      "delta": 400,
+      "stamp": 1094.5,
+      "delivered": 1120.7999999821186,
+      "end": 1177.0999999940395,
+      "upperBoundMs": 82.59999999403954,
+      "digest": "feb77eec88e8d207f7e23f1f0a842434ff7906ef71c6f0d0279d3682d45f17a4"
+    },
+    {
+      "target": 700,
+      "delta": -400,
+      "stamp": 1178,
+      "delivered": 1204.199999988079,
+      "end": 1260.3999999761581,
+      "upperBoundMs": 82.39999997615814,
+      "digest": "0b8a9438f95d1ddf64643f84e6ebff78f5c9b7c0fc117f3d887b85bc27ad0dad"
+    },
+    {
+      "target": 1100,
+      "delta": 400,
+      "stamp": 1261.2999999821186,
+      "delivered": 1286.5999999940395,
+      "end": 1343.699999988079,
+      "upperBoundMs": 82.40000000596046,
+      "digest": "feb77eec88e8d207f7e23f1f0a842434ff7906ef71c6f0d0279d3682d45f17a4"
+    },
+    {
+      "target": 700,
+      "delta": -400,
+      "stamp": 1344.699999988079,
+      "delivered": 1370.7999999821186,
+      "end": 1426.7999999821186,
+      "upperBoundMs": 82.09999999403954,
+      "digest": "0b8a9438f95d1ddf64643f84e6ebff78f5c9b7c0fc117f3d887b85bc27ad0dad"
+    },
+    {
+      "target": 1100,
+      "delta": 400,
+      "stamp": 1427.7999999821186,
+      "delivered": 1454.2999999821186,
+      "end": 1510.699999988079,
+      "upperBoundMs": 82.90000000596046,
+      "digest": "feb77eec88e8d207f7e23f1f0a842434ff7906ef71c6f0d0279d3682d45f17a4"
+    },
+    {
+      "target": 700,
+      "delta": -400,
+      "stamp": 1511.699999988079,
+      "delivered": 1536.699999988079,
+      "end": 1593.199999988079,
+      "upperBoundMs": 81.5,
+      "digest": "0b8a9438f95d1ddf64643f84e6ebff78f5c9b7c0fc117f3d887b85bc27ad0dad"
+    },
+    {
+      "target": 1100,
+      "delta": 400,
+      "stamp": 1594.0999999940395,
+      "delivered": 1620.8999999761581,
+      "end": 1677.5,
+      "upperBoundMs": 83.40000000596046,
+      "digest": "feb77eec88e8d207f7e23f1f0a842434ff7906ef71c6f0d0279d3682d45f17a4"
+    },
+    {
+      "target": 700,
+      "delta": -400,
+      "stamp": 1678.699999988079,
+      "delivered": 1704.2999999821186,
+      "end": 1760.3999999761581,
+      "upperBoundMs": 81.69999998807907,
+      "digest": "0b8a9438f95d1ddf64643f84e6ebff78f5c9b7c0fc117f3d887b85bc27ad0dad"
+    },
+    {
+      "target": 1100,
+      "delta": 400,
+      "stamp": 1761.3999999761581,
+      "delivered": 1787.5,
+      "end": 1843.7999999821186,
+      "upperBoundMs": 82.40000000596046,
+      "digest": "feb77eec88e8d207f7e23f1f0a842434ff7906ef71c6f0d0279d3682d45f17a4"
+    },
+    {
+      "target": 5200,
+      "delta": -400,
+      "stamp": 2143.7999999821186,
+      "delivered": 2170.7999999821186,
+      "end": 2226.5999999940395,
+      "upperBoundMs": 82.80000001192093,
+      "digest": "9be055621111fa37ef3a5b414dcdfb78cc9160c5bf71144fe0025f16eb7db912"
+    },
+    {
+      "target": 5600,
+      "delta": 400,
+      "stamp": 2227.7999999821186,
+      "delivered": 2254.199999988079,
+      "end": 2311.5,
+      "upperBoundMs": 83.7000000178814,
+      "digest": "8548532137d00994d00a70e66362cadb8d41c4143b25a6fa6beb2615852404ab"
+    },
+    {
+      "target": 5200,
+      "delta": -400,
+      "stamp": 2312.5999999940395,
+      "delivered": 2337.5,
+      "end": 2393.2999999821186,
+      "upperBoundMs": 80.69999998807907,
+      "digest": "9be055621111fa37ef3a5b414dcdfb78cc9160c5bf71144fe0025f16eb7db912"
+    },
+    {
+      "target": 5600,
+      "delta": 400,
+      "stamp": 2394.399999976158,
+      "delivered": 2420.7999999821186,
+      "end": 2476.5,
+      "upperBoundMs": 82.10000002384186,
+      "digest": "8548532137d00994d00a70e66362cadb8d41c4143b25a6fa6beb2615852404ab"
+    },
+    {
+      "target": 5200,
+      "delta": -400,
+      "stamp": 2477.899999976158,
+      "delivered": 2504.0999999940395,
+      "end": 2559.0999999940395,
+      "upperBoundMs": 81.2000000178814,
+      "digest": "9be055621111fa37ef3a5b414dcdfb78cc9160c5bf71144fe0025f16eb7db912"
+    },
+    {
+      "target": 5600,
+      "delta": 400,
+      "stamp": 2559.7999999821186,
+      "delivered": 2587.5999999940395,
+      "end": 2642.699999988079,
+      "upperBoundMs": 82.90000000596046,
+      "digest": "8548532137d00994d00a70e66362cadb8d41c4143b25a6fa6beb2615852404ab"
+    },
+    {
+      "target": 5200,
+      "delta": -400,
+      "stamp": 2643.5999999940395,
+      "delivered": 2670.899999976158,
+      "end": 2726.2999999821186,
+      "upperBoundMs": 82.69999998807907,
+      "digest": "9be055621111fa37ef3a5b414dcdfb78cc9160c5bf71144fe0025f16eb7db912"
+    },
+    {
+      "target": 5600,
+      "delta": 400,
+      "stamp": 2727.199999988079,
+      "delivered": 2754.2999999821186,
+      "end": 2810.0999999940395,
+      "upperBoundMs": 82.90000000596046,
+      "digest": "8548532137d00994d00a70e66362cadb8d41c4143b25a6fa6beb2615852404ab"
+    },
+    {
+      "target": 5200,
+      "delta": -400,
+      "stamp": 2811,
+      "delivered": 2837.399999976158,
+      "end": 2893.5,
+      "upperBoundMs": 82.5,
+      "digest": "9be055621111fa37ef3a5b414dcdfb78cc9160c5bf71144fe0025f16eb7db912"
+    },
+    {
+      "target": 5600,
+      "delta": 400,
+      "stamp": 2894.199999988079,
+      "delivered": 2920.7999999821186,
+      "end": 2976.5999999940395,
+      "upperBoundMs": 82.40000000596046,
+      "digest": "8548532137d00994d00a70e66362cadb8d41c4143b25a6fa6beb2615852404ab"
+    },
+    {
+      "target": 5200,
+      "delta": -400,
+      "stamp": 2977.7999999821186,
+      "delivered": 3004.199999988079,
+      "end": 3059.899999976158,
+      "upperBoundMs": 82.09999999403954,
+      "digest": "9be055621111fa37ef3a5b414dcdfb78cc9160c5bf71144fe0025f16eb7db912"
+    },
+    {
+      "target": 5600,
+      "delta": 400,
+      "stamp": 3061,
+      "delivered": 3087.5999999940395,
+      "end": 3142.7999999821186,
+      "upperBoundMs": 81.7999999821186,
+      "digest": "8548532137d00994d00a70e66362cadb8d41c4143b25a6fa6beb2615852404ab"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { formatNumber } from './format'
 import type { ArchiveAlignment } from './archive-recording'
 import { ArchiveView } from './archive-view'
 import { Comparison } from './comparison'
+import { RecordingReplay } from './replay'
 import type { AcceptedAstraResponse } from './astra-response'
 import { EvidencePanel } from './evidence-panel'
 import { ReportExport } from './report-export'
@@ -77,12 +78,14 @@ function App() {
       {error && <p role="alert">{error}</p>}
       {!busy && opened && <div className="review-actions">
         <nav aria-label="Review tools">
+          {!archive && <a href="#replay-heading">Seek capture samples</a>}
           {!archive && <a href="#return-validation-heading">Check a return</a>}
           <a href="#evidence-heading">Select evidence</a>
         </nav>
         <ReportExport key={opened.manifest} open={archive || opened} review={review} response={response} />
       </div>}
       {archive && <ArchiveView key={archive.manifest} open={archive} edited={edit?.manifest === archive.manifest}
+        onReviewChange={setReview}
         onAlignmentsChange={alignments => setEdit({ manifest: archive.manifest, alignments })} />}
       {opened && isArchive(opened) && <EvidencePanel open={opened} onResponseChange={setResponse} />}
       {opened && !isArchive(opened) && <>
@@ -102,6 +105,7 @@ function App() {
           </div>
         </section>
         <Comparison open={opened} />
+        <RecordingReplay open={opened} />
         <EvidencePanel open={opened} onResponseChange={setResponse} />
         <ReturnValidation open={opened} onReviewChange={setReview} />
         <footer className="recording-meta">

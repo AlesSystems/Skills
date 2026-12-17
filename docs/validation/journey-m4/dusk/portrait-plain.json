@@ -1,0 +1,692 @@
+{
+  "version": 2,
+  "id": "portrait-plain",
+  "title": "Tide Court · portrait · plain",
+  "source": "http://127.0.0.1:63563/",
+  "runs": [
+    {
+      "id": "portrait-plain",
+      "title": "portrait · plain",
+      "instrumented": false,
+      "source": "http://127.0.0.1:63563/",
+      "clock": {
+        "id": "portrait-plain",
+        "origin": "Navigation start",
+        "source": "performance.now() in milliseconds"
+      },
+      "recordedAt": "2026-12-17T11:33:36.580Z",
+      "browser": "159.0.8154.60",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "revision": "tide-court-v2",
+      "nativeRangePx": 6800,
+      "input": [],
+      "scroll": [],
+      "poses": [],
+      "wheelRequests": [
+        {
+          "ms": 187.30000001192093,
+          "deltaPx": 25
+        },
+        {
+          "ms": 188.09999999403954,
+          "deltaPx": 25
+        },
+        {
+          "ms": 202,
+          "deltaPx": 25
+        },
+        {
+          "ms": 233,
+          "deltaPx": 25
+        },
+        {
+          "ms": 266.30000001192093,
+          "deltaPx": 25
+        },
+        {
+          "ms": 299.7000000178814,
+          "deltaPx": 25
+        },
+        {
+          "ms": 332.5,
+          "deltaPx": 25
+        },
+        {
+          "ms": 366,
+          "deltaPx": 25
+        },
+        {
+          "ms": 398.40000000596046,
+          "deltaPx": 25
+        },
+        {
+          "ms": 431.59999999403954,
+          "deltaPx": 25
+        },
+        {
+          "ms": 465.40000000596046,
+          "deltaPx": 25
+        },
+        {
+          "ms": 498.5,
+          "deltaPx": 25
+        },
+        {
+          "ms": 532.5,
+          "deltaPx": 25
+        },
+        {
+          "ms": 565.8000000119209,
+          "deltaPx": 25
+        },
+        {
+          "ms": 599.0999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 632.5,
+          "deltaPx": 25
+        },
+        {
+          "ms": 671,
+          "deltaPx": 25
+        },
+        {
+          "ms": 705.4000000059605,
+          "deltaPx": 25
+        },
+        {
+          "ms": 732.2000000178814,
+          "deltaPx": 25
+        },
+        {
+          "ms": 765.5,
+          "deltaPx": 25
+        },
+        {
+          "ms": 799.4000000059605,
+          "deltaPx": 25
+        },
+        {
+          "ms": 832.2000000178814,
+          "deltaPx": 25
+        },
+        {
+          "ms": 865.8000000119209,
+          "deltaPx": 25
+        },
+        {
+          "ms": 899,
+          "deltaPx": 25
+        },
+        {
+          "ms": 5990.0999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 5998.9000000059605,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6017.4000000059605,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6049,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6082.300000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6115.0999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6148.9000000059605,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6182.300000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6215.5999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6248.0999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6282.200000017881,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6315.5,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6348.200000017881,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6382.200000017881,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6415.0999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6448.800000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6481.300000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6515.5,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6548.300000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6582.300000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6614.5999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6648.9000000059605,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6682.200000017881,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6715.5,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6748.300000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6781.800000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6815,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6848.800000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6881.5999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6915.0999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6948.5,
+          "deltaPx": 25
+        },
+        {
+          "ms": 6982.0999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7015.0999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7048.9000000059605,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7082.0999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7115.4000000059605,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7148,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7182.300000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7215.5999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7248.700000017881,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7282.200000017881,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7315.5,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7348,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7382.300000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7415.5999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7448.200000017881,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7481.800000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7514.9000000059605,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7549,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7582.0999999940395,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7615.5,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7648.800000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7681.300000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7715.4000000059605,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7748.700000017881,
+          "deltaPx": 25
+        },
+        {
+          "ms": 7782.300000011921,
+          "deltaPx": 25
+        },
+        {
+          "ms": 8722.200000017881,
+          "deltaPx": -25
+        },
+        {
+          "ms": 8723,
+          "deltaPx": -25
+        },
+        {
+          "ms": 8733,
+          "deltaPx": -25
+        },
+        {
+          "ms": 8764.5,
+          "deltaPx": -25
+        },
+        {
+          "ms": 8798,
+          "deltaPx": -25
+        },
+        {
+          "ms": 8831.40000000596,
+          "deltaPx": -25
+        },
+        {
+          "ms": 8864.40000000596,
+          "deltaPx": -25
+        },
+        {
+          "ms": 8898.200000017881,
+          "deltaPx": -25
+        },
+        {
+          "ms": 8931.200000017881,
+          "deltaPx": -25
+        },
+        {
+          "ms": 8964.700000017881,
+          "deltaPx": -25
+        },
+        {
+          "ms": 8997.90000000596,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9031.09999999404,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9064.59999999404,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9097.700000017881,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9131.09999999404,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9164.40000000596,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9198,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9231.5,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9264.40000000596,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9297.800000011921,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9331.200000017881,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9364.800000011921,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9398.40000000596,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9431.09999999404,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9466,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9497.800000011921,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9531.200000017881,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9564.5,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9597.90000000596,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9631.5,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9664.300000011921,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9697.5,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9731.5,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9764.300000011921,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9797.800000011921,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9831.40000000596,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9864.800000011921,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9898,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9931,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9964.40000000596,
+          "deltaPx": -25
+        },
+        {
+          "ms": 9997.800000011921,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10031.09999999404,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10064.40000000596,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10097.800000011921,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10131,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10165.300000011921,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10198.700000017881,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10231.800000011921,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10265.200000017881,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10298.200000017881,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10332.09999999404,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10365,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10398.200000017881,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10431.59999999404,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10465.09999999404,
+          "deltaPx": -25
+        },
+        {
+          "ms": 10498.700000017881,
+          "deltaPx": -25
+        }
+      ],
+      "travel": [
+        {
+          "fromPx": 4400,
+          "requestedMs": 186.90000000596046,
+          "toPx": 5000,
+          "observedMs": 965.7000000178814
+        },
+        {
+          "fromPx": 5000,
+          "requestedMs": 5989.9000000059605,
+          "toPx": 6400,
+          "observedMs": 7849
+        },
+        {
+          "fromPx": 6400,
+          "requestedMs": 8721.90000000596,
+          "toPx": 5000,
+          "observedMs": 10565.40000000596
+        }
+      ],
+      "frames": [
+        {
+          "id": "forward-0",
+          "file": "frame-2416bbc3e563.jpg",
+          "delayMs": 0,
+          "window": [
+            967.5,
+            1004.3000000119209
+          ],
+          "nativePx": 5000,
+          "endPx": 5000,
+          "invitation": false,
+          "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735"
+        },
+        {
+          "id": "forward-1000",
+          "file": "frame-2416bbc3e563.jpg",
+          "delayMs": 1000,
+          "window": [
+            1966.800000011921,
+            2046
+          ],
+          "nativePx": 5000,
+          "endPx": 5000,
+          "invitation": false,
+          "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735"
+        },
+        {
+          "id": "forward-5000",
+          "file": "frame-2416bbc3e563.jpg",
+          "delayMs": 5000,
+          "window": [
+            5968,
+            5989.200000017881
+          ],
+          "nativePx": 5000,
+          "endPx": 5000,
+          "invitation": false,
+          "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735"
+        },
+        {
+          "id": "turn-0",
+          "file": "frame-36fe4757d3c2.jpg",
+          "delayMs": 0,
+          "window": [
+            7851,
+            7870.5999999940395
+          ],
+          "nativePx": 6400,
+          "endPx": 6400,
+          "invitation": true,
+          "sha256": "36fe4757d3c2a91fa8c03c864ffd9caed934bde436fe0b1abdbd329588e1a3cd"
+        },
+        {
+          "id": "return-0",
+          "file": "frame-a799eb2467f5.jpg",
+          "delayMs": 0,
+          "window": [
+            10567.200000017881,
+            10587
+          ],
+          "nativePx": 5000,
+          "endPx": 5000,
+          "invitation": false,
+          "sha256": "a799eb2467f5c605cf7fbbe9953047a23968c085b5ed82706aafde2e8b2494cd"
+        },
+        {
+          "id": "return-1000",
+          "file": "frame-a799eb2467f5.jpg",
+          "delayMs": 1000,
+          "window": [
+            11566.90000000596,
+            11586.09999999404
+          ],
+          "nativePx": 5000,
+          "endPx": 5000,
+          "invitation": false,
+          "sha256": "a799eb2467f5c605cf7fbbe9953047a23968c085b5ed82706aafde2e8b2494cd"
+        },
+        {
+          "id": "return-5000",
+          "file": "frame-a799eb2467f5.jpg",
+          "delayMs": 5000,
+          "window": [
+            15566.800000011921,
+            15589.300000011921
+          ],
+          "nativePx": 5000,
+          "endPx": 5000,
+          "invitation": false,
+          "sha256": "a799eb2467f5c605cf7fbbe9953047a23968c085b5ed82706aafde2e8b2494cd"
+        }
+      ],
+      "notes": "Journey 82 → 96 → 82%. The excerpt starts at 32%. Plain comparison without injected listeners. Wheel request times and native landing reads only. Delivered input, scroll events and poses were not measured. Check the light and invitation on return."
+    }
+  ],
+  "alignments": []
+}

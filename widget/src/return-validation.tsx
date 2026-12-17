@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { OpenRecording } from './local'
+import type { OpenArchive, OpenRecording } from './local'
+import { isArchive } from './local'
+import type { ArchiveRun } from './archive-recording'
+import { tideHoldLightSummary, tideCameraCoverage, tideContext, tideEvidence, tideMeasurements, tideTiming } from './tide-court-validation'
+import { formatNumber } from './format'
 import { recordedArrivalTiming, validateVisibility, validationSampleLabel, type ValidationEvidence, type Visibility, type VisibilityRule } from './validation'
 import { readChecklist, type AcceptanceChecklist } from './acceptance-checklist'
 import './validation.css'
@@ -11,6 +15,7 @@ export type ValidationReview = {
   recordingId: string
   ruleOrigin: 'manual' | 'synthetic-example' | 'checklist'
   checklist?: { file: string; version: 1; shot: string }
+  tide?: ReturnType<typeof tideMeasurements>
   humanJudgments: HumanJudgment[]
   results: ReturnType<typeof validateVisibility>
 }
@@ -55,22 +60,23 @@ function recordingEvidence(open: OpenRecording, observations: Record<string, Vis
   return { source: 'recording', forward: stop('forward'), reverse: stop('reverse') }
 }
 
-type Props = { open: OpenRecording; onReviewChange?: (review: ValidationReview | undefined) => void }
+type Props = { open: OpenRecording | OpenArchive; run?: ArchiveRun; onReviewChange?: (review: ValidationReview | undefined) => void }
 
 export function ReturnValidation(props: Props) {
-  return <ValidationSession key={props.open.manifest} {...props} />
+  return <ValidationSession key={props.open.manifest + (props.run?.id ?? '')} {...props} />
 }
 
-function ValidationSession({ open, onReviewChange }: Props) {
+function ValidationSession({ open, run, onReviewChange }: Props) {
   const [validating, setValidating] = useState(false)
   const [source, setSource] = useState<Source>('recording')
   const [syntheticRule, setSyntheticRule] = useState<VisibilityRule>()
   const [manualRule, setManualRule] = useState<VisibilityRule>()
+  const [manualError, setManualError] = useState('')
   const [imported, setImported] = useState<{ file: string; checklist?: AcceptanceChecklist; error?: string }>()
   const [checkIndex, setCheckIndex] = useState(0)
   const [contexts, setContexts] = useState({
     synthetic: { section: exampleRule.section, revision: exampleRule.revision },
-    recording: { section: '', revision: '' },
+    recording: run ? tideContext : { section: '', revision: '' },
   })
   const importRequest = useRef(0)
   const [observations, setObservations] = useState<Record<string, Visibility | undefined>>({})
@@ -81,33 +87,36 @@ function ValidationSession({ open, onReviewChange }: Props) {
   const contextKey = synthetic ? 'synthetic' : 'recording'
   const context = contexts[contextKey]
   const check = imported?.checklist?.checks[checkIndex]
-  const rangePx = synthetic ? 5000 : open.recording.rangePx
+  const rangePx = synthetic ? 5000 : isArchive(open) ? run?.nativeRangePx ?? 0 : open.recording.rangePx
   const compatibility = check && (
     !context.revision.trim() || !context.section.trim() ? 'Enter the current direction revision and section for this evidence.'
     : check.expected.revision !== context.revision.trim()
       || (synthetic && check.expected.revision !== exampleRule.revision) ? 'Checklist is stale for this direction revision or evidence.'
     : check.expected.section !== context.section.trim()
       || (synthetic && check.expected.section !== exampleRule.section) ? 'The checklist check belongs to a different section.'
+    : run && check.expected.control !== tideContext.control ? 'The checklist control has no visibility evidence in this recording.'
     : check.expected.thresholdPx > rangePx ? 'The checklist threshold exceeds the selected evidence scroll range.'
     : undefined
   )
   const rule = imported ? (compatibility ? undefined : check?.expected)
     : synthetic ? syntheticRule ?? exampleRule : manualRule
   const ruleOrigin = imported ? 'checklist' : synthetic && !syntheticRule ? 'synthetic-example' : 'manual'
-  const evidence = useMemo(() => source === 'recording'
-    ? recordingEvidence(open, observations)
-    : exampleEvidence(source), [open, observations, source])
-  const result = useMemo(() => rule ? validateVisibility(rule, evidence) : undefined, [rule, evidence])
+  const evidence = useMemo(() => source !== 'recording' ? exampleEvidence(source)
+    : run ? tideEvidence(run, open.media, rule)
+    : !isArchive(open) ? recordingEvidence(open, observations) : undefined, [open, observations, source, run, rule])
+  const tide = useMemo(() => run && evidence?.source === 'tide-court' ? tideMeasurements(run, evidence) : undefined, [run, evidence])
+  const result = useMemo(() => rule && evidence ? validateVisibility(rule, evidence) : undefined, [rule, evidence])
 
   useEffect(() => {
     onReviewChange?.(validating && result ? {
       recordingId: open.recording.id,
       ruleOrigin,
       checklist: imported?.checklist && check ? { file: imported.file, version: imported.checklist.version, shot: check.shot } : undefined,
+      tide,
       humanJudgments: synthetic ? [] : judgments,
       results: result,
     } : undefined)
-  }, [onReviewChange, validating, result, open.recording.id, synthetic, ruleOrigin, imported, check, judgments])
+  }, [onReviewChange, validating, result, open.recording.id, synthetic, ruleOrigin, imported, check, judgments, tide])
 
   return <section className="return-validation" aria-labelledby="return-validation-heading">
     <div className="validation-heading">
@@ -119,7 +128,7 @@ function ValidationSession({ open, onReviewChange }: Props) {
           onClick={() => setValidating(true)}>Validation</button>
       </div>
     </div>
-    {validating && <label>Evidence source
+    {validating && !run && <label>Evidence source
       <select value={source} onChange={event => {
         setObservations({})
         setSource(event.currentTarget.value as Source)
@@ -175,7 +184,7 @@ function ValidationSession({ open, onReviewChange }: Props) {
             {imported.checklist.checks.map((entry, index) =>
               <option key={index} value={index}>{entry.expected.section} · {entry.shot}</option>)}
           </select></label>
-          {(['section', 'revision'] as const).map(field => <label key={field}>
+          {!run && (['section', 'revision'] as const).map(field => <label key={field}>
             {field === 'section' ? 'Current section' : 'Current direction revision'}
             <input value={context[field]} onChange={event => {
               const value = event.currentTarget.value
@@ -198,6 +207,12 @@ function ValidationSession({ open, onReviewChange }: Props) {
         if (!section || !revision || !control || !threshold
           || !Number.isFinite(thresholdPx) || thresholdPx < 0 || thresholdPx > rangePx) return
         const nextRule = { section, revision, control, thresholdPx }
+        if (run && (revision !== tideContext.revision || section !== tideContext.section || control !== tideContext.control)) {
+          setManualRule(undefined)
+          setManualError('Use the section, revision and control recorded for this Tide Court archive.')
+          return
+        }
+        setManualError('')
         if (synthetic) setSyntheticRule(nextRule)
         else {
           if (manualRule?.control !== control || manualRule?.section !== section
@@ -206,16 +221,17 @@ function ValidationSession({ open, onReviewChange }: Props) {
           setManualRule(nextRule)
         }
       }}>
-        <label>Section<input required name="section" defaultValue={rule?.section} /></label>
-        <label>Direction revision<input required name="revision" defaultValue={rule?.revision} /></label>
-        <label>Control<input required name="control" defaultValue={rule?.control} /></label>
+        <label>Section<input required name="section" defaultValue={rule?.section ?? (run && tideContext.section)} /></label>
+        <label>Direction revision<input required name="revision" defaultValue={rule?.revision ?? run?.revision} /></label>
+        <label>Control<input required name="control" defaultValue={rule?.control ?? (run && tideContext.control)} /></label>
         <label>Visible at or above (CSS px)
           <input required name="threshold" type="number" min="0" max={rangePx} step="any"
             defaultValue={rule?.thresholdPx} />
         </label>
         <button className="secondary" type="submit">Apply rule</button>
       </form>}
-      {!synthetic && rule && <>
+      {!imported && manualError && <p role="status">{manualError}</p>}
+      {!synthetic && !run && rule && evidence && <>
         <p>{recordedArrivalTiming} Mark {rule.control} in each first matching frame. The archive leaves the +1 s and +5 s
           states unknown because it does not establish those capture times after arrival.</p>
         <div className="validation-fields">
@@ -235,6 +251,17 @@ function ValidationSession({ open, onReviewChange }: Props) {
     </>}
     {result && (validating || synthetic) && <>
       {validating && <>
+        {tide && <>
+          <p>{tideTiming}</p>
+          <p>Dusk camera lock · {tide.camera}</p>
+          <p>{tideCameraCoverage} {tide.poseCount} pose samples.</p>
+          {result.turn && <p>Turn at {formatNumber(result.turn.offsetPx)} CSS px · invitation {result.turn.visibility}
+            {' · '}{result.turn.verdict}
+            {' · '}<a href={open.media.get(result.turn.id)} target="_blank" rel="noreferrer">{result.turn.id}</a></p>}
+          <p>Measured light at the return landing · {tide.light}</p>
+          <p>{tideHoldLightSummary(tide)}</p>
+          {tide.holdDeviations.map((observation, index) => <p key={index}>{observation}</p>)}
+        </>}
         <p>{ruleOrigin === 'checklist' ? 'Imported checklist' : ruleOrigin === 'manual' ? 'Manual rule' : 'Synthetic example rule'}</p>
         <p><strong>{result.rule.section}</strong> · {result.rule.revision} · {result.rule.control} is visible
           at or above {result.rule.thresholdPx.toLocaleString()} CSS px.</p>
@@ -250,6 +277,7 @@ function ValidationSession({ open, onReviewChange }: Props) {
               const media = sample && !synthetic ? open.media.get(sample.id) : undefined
               return <td key={index}>{sample?.visibility ?? 'Unavailable'}{sample &&
                 <small>{media ? <a href={media} target="_blank" rel="noreferrer">{sample.id}</a> : sample.id}</small>}
+                {sample?.elapsedWindow && <small>{sample.offsetPx} CSS px · {sample.elapsedWindow.map(formatNumber).join('–')} ms after observed landing</small>}
               </td>
             })}
             {validating && <><td>{row.expected}</td>

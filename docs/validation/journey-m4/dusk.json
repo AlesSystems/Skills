@@ -1,0 +1,2166 @@
+[
+  {
+    "id": "desktop-normal",
+    "recordedAt": "2026-12-17T11:33:04.526Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "159.0.8154.60",
+    "poses": 137,
+    "travel": [
+      {
+        "fromPx": 4400,
+        "requestedMs": 277.80000001192093,
+        "lastWheelMs": 1045,
+        "toPx": 5000,
+        "observedMs": 1045
+      },
+      {
+        "fromPx": 5000,
+        "requestedMs": 6078.199999988079,
+        "lastWheelMs": 7928.0999999940395,
+        "toPx": 6400,
+        "observedMs": 7928.0999999940395
+      },
+      {
+        "fromPx": 6400,
+        "requestedMs": 8823.90000000596,
+        "lastWheelMs": 10644.59999999404,
+        "toPx": 5000,
+        "observedMs": 10644.59999999404
+      }
+    ],
+    "samples": [
+      {
+        "id": "forward-0",
+        "windowAfterObservationMs": [
+          20.5,
+          45.9
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "forward-1000",
+        "windowAfterObservationMs": [
+          1001.4,
+          1028
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "forward-5000",
+        "windowAfterObservationMs": [
+          5001.7,
+          5032.1
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "turn-0",
+        "windowAfterObservationMs": [
+          18.9,
+          44.2
+        ],
+        "sha256": "e2de9cb84bbfae471251143469973f10346bbb479b724357a0fd7a5c664fc816",
+        "invitation": true
+      },
+      {
+        "id": "return-0",
+        "windowAfterObservationMs": [
+          19.6,
+          45.7
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "return-1000",
+        "windowAfterObservationMs": [
+          1000.1,
+          1028.6
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "return-5000",
+        "windowAfterObservationMs": [
+          5001.1,
+          5029.3
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      }
+    ],
+    "observedFrameOffsetsPx": [
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        6400,
+        6400
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ]
+    ],
+    "wheelEvents": 136,
+    "scrollEvents": 137,
+    "lightAtStops": [
+      [
+        1045.9000000059605,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        1045.9000000059605,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        1045.9000000059605,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        7928.9000000059605,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        10645.199999988079,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        10645.199999988079,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        10645.199999988079,
+        0.08609810706289436,
+        0.15625
+      ]
+    ],
+    "uniqueMatrixPairs": 1,
+    "poseTraceSha256": "be62452357640d6ec26024a3b86b7ef969e42f1288d4eff812bf1c713c91cc61",
+    "wheelLegs": [
+      {
+        "count": 24,
+        "netDeltaPx": 600,
+        "lastWheelMs": 1045
+      },
+      {
+        "count": 56,
+        "netDeltaPx": 1400,
+        "lastWheelMs": 7928.0999999940395
+      },
+      {
+        "count": 56,
+        "netDeltaPx": -1400,
+        "lastWheelMs": 10644.59999999404
+      }
+    ]
+  },
+  {
+    "id": "desktop-slow2",
+    "recordedAt": "2026-12-17T11:33:55.708Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "159.0.8154.60",
+    "poses": 137,
+    "travel": [
+      {
+        "fromPx": 4400,
+        "requestedMs": 174.90000000596046,
+        "lastWheelMs": 938.9000000059605,
+        "toPx": 5000,
+        "observedMs": 939
+      },
+      {
+        "fromPx": 5000,
+        "requestedMs": 5969.5,
+        "lastWheelMs": 7805.300000011921,
+        "toPx": 6400,
+        "observedMs": 7805.300000011921
+      },
+      {
+        "fromPx": 6400,
+        "requestedMs": 8702.5,
+        "lastWheelMs": 10521.90000000596,
+        "toPx": 5000,
+        "observedMs": 10521.90000000596
+      }
+    ],
+    "samples": [
+      {
+        "id": "forward-0",
+        "windowAfterObservationMs": [
+          19,
+          46.1
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "forward-1000",
+        "windowAfterObservationMs": [
+          1002,
+          1035.2
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "forward-5000",
+        "windowAfterObservationMs": [
+          5000.8,
+          5029.7
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "turn-0",
+        "windowAfterObservationMs": [
+          20,
+          44.8
+        ],
+        "sha256": "e2de9cb84bbfae471251143469973f10346bbb479b724357a0fd7a5c664fc816",
+        "invitation": true
+      },
+      {
+        "id": "return-0",
+        "windowAfterObservationMs": [
+          19.2,
+          54.7
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "return-1000",
+        "windowAfterObservationMs": [
+          1001.8,
+          1038.1
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "return-5000",
+        "windowAfterObservationMs": [
+          5001.7,
+          5045.3
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      }
+    ],
+    "observedFrameOffsetsPx": [
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        6400,
+        6400
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ]
+    ],
+    "wheelEvents": 136,
+    "scrollEvents": 137,
+    "lightAtStops": [
+      [
+        939.6999999880791,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        939.6999999880791,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        939.6999999880791,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        7806.199999988079,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        10522.699999988079,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        10522.699999988079,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        10522.699999988079,
+        0.08609810706289436,
+        0.15625
+      ]
+    ],
+    "uniqueMatrixPairs": 1,
+    "poseTraceSha256": "6edcc2b13b945a670fcc5ece08e8a6663ab7811d381da86ee72d46cb9a7ff35b",
+    "wheelLegs": [
+      {
+        "count": 24,
+        "netDeltaPx": 600,
+        "lastWheelMs": 938.9000000059605
+      },
+      {
+        "count": 56,
+        "netDeltaPx": 1400,
+        "lastWheelMs": 7805.300000011921
+      },
+      {
+        "count": 56,
+        "netDeltaPx": -1400,
+        "lastWheelMs": 10521.90000000596
+      }
+    ]
+  },
+  {
+    "id": "desktop-fast1",
+    "recordedAt": "2026-12-17T11:34:12.756Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "159.0.8154.60",
+    "poses": 18,
+    "travel": [
+      {
+        "fromPx": 4400,
+        "requestedMs": 157.80000001192093,
+        "lastWheelMs": 220.59999999403954,
+        "toPx": 5000,
+        "observedMs": 220.59999999403954
+      },
+      {
+        "fromPx": 5000,
+        "requestedMs": 5265.200000017881,
+        "lastWheelMs": 5470.9000000059605,
+        "toPx": 6400,
+        "observedMs": 5470.9000000059605
+      },
+      {
+        "fromPx": 6400,
+        "requestedMs": 6367.5,
+        "lastWheelMs": 6554.200000017881,
+        "toPx": 5000,
+        "observedMs": 6554.200000017881
+      }
+    ],
+    "samples": [
+      {
+        "id": "forward-0",
+        "windowAfterObservationMs": [
+          20.6,
+          46.3
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "forward-1000",
+        "windowAfterObservationMs": [
+          1000.4,
+          1029.9
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "forward-5000",
+        "windowAfterObservationMs": [
+          5002.4,
+          5043.8
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "turn-0",
+        "windowAfterObservationMs": [
+          19.2,
+          44
+        ],
+        "sha256": "e2de9cb84bbfae471251143469973f10346bbb479b724357a0fd7a5c664fc816",
+        "invitation": true
+      },
+      {
+        "id": "return-0",
+        "windowAfterObservationMs": [
+          18,
+          44.9
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "return-1000",
+        "windowAfterObservationMs": [
+          1000.9,
+          1028.3
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "return-5000",
+        "windowAfterObservationMs": [
+          5001.4,
+          5033.8
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      }
+    ],
+    "observedFrameOffsetsPx": [
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        6400,
+        6400
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ]
+    ],
+    "wheelEvents": 17,
+    "scrollEvents": 18,
+    "lightAtStops": [
+      [
+        221.80000001192093,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        221.80000001192093,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        221.80000001192093,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        5471.800000011921,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        6554.800000011921,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        6554.800000011921,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        6554.800000011921,
+        0.08609810706289436,
+        0.15625
+      ]
+    ],
+    "uniqueMatrixPairs": 1,
+    "poseTraceSha256": "7dd10465f2d1a51680bd139ce8c3540ebd76bd5da0160a0b7b2970e4021310e0",
+    "wheelLegs": [
+      {
+        "count": 3,
+        "netDeltaPx": 600,
+        "lastWheelMs": 220.59999999403954
+      },
+      {
+        "count": 7,
+        "netDeltaPx": 1400,
+        "lastWheelMs": 5470.9000000059605
+      },
+      {
+        "count": 7,
+        "netDeltaPx": -1400,
+        "lastWheelMs": 6554.200000017881
+      }
+    ]
+  },
+  {
+    "id": "desktop-fast2",
+    "recordedAt": "2026-12-17T11:34:25.982Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "159.0.8154.60",
+    "poses": 18,
+    "travel": [
+      {
+        "fromPx": 4400,
+        "requestedMs": 187.2000000178814,
+        "lastWheelMs": 282.5,
+        "toPx": 5000,
+        "observedMs": 282.60000002384186
+      },
+      {
+        "fromPx": 5000,
+        "requestedMs": 5329,
+        "lastWheelMs": 5533.100000023842,
+        "toPx": 6400,
+        "observedMs": 5533.100000023842
+      },
+      {
+        "fromPx": 6400,
+        "requestedMs": 6431.300000011921,
+        "lastWheelMs": 6632.200000017881,
+        "toPx": 5000,
+        "observedMs": 6632.200000017881
+      }
+    ],
+    "samples": [
+      {
+        "id": "forward-0",
+        "windowAfterObservationMs": [
+          17.7,
+          49.2
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "forward-1000",
+        "windowAfterObservationMs": [
+          1002.2,
+          1029.3
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "forward-5000",
+        "windowAfterObservationMs": [
+          5002.3,
+          5045.5
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "turn-0",
+        "windowAfterObservationMs": [
+          20.4,
+          44.7
+        ],
+        "sha256": "e2de9cb84bbfae471251143469973f10346bbb479b724357a0fd7a5c664fc816",
+        "invitation": true
+      },
+      {
+        "id": "return-0",
+        "windowAfterObservationMs": [
+          30.7,
+          62
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "return-1000",
+        "windowAfterObservationMs": [
+          1001.3,
+          1033.1
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "return-5000",
+        "windowAfterObservationMs": [
+          5001.5,
+          5036.5
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      }
+    ],
+    "observedFrameOffsetsPx": [
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        6400,
+        6400
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ]
+    ],
+    "wheelEvents": 17,
+    "scrollEvents": 18,
+    "lightAtStops": [
+      [
+        283.80000001192093,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        283.80000001192093,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        283.80000001192093,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        5533.800000011921,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        6632.9000000059605,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        6632.9000000059605,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        6632.9000000059605,
+        0.08609810706289436,
+        0.15625
+      ]
+    ],
+    "uniqueMatrixPairs": 1,
+    "poseTraceSha256": "75c8d338e31748133e0c37d24a668c0407db434f24d837f84f7dc9ac4787a250",
+    "wheelLegs": [
+      {
+        "count": 3,
+        "netDeltaPx": 600,
+        "lastWheelMs": 282.5
+      },
+      {
+        "count": 7,
+        "netDeltaPx": 1400,
+        "lastWheelMs": 5533.100000023842
+      },
+      {
+        "count": 7,
+        "netDeltaPx": -1400,
+        "lastWheelMs": 6632.200000017881
+      }
+    ]
+  },
+  {
+    "id": "desktop-persistent",
+    "recordedAt": "2026-12-17T11:33:21.716Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "159.0.8154.60",
+    "poses": 137,
+    "travel": [
+      {
+        "fromPx": 4400,
+        "requestedMs": 173.19999998807907,
+        "lastWheelMs": 936.0999999940395,
+        "toPx": 5000,
+        "observedMs": 936.0999999940395
+      },
+      {
+        "fromPx": 5000,
+        "requestedMs": 5965.9000000059605,
+        "lastWheelMs": 7802,
+        "toPx": 6400,
+        "observedMs": 7802.199999988079
+      },
+      {
+        "fromPx": 6400,
+        "requestedMs": 8698.699999988079,
+        "lastWheelMs": 10519,
+        "toPx": 5000,
+        "observedMs": 10519.09999999404
+      }
+    ],
+    "samples": [
+      {
+        "id": "forward-0",
+        "windowAfterObservationMs": [
+          20,
+          62
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "forward-1000",
+        "windowAfterObservationMs": [
+          1000.5,
+          1027.5
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "forward-5000",
+        "windowAfterObservationMs": [
+          5001.6,
+          5029.1
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "turn-0",
+        "windowAfterObservationMs": [
+          18.9,
+          44.7
+        ],
+        "sha256": "e2de9cb84bbfae471251143469973f10346bbb479b724357a0fd7a5c664fc816",
+        "invitation": true
+      },
+      {
+        "id": "return-0",
+        "windowAfterObservationMs": [
+          19.2,
+          44
+        ],
+        "sha256": "bdb13dbc870943d21c3a25dc54158600830b6e3105c0332a66ad46d7068fcc05",
+        "invitation": true
+      },
+      {
+        "id": "return-1000",
+        "windowAfterObservationMs": [
+          1000.1,
+          1026.8
+        ],
+        "sha256": "bdb13dbc870943d21c3a25dc54158600830b6e3105c0332a66ad46d7068fcc05",
+        "invitation": true
+      },
+      {
+        "id": "return-5000",
+        "windowAfterObservationMs": [
+          4999.7,
+          5037.1
+        ],
+        "sha256": "bdb13dbc870943d21c3a25dc54158600830b6e3105c0332a66ad46d7068fcc05",
+        "invitation": true
+      }
+    ],
+    "observedFrameOffsetsPx": [
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        6400,
+        6400
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ]
+    ],
+    "wheelEvents": 136,
+    "scrollEvents": 137,
+    "lightAtStops": [
+      [
+        936.9000000059605,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        936.9000000059605,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        936.9000000059605,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        7802.9000000059605,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        10519.59999999404,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        10519.59999999404,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        10519.59999999404,
+        2.227559535925097,
+        0.925925925925926
+      ]
+    ],
+    "uniqueMatrixPairs": 1,
+    "poseTraceSha256": "ea90725825fb0a66d4a09ebbfa7000a72e13756ea4f45e1c50f391544d8fc00e",
+    "wheelLegs": [
+      {
+        "count": 24,
+        "netDeltaPx": 600,
+        "lastWheelMs": 936.0999999940395
+      },
+      {
+        "count": 56,
+        "netDeltaPx": 1400,
+        "lastWheelMs": 7802
+      },
+      {
+        "count": 56,
+        "netDeltaPx": -1400,
+        "lastWheelMs": 10519
+      }
+    ]
+  },
+  {
+    "id": "desktop-plain",
+    "recordedAt": "2026-12-17T11:33:38.648Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "159.0.8154.60",
+    "poses": 0,
+    "travel": [
+      {
+        "fromPx": 4400,
+        "requestedMs": 167.2000000178814,
+        "toPx": 5000,
+        "observedMs": 946.4000000059605
+      },
+      {
+        "fromPx": 5000,
+        "requestedMs": 5974.300000011921,
+        "toPx": 6400,
+        "observedMs": 7829.800000011921
+      },
+      {
+        "fromPx": 6400,
+        "requestedMs": 8707.5,
+        "toPx": 5000,
+        "observedMs": 10546.100000023842
+      }
+    ],
+    "samples": [
+      {
+        "id": "forward-0",
+        "windowAfterObservationMs": [
+          2,
+          43.8
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "forward-1000",
+        "windowAfterObservationMs": [
+          1001.5,
+          1027.6
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "forward-5000",
+        "windowAfterObservationMs": [
+          5000.9,
+          5027.2
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "turn-0",
+        "windowAfterObservationMs": [
+          2.4,
+          26
+        ],
+        "sha256": "e2de9cb84bbfae471251143469973f10346bbb479b724357a0fd7a5c664fc816",
+        "invitation": true
+      },
+      {
+        "id": "return-0",
+        "windowAfterObservationMs": [
+          1.9,
+          28.1
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "return-1000",
+        "windowAfterObservationMs": [
+          1001.7,
+          1035.3
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      },
+      {
+        "id": "return-5000",
+        "windowAfterObservationMs": [
+          5000.9,
+          5035
+        ],
+        "sha256": "1cc9d19ef924ab81e49e206861f6139a0320c9d24160c433fa4a348c2f208ceb",
+        "invitation": false
+      }
+    ],
+    "observedFrameOffsetsPx": [
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        6400,
+        6400
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ]
+    ],
+    "wheelEvents": 0,
+    "scrollEvents": 0,
+    "lightAtStops": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "uniqueMatrixPairs": 0,
+    "poseTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "wheelLegs": [
+      {
+        "count": 0,
+        "netDeltaPx": 0
+      },
+      {
+        "count": 0,
+        "netDeltaPx": 0
+      },
+      {
+        "count": 0,
+        "netDeltaPx": 0
+      }
+    ]
+  },
+  {
+    "id": "portrait-normal",
+    "recordedAt": "2026-12-17T11:33:04.527Z",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "159.0.8154.60",
+    "poses": 137,
+    "travel": [
+      {
+        "fromPx": 4400,
+        "requestedMs": 276.40000000596046,
+        "lastWheelMs": 1031.4000000059605,
+        "toPx": 5000,
+        "observedMs": 1031.4000000059605
+      },
+      {
+        "fromPx": 5000,
+        "requestedMs": 6064.800000011921,
+        "lastWheelMs": 7914.699999988079,
+        "toPx": 6400,
+        "observedMs": 7914.699999988079
+      },
+      {
+        "fromPx": 6400,
+        "requestedMs": 8807.199999988079,
+        "lastWheelMs": 10631.199999988079,
+        "toPx": 5000,
+        "observedMs": 10631.300000011921
+      }
+    ],
+    "samples": [
+      {
+        "id": "forward-0",
+        "windowAfterObservationMs": [
+          20.5,
+          41.1
+        ],
+        "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735",
+        "invitation": false
+      },
+      {
+        "id": "forward-1000",
+        "windowAfterObservationMs": [
+          1001.3,
+          1024
+        ],
+        "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735",
+        "invitation": false
+      },
+      {
+        "id": "forward-5000",
+        "windowAfterObservationMs": [
+          5002,
+          5032
+        ],
+        "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735",
+        "invitation": false
+      },
+      {
+        "id": "turn-0",
+        "windowAfterObservationMs": [
+          20.8,
+          39.9
+        ],
+        "sha256": "36fe4757d3c2a91fa8c03c864ffd9caed934bde436fe0b1abdbd329588e1a3cd",
+        "invitation": true
+      },
+      {
+        "id": "return-0",
+        "windowAfterObservationMs": [
+          20.5,
+          40.3
+        ],
+        "sha256": "a799eb2467f5c605cf7fbbe9953047a23968c085b5ed82706aafde2e8b2494cd",
+        "invitation": false
+      },
+      {
+        "id": "return-1000",
+        "windowAfterObservationMs": [
+          1001.4,
+          1023
+        ],
+        "sha256": "a799eb2467f5c605cf7fbbe9953047a23968c085b5ed82706aafde2e8b2494cd",
+        "invitation": false
+      },
+      {
+        "id": "return-5000",
+        "windowAfterObservationMs": [
+          5001.3,
+          5026.1
+        ],
+        "sha256": "a799eb2467f5c605cf7fbbe9953047a23968c085b5ed82706aafde2e8b2494cd",
+        "invitation": false
+      }
+    ],
+    "observedFrameOffsetsPx": [
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        6400,
+        6400
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ]
+    ],
+    "wheelEvents": 136,
+    "scrollEvents": 137,
+    "lightAtStops": [
+      [
+        1032.199999988079,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        1032.199999988079,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        1032.199999988079,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        7915.5,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        10631.800000011921,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        10631.800000011921,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        10631.800000011921,
+        0.08609810706289436,
+        0.15625
+      ]
+    ],
+    "uniqueMatrixPairs": 1,
+    "poseTraceSha256": "41f71984e79e81bcec3a932b93c6e1f2cfd80f68c0ace66887aa0b58240a5f15",
+    "wheelLegs": [
+      {
+        "count": 24,
+        "netDeltaPx": 600,
+        "lastWheelMs": 1031.4000000059605
+      },
+      {
+        "count": 56,
+        "netDeltaPx": 1400,
+        "lastWheelMs": 7914.699999988079
+      },
+      {
+        "count": 56,
+        "netDeltaPx": -1400,
+        "lastWheelMs": 10631.199999988079
+      }
+    ]
+  },
+  {
+    "id": "portrait-slow2",
+    "recordedAt": "2026-12-17T11:33:52.587Z",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "159.0.8154.60",
+    "poses": 137,
+    "travel": [
+      {
+        "fromPx": 4400,
+        "requestedMs": 161.19999998807907,
+        "lastWheelMs": 960.4000000059605,
+        "toPx": 5000,
+        "observedMs": 960.5
+      },
+      {
+        "fromPx": 5000,
+        "requestedMs": 5987.9000000059605,
+        "lastWheelMs": 7826.9000000059605,
+        "toPx": 6400,
+        "observedMs": 7826.9000000059605
+      },
+      {
+        "fromPx": 6400,
+        "requestedMs": 8719.5,
+        "lastWheelMs": 10543.09999999404,
+        "toPx": 5000,
+        "observedMs": 10543.09999999404
+      }
+    ],
+    "samples": [
+      {
+        "id": "forward-0",
+        "windowAfterObservationMs": [
+          19.5,
+          39.5
+        ],
+        "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735",
+        "invitation": false
+      },
+      {
+        "id": "forward-1000",
+        "windowAfterObservationMs": [
+          1000,
+          1021.9
+        ],
+        "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735",
+        "invitation": false
+      },
+      {
+        "id": "forward-5000",
+        "windowAfterObservationMs": [
+          5001.6,
+          5026.2
+        ],
+        "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735",
+        "invitation": false
+      },
+      {
+        "id": "turn-0",
+        "windowAfterObservationMs": [
+          19.4,
+          38.8
+        ],
+        "sha256": "36fe4757d3c2a91fa8c03c864ffd9caed934bde436fe0b1abdbd329588e1a3cd",
+        "invitation": true
+      },
+      {
+        "id": "return-0",
+        "windowAfterObservationMs": [
+          19.3,
+          38.9
+        ],
+        "sha256": "a799eb2467f5c605cf7fbbe9953047a23968c085b5ed82706aafde2e8b2494cd",
+        "invitation": false
+      },
+      {
+        "id": "return-1000",
+        "windowAfterObservationMs": [
+          1001.1,
+          1022.3
+        ],
+        "sha256": "a799eb2467f5c605cf7fbbe9953047a23968c085b5ed82706aafde2e8b2494cd",
+        "invitation": false
+      },
+      {
+        "id": "return-5000",
+        "windowAfterObservationMs": [
+          5003.2,
+          5029
+        ],
+        "sha256": "a799eb2467f5c605cf7fbbe9953047a23968c085b5ed82706aafde2e8b2494cd",
+        "invitation": false
+      }
+    ],
+    "observedFrameOffsetsPx": [
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        6400,
+        6400
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ]
+    ],
+    "wheelEvents": 136,
+    "scrollEvents": 137,
+    "lightAtStops": [
+      [
+        961.2999999821186,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        961.2999999821186,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        961.2999999821186,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        7827.699999988079,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        10543.799999982119,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        10543.799999982119,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        10543.799999982119,
+        0.08609810706289436,
+        0.15625
+      ]
+    ],
+    "uniqueMatrixPairs": 1,
+    "poseTraceSha256": "0c52d9fd9b88eccf0c8eec4c4d93398294b363b36e349fea6893192c4dc771b1",
+    "wheelLegs": [
+      {
+        "count": 24,
+        "netDeltaPx": 600,
+        "lastWheelMs": 960.4000000059605
+      },
+      {
+        "count": 56,
+        "netDeltaPx": 1400,
+        "lastWheelMs": 7826.9000000059605
+      },
+      {
+        "count": 56,
+        "netDeltaPx": -1400,
+        "lastWheelMs": 10543.09999999404
+      }
+    ]
+  },
+  {
+    "id": "portrait-fast1",
+    "recordedAt": "2026-12-17T11:34:08.581Z",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "159.0.8154.60",
+    "poses": 18,
+    "travel": [
+      {
+        "fromPx": 4400,
+        "requestedMs": 173.90000000596046,
+        "lastWheelMs": 237.40000000596046,
+        "toPx": 5000,
+        "observedMs": 237.40000000596046
+      },
+      {
+        "fromPx": 5000,
+        "requestedMs": 5265.600000023842,
+        "lastWheelMs": 5470.4000000059605,
+        "toPx": 6400,
+        "observedMs": 5470.4000000059605
+      },
+      {
+        "fromPx": 6400,
+        "requestedMs": 6362.700000017881,
+        "lastWheelMs": 6553.200000017881,
+        "toPx": 5000,
+        "observedMs": 6553.300000011921
+      }
+    ],
+    "samples": [
+      {
+        "id": "forward-0",
+        "windowAfterObservationMs": [
+          19.3,
+          40
+        ],
+        "sha256": "7d63cdb93103ec5bd0cf63d98668756551563ab653fe720b003cf4f47e5e3f57",
+        "invitation": false
+      },
+      {
+        "id": "forward-1000",
+        "windowAfterObservationMs": [
+          1001.6,
+          1027.8
+        ],
+        "sha256": "7d63cdb93103ec5bd0cf63d98668756551563ab653fe720b003cf4f47e5e3f57",
+        "invitation": false
+      },
+      {
+        "id": "forward-5000",
+        "windowAfterObservationMs": [
+          5003.5,
+          5026.7
+        ],
+        "sha256": "7d63cdb93103ec5bd0cf63d98668756551563ab653fe720b003cf4f47e5e3f57",
+        "invitation": false
+      },
+      {
+        "id": "turn-0",
+        "windowAfterObservationMs": [
+          18.7,
+          38.2
+        ],
+        "sha256": "36fe4757d3c2a91fa8c03c864ffd9caed934bde436fe0b1abdbd329588e1a3cd",
+        "invitation": true
+      },
+      {
+        "id": "return-0",
+        "windowAfterObservationMs": [
+          19.7,
+          40
+        ],
+        "sha256": "7d63cdb93103ec5bd0cf63d98668756551563ab653fe720b003cf4f47e5e3f57",
+        "invitation": false
+      },
+      {
+        "id": "return-1000",
+        "windowAfterObservationMs": [
+          1002.5,
+          1028.4
+        ],
+        "sha256": "7d63cdb93103ec5bd0cf63d98668756551563ab653fe720b003cf4f47e5e3f57",
+        "invitation": false
+      },
+      {
+        "id": "return-5000",
+        "windowAfterObservationMs": [
+          5002.3,
+          5028.2
+        ],
+        "sha256": "7d63cdb93103ec5bd0cf63d98668756551563ab653fe720b003cf4f47e5e3f57",
+        "invitation": false
+      }
+    ],
+    "observedFrameOffsetsPx": [
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        6400,
+        6400
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ]
+    ],
+    "wheelEvents": 17,
+    "scrollEvents": 18,
+    "lightAtStops": [
+      [
+        238.40000000596046,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        238.40000000596046,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        238.40000000596046,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        5471.300000011921,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        6553.9000000059605,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        6553.9000000059605,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        6553.9000000059605,
+        0.08609810706289436,
+        0.15625
+      ]
+    ],
+    "uniqueMatrixPairs": 1,
+    "poseTraceSha256": "2b71c28577c75c3fd0d52e6f209dbeb253f67644dde412c42a96dbd953b48b4a",
+    "wheelLegs": [
+      {
+        "count": 3,
+        "netDeltaPx": 600,
+        "lastWheelMs": 237.40000000596046
+      },
+      {
+        "count": 7,
+        "netDeltaPx": 1400,
+        "lastWheelMs": 5470.4000000059605
+      },
+      {
+        "count": 7,
+        "netDeltaPx": -1400,
+        "lastWheelMs": 6553.200000017881
+      }
+    ]
+  },
+  {
+    "id": "portrait-fast2",
+    "recordedAt": "2026-12-17T11:34:20.605Z",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "159.0.8154.60",
+    "poses": 18,
+    "travel": [
+      {
+        "fromPx": 4400,
+        "requestedMs": 161.19999998807907,
+        "lastWheelMs": 259.59999999403954,
+        "toPx": 5000,
+        "observedMs": 259.59999999403954
+      },
+      {
+        "fromPx": 5000,
+        "requestedMs": 5377.799999982119,
+        "lastWheelMs": 5575.9000000059605,
+        "toPx": 6400,
+        "observedMs": 5575.9000000059605
+      },
+      {
+        "fromPx": 6400,
+        "requestedMs": 6469.799999982119,
+        "lastWheelMs": 6658.799999982119,
+        "toPx": 5000,
+        "observedMs": 6658.799999982119
+      }
+    ],
+    "samples": [
+      {
+        "id": "forward-0",
+        "windowAfterObservationMs": [
+          19.8,
+          39.2
+        ],
+        "sha256": "7d63cdb93103ec5bd0cf63d98668756551563ab653fe720b003cf4f47e5e3f57",
+        "invitation": false
+      },
+      {
+        "id": "forward-1000",
+        "windowAfterObservationMs": [
+          1000.7,
+          1022.7
+        ],
+        "sha256": "7d63cdb93103ec5bd0cf63d98668756551563ab653fe720b003cf4f47e5e3f57",
+        "invitation": false
+      },
+      {
+        "id": "forward-5000",
+        "windowAfterObservationMs": [
+          5011.7,
+          5113.6
+        ],
+        "sha256": "7d63cdb93103ec5bd0cf63d98668756551563ab653fe720b003cf4f47e5e3f57",
+        "invitation": false
+      },
+      {
+        "id": "turn-0",
+        "windowAfterObservationMs": [
+          21.8,
+          41.1
+        ],
+        "sha256": "36fe4757d3c2a91fa8c03c864ffd9caed934bde436fe0b1abdbd329588e1a3cd",
+        "invitation": true
+      },
+      {
+        "id": "return-0",
+        "windowAfterObservationMs": [
+          19.9,
+          39.7
+        ],
+        "sha256": "7d63cdb93103ec5bd0cf63d98668756551563ab653fe720b003cf4f47e5e3f57",
+        "invitation": false
+      },
+      {
+        "id": "return-1000",
+        "windowAfterObservationMs": [
+          1000.9,
+          1022.7
+        ],
+        "sha256": "7d63cdb93103ec5bd0cf63d98668756551563ab653fe720b003cf4f47e5e3f57",
+        "invitation": false
+      },
+      {
+        "id": "return-5000",
+        "windowAfterObservationMs": [
+          5001,
+          5022
+        ],
+        "sha256": "7d63cdb93103ec5bd0cf63d98668756551563ab653fe720b003cf4f47e5e3f57",
+        "invitation": false
+      }
+    ],
+    "observedFrameOffsetsPx": [
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        6400,
+        6400
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ]
+    ],
+    "wheelEvents": 17,
+    "scrollEvents": 18,
+    "lightAtStops": [
+      [
+        260.7999999821186,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        260.7999999821186,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        260.7999999821186,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        5576.699999988079,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        6659.5,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        6659.5,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        6659.5,
+        0.08609810706289436,
+        0.15625
+      ]
+    ],
+    "uniqueMatrixPairs": 1,
+    "poseTraceSha256": "c7422a794915f2b9256a327534ed55c763521add6b74fb4ff87602587f9033c1",
+    "wheelLegs": [
+      {
+        "count": 3,
+        "netDeltaPx": 600,
+        "lastWheelMs": 259.59999999403954
+      },
+      {
+        "count": 7,
+        "netDeltaPx": 1400,
+        "lastWheelMs": 5575.9000000059605
+      },
+      {
+        "count": 7,
+        "netDeltaPx": -1400,
+        "lastWheelMs": 6658.799999982119
+      }
+    ]
+  },
+  {
+    "id": "portrait-persistent",
+    "recordedAt": "2026-12-17T11:33:20.603Z",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "159.0.8154.60",
+    "poses": 137,
+    "travel": [
+      {
+        "fromPx": 4400,
+        "requestedMs": 174.80000001192093,
+        "lastWheelMs": 936.8000000119209,
+        "toPx": 5000,
+        "observedMs": 936.9000000059605
+      },
+      {
+        "fromPx": 5000,
+        "requestedMs": 5963.5,
+        "lastWheelMs": 7803,
+        "toPx": 6400,
+        "observedMs": 7803
+      },
+      {
+        "fromPx": 6400,
+        "requestedMs": 8694.90000000596,
+        "lastWheelMs": 10519.09999999404,
+        "toPx": 5000,
+        "observedMs": 10519.200000017881
+      }
+    ],
+    "samples": [
+      {
+        "id": "forward-0",
+        "windowAfterObservationMs": [
+          19.5,
+          55.9
+        ],
+        "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735",
+        "invitation": false
+      },
+      {
+        "id": "forward-1000",
+        "windowAfterObservationMs": [
+          999.9,
+          1022.8
+        ],
+        "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735",
+        "invitation": false
+      },
+      {
+        "id": "forward-5000",
+        "windowAfterObservationMs": [
+          5000.5,
+          5025.9
+        ],
+        "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735",
+        "invitation": false
+      },
+      {
+        "id": "turn-0",
+        "windowAfterObservationMs": [
+          20.1,
+          40.7
+        ],
+        "sha256": "36fe4757d3c2a91fa8c03c864ffd9caed934bde436fe0b1abdbd329588e1a3cd",
+        "invitation": true
+      },
+      {
+        "id": "return-0",
+        "windowAfterObservationMs": [
+          20.3,
+          40.1
+        ],
+        "sha256": "af26751d4ee48f57196d0bb5ee462f3e015bbf1ef6e2b1cffc9f5dbe3cf40e54",
+        "invitation": true
+      },
+      {
+        "id": "return-1000",
+        "windowAfterObservationMs": [
+          1001.2,
+          1022.6
+        ],
+        "sha256": "af26751d4ee48f57196d0bb5ee462f3e015bbf1ef6e2b1cffc9f5dbe3cf40e54",
+        "invitation": true
+      },
+      {
+        "id": "return-5000",
+        "windowAfterObservationMs": [
+          5000.8,
+          5024.2
+        ],
+        "sha256": "af26751d4ee48f57196d0bb5ee462f3e015bbf1ef6e2b1cffc9f5dbe3cf40e54",
+        "invitation": true
+      }
+    ],
+    "observedFrameOffsetsPx": [
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        6400,
+        6400
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ]
+    ],
+    "wheelEvents": 136,
+    "scrollEvents": 137,
+    "lightAtStops": [
+      [
+        937.5999999940395,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        937.5999999940395,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        937.5999999940395,
+        0.08609810706289436,
+        0.15625
+      ],
+      [
+        7803.800000011921,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        10520,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        10520,
+        2.227559535925097,
+        0.925925925925926
+      ],
+      [
+        10520,
+        2.227559535925097,
+        0.925925925925926
+      ]
+    ],
+    "uniqueMatrixPairs": 1,
+    "poseTraceSha256": "405374eb900b6b4c5cdf7f3d82eae2bf3f0465e01a20dce18c35b4551c74c09e",
+    "wheelLegs": [
+      {
+        "count": 24,
+        "netDeltaPx": 600,
+        "lastWheelMs": 936.8000000119209
+      },
+      {
+        "count": 56,
+        "netDeltaPx": 1400,
+        "lastWheelMs": 7803
+      },
+      {
+        "count": 56,
+        "netDeltaPx": -1400,
+        "lastWheelMs": 10519.09999999404
+      }
+    ]
+  },
+  {
+    "id": "portrait-plain",
+    "recordedAt": "2026-12-17T11:33:36.580Z",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "159.0.8154.60",
+    "poses": 0,
+    "travel": [
+      {
+        "fromPx": 4400,
+        "requestedMs": 186.90000000596046,
+        "toPx": 5000,
+        "observedMs": 965.7000000178814
+      },
+      {
+        "fromPx": 5000,
+        "requestedMs": 5989.9000000059605,
+        "toPx": 6400,
+        "observedMs": 7849
+      },
+      {
+        "fromPx": 6400,
+        "requestedMs": 8721.90000000596,
+        "toPx": 5000,
+        "observedMs": 10565.40000000596
+      }
+    ],
+    "samples": [
+      {
+        "id": "forward-0",
+        "windowAfterObservationMs": [
+          1.8,
+          38.6
+        ],
+        "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735",
+        "invitation": false
+      },
+      {
+        "id": "forward-1000",
+        "windowAfterObservationMs": [
+          1001.1,
+          1080.3
+        ],
+        "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735",
+        "invitation": false
+      },
+      {
+        "id": "forward-5000",
+        "windowAfterObservationMs": [
+          5002.3,
+          5023.5
+        ],
+        "sha256": "2416bbc3e563943940459c24e6821146e151ef1da33e770cb2205c196fa29735",
+        "invitation": false
+      },
+      {
+        "id": "turn-0",
+        "windowAfterObservationMs": [
+          2,
+          21.6
+        ],
+        "sha256": "36fe4757d3c2a91fa8c03c864ffd9caed934bde436fe0b1abdbd329588e1a3cd",
+        "invitation": true
+      },
+      {
+        "id": "return-0",
+        "windowAfterObservationMs": [
+          1.8,
+          21.6
+        ],
+        "sha256": "a799eb2467f5c605cf7fbbe9953047a23968c085b5ed82706aafde2e8b2494cd",
+        "invitation": false
+      },
+      {
+        "id": "return-1000",
+        "windowAfterObservationMs": [
+          1001.5,
+          1020.7
+        ],
+        "sha256": "a799eb2467f5c605cf7fbbe9953047a23968c085b5ed82706aafde2e8b2494cd",
+        "invitation": false
+      },
+      {
+        "id": "return-5000",
+        "windowAfterObservationMs": [
+          5001.4,
+          5023.9
+        ],
+        "sha256": "a799eb2467f5c605cf7fbbe9953047a23968c085b5ed82706aafde2e8b2494cd",
+        "invitation": false
+      }
+    ],
+    "observedFrameOffsetsPx": [
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        6400,
+        6400
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        5000,
+        5000
+      ]
+    ],
+    "wheelEvents": 0,
+    "scrollEvents": 0,
+    "lightAtStops": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "uniqueMatrixPairs": 0,
+    "poseTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "wheelLegs": [
+      {
+        "count": 0,
+        "netDeltaPx": 0
+      },
+      {
+        "count": 0,
+        "netDeltaPx": 0
+      },
+      {
+        "count": 0,
+        "netDeltaPx": 0
+      }
+    ]
+  }
+]
