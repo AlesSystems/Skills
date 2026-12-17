@@ -2,6 +2,22 @@
 
 [Issue #31](https://github.com/AlesSystems/Skills/issues/31) sets a median interactive open of 2,000 ms or less, a synchronized seek p95 of 100 ms or less and a median local report export of 3,000 ms or less.
 
+## Integrated acceptance
+
+The [integrated samples](journey-31/integrated.json) at `b5648a9` supersede the earlier timings for acceptance. Each of the 25 opens and 500 seeks checks the SHA-256 of the displayed JPEG against its source after the timed interval. The test waits for a rendering opportunity before checking for synchronized values, then waits for decoding and two more animation frames. It rejects missing event timestamps. Earlier runs verified metadata and decoding, which could miss a stale picture. Their shorter seek times used a different waiting procedure.
+
+| Recording | Open median / worst (ms) | Seek median / p95 / worst (ms) | Local export median / worst (ms) | Report generation median / worst (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Room | 201 / 208 | 46 / 47 / 47 | 83 / 92 | 43 / 44 |
+| ATMOS | 164 / 165 | 46 / 47 / 48 | 57 / 57 | 18 / 19 |
+| Igloo | 165 / 181 | 46 / 47 / 47 | 60 / 63 | 22 / 22 |
+| Tide Court | 96 / 105 | 46 / 47 / 47 | 86 / 88 | 45 / 49 |
+| 50 MiB synthetic load | 305 / 328 | 40 / 41 / 41 | 285 / 302 | 206 / 212 |
+
+All five cases stayed within budget, including individual samples. Values are rounded to the nearest millisecond. The slowest open and export were both on the synthetic load. The longest single seek was on ATMOS. All 25 exported files contained all six sections and matched the original JPEG hashes. These are local desktop viewer measurements. [Scene device testing](https://github.com/AlesSystems/Skills/issues/30) is still open.
+
+![Integrated replay showing the selected image, native position, timing and input](journey-m4/replay.png)
+
 ## Reproduce
 
 From the repository root, use Node 24 and an installed Google Chrome.
