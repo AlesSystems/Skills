@@ -1,4 +1,4 @@
-import { tideCameraCoverage, tideTiming } from './tide-court-validation'
+import { tideHoldLightSummary, tideCameraCoverage, tideTiming } from './tide-court-validation'
 import styles from './report.css?inline'
 import { alignmentsForClock } from './archive-recording'
 import { formatNumber } from './format'
@@ -123,7 +123,7 @@ function validation(review: ValidationReview | undefined, frameIds: ReadonlySet<
   const sample = (value: (typeof results.rows)[number]['forward']) => {
     if (!value) return 'Unavailable'
     const id = results.source !== 'synthetic' && frameIds.has(value.id) ? frameLink(value.id) : escape(value.id)
-    return `${escape(value.visibility ?? 'Unobserved')} · ${id}${value.elapsedWindow ? ` · ${formatNumber(value.offsetPx!)} CSS px · ${windowText(...value.elapsedWindow)} after observed landing` : ''}`
+    return `${escape(value.visibility ?? 'Unobserved')} · ${id}${value.elapsedWindow ? ` · ${formatNumber(value.offsetPx)} CSS px · ${windowText(...value.elapsedWindow)} after observed landing` : ''}`
   }
   return `<h3>Return validation</h3>
     ${item('Provenance', results.source === 'synthetic' ? 'Synthetic example evidence' : 'Opened recording evidence')}
@@ -133,7 +133,7 @@ function validation(review: ValidationReview | undefined, frameIds: ReadonlySet<
     ${checklist ? item('Source', `${escape(checklist.file)} · Checklist version ${checklist.version} · Shot ${escape(checklist.shot)}`) : ''}
     ${results.turn ? item(results.source === 'synthetic' ? 'Synthetic example' : 'Observation',
       `Turn at ${formatNumber(results.turn.offsetPx)} CSS px · ${results.turn.visibility}`
-      + (results.source === 'tide-court' ? ` · ${results.turn.visibility === (results.turn.offsetPx >= rule.thresholdPx ? 'visible' : 'hidden') ? 'Pass' : 'Fail'} · ${frameLink(results.turn.id)}` : '')) : ''}
+      + (results.source === 'tide-court' ? ` · ${results.turn.verdict} · ${frameLink(results.turn.id)}` : '')) : ''}
     ${item('Rule result', results.comparable ? 'Comparable arrivals.' : 'Comparable arrivals unavailable.')}
     ${results.source === 'recording' ? item('Unknown', recordedArrivalTiming) : ''}
     ${results.source === 'tide-court' ? item('Observation', tideTiming) : ''}
@@ -202,6 +202,8 @@ export async function renderReport(open: OpenRecording | OpenArchive, review?: V
       'Exact arrival and hold timing unavailable where the evidence supplies only capture windows. See the run for clock and alignment coverage.')],
     ['environment', 'Environment and materials', (estimates || item('Unknown', 'Attributed visual estimates unavailable.')) + (tide
       ? `<p>Measured light at the return landing · ${tide.light}</p>`
+        + `<p>${tideHoldLightSummary(tide)}</p>`
+        + tide.holdDeviations.map(observation => item('Observation', escape(observation))).join('')
         + (tide.lightingSamples ? Object.entries(tide.lightingSamples).map(([leg, sample]) =>
           item('Observation', `${leg} · ${ms(sample.ms)} · lamp ${sample.lamp} · sky mix ${sample.sky}`)).join('') : '')
       : item('Unknown', 'Lighting and material measurements unavailable.'))],

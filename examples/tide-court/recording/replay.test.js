@@ -80,9 +80,13 @@ for (const layout of ["desktop", "portrait"]) {
         await page.getByText("Local archive opened").waitFor();
         const truncated = variant === "truncated";
         await page.getByText(truncated ? "5 images · 2 missing" : "7 images · 0 missing").waitFor();
-        const images = page.getByRole("region", { name: "Run evidence" }).locator("..").getByRole("img");
+        const images = page.locator(".archive-frames").getByRole("img");
         assert.equal(await images.count(), truncated ? 5 : 7);
         await images.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())));
+        const replayImage = page.getByRole("region", { name: "Synchronized replay" }).getByRole("img");
+        await replayImage.waitFor();
+        assert.equal(await replayImage.count(), 1);
+        await replayImage.evaluate(img => img.decode());
         assert.equal(await page.getByText("Frame unavailable", { exact: true }).count(), truncated ? 2 : 0);
       } finally {
         await browser.close();

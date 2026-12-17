@@ -70,6 +70,7 @@ export function ArchiveView({ open, edited, onAlignmentsChange, onReviewChange }
   }, [edited, open.rawManifest, recording.alignments])
   const [selected, setSelected] = useState(recording.runs[0].id)
   const run = recording.runs.find(run => run.id === selected)!
+  const canValidate = run.revision === tideContext.revision
   const references = recording.runs.filter(candidate => candidate.id !== run.id)
   const timedReferences = references.filter(hasTimestamps)
   const alignments = alignmentsForClock(recording.alignments, run.clock.id)
@@ -104,6 +105,7 @@ export function ArchiveView({ open, edited, onAlignmentsChange, onReviewChange }
         {recording.runs.map(run => <option key={run.id} value={run.id}>{run.title}</option>)}
       </select></label>
       {run.frames.some(frame => frame.window) && <> · <a href="#replay-heading">Seek capture samples</a></>}
+      {canValidate && <> · <a href="#return-validation-heading">Check a return</a></>}
       <p>{run.instrumented ? 'Instrumented run' : 'Unmodified run'} · {run.notes}</p>
       <p>Native range {run.nativeRangePx === undefined ? 'unavailable' : `${run.nativeRangePx} CSS px`}
         {!run.nativeRangePx && ' · native percentage unavailable'}</p>
@@ -133,7 +135,7 @@ export function ArchiveView({ open, edited, onAlignmentsChange, onReviewChange }
         {run.input.map(event => <li key={event.ms}>{ms(event.ms)} · {event.deltaPx > 0 ? '+' : ''}{formatNumber(event.deltaPx)} CSS px</li>)}
       </ul> : <p>Timestamped wheel input unavailable</p>}
     </details>
-    {run.revision === tideContext.revision && <ReturnValidation open={open} run={run} onReviewChange={onReviewChange} />}
+    {canValidate && <ReturnValidation open={open} run={run} onReviewChange={onReviewChange} />}
     <div className="archive-frames">{retained.map(renderFrame)}</div>
     {gaps.length > 0 && <section className="missing-frames" aria-label="Missing frames">
       <h2>Missing frames</h2>

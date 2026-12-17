@@ -38,21 +38,55 @@ function runsOf(manifest) {
 async function rendered(page, frame) {
   const range = `${format.format(frame.window[0])}–${format.format(frame.window[1])} ms`
   const native = frame.nativePx === undefined ? 'Unavailable' : `${format.format(frame.nativePx)} CSS px`
-  return page.waitForFunction(({ id, range, native, input }) => {
-    const replay = document.querySelector('.replay')
-    const image = replay?.querySelector('img')
-    if (!image || image.alt !== id) return false
-    const values = [...replay.querySelectorAll('dd')].map(dd => dd.textContent)
-    if (values[0] !== range || values[1] !== native || values[2] !== input) return false
-    return image.decode().then(() => new Promise(resolve => {
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        const { top } = image.getBoundingClientRect()
-        const { bottom } = replay.querySelector('dl').getBoundingClientRect()
-        resolve(image.alt === id && image.naturalWidth && top >= 0 && bottom <= innerHeight
-          ? { ts: performance.now(), width: image.naturalWidth, height: image.naturalHeight } : false)
-      }))
-    }))
-  }, { id: frame.id, range, native, input: frame.inputLabel ?? 'Unavailable' }, { timeout: 8000 }).then(handle => handle.jsonValue())
+  return page.evaluate(async ({ id, range, native, input }) => {
+    const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve))
+    const deadline = performance.now() + 8000
+    const synchronized = () => {
+      const replay = document.querySelector('.replay')
+      const image = replay?.querySelector('img')
+      if (!image || image.alt !== id) return
+      const values = [...replay.querySelectorAll('dd')].map(dd => dd.textContent)
+      if (values[0] !== range || values[1] !== native || values[2] !== input) return
+      return { replay, image }
+    }
+    while (performance.now() < deadline) {
+      await nextFrame()
+      const current = synchronized()
+      if (!current) continue
+      const { replay, image } = current
+      const src = image.currentSrc
+      if (!src || !image.complete || !image.naturalWidth) continue
+      try {
+        await image.decode()
+      } catch {
+        continue
+      }
+      await nextFrame()
+      await nextFrame()
+      const { top } = image.getBoundingClientRect()
+      const { bottom } = replay.querySelector('dl').getBoundingClientRect()
+      if (synchronized()?.image === image && image.currentSrc === src
+        && image.naturalWidth && top >= 0 && bottom <= innerHeight) {
+        return { ts: performance.now(), width: image.naturalWidth, height: image.naturalHeight, src }
+      }
+    }
+    throw new Error(`Timed out waiting for synchronized capture ${id}`)
+  }, { id: frame.id, range, native, input: frame.inputLabel ?? 'Unavailable' })
+}
+
+async function verifyJpeg(page, displayed, expected) {
+  const digest = await page.evaluate(async src => {
+    const response = await fetch(src, { cache: 'force-cache' })
+    if (!response.ok) throw new Error(`Displayed JPEG unavailable (${response.status})`)
+    const digest = await crypto.subtle.digest('SHA-256', await response.arrayBuffer())
+    return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('')
+  }, displayed.src)
+  assert.equal(digest, hash(expected), 'Displayed JPEG differs from the synchronized capture')
+}
+
+function elapsed(end, start, action) {
+  assert.ok(Number.isFinite(start) && Number.isFinite(end) && end >= start, `Invalid ${action} timing`)
+  return end - start
 }
 
 async function measure(browser, base, [name, directory, button], fixture, paddingBytes) {
@@ -77,7 +111,7 @@ async function measure(browser, base, [name, directory, button], fixture, paddin
       // buttons, range control and download without a testing API.
       await page.addInitScript(() => {
         document.addEventListener('change', event => {
-          if (event.target.matches('input[type=file]')) window.openStarted = performance.now()
+          if (event.target.matches('header input[type=file]')) window.openStarted = performance.now()
         }, true)
         document.addEventListener('input', event => {
           if (event.target.matches('.replay input[type=range]')) window.seekStarted = performance.now()
@@ -94,7 +128,9 @@ async function measure(browser, base, [name, directory, button], fixture, paddin
             })
             observer.observe(button, { attributes: true, childList: true, subtree: true, characterData: true })
           }
-          if (event.target.closest('button')?.matches('header button')) window.openStarted = performance.now()
+          if (['ATMOS archive', 'Igloo archive'].includes(event.target.closest('button')?.textContent)) {
+            window.openStarted = performance.now()
+          }
         }, true)
       })
       await page.goto(base, { waitUntil: 'commit' })
@@ -131,7 +167,10 @@ async function measure(browser, base, [name, directory, button], fixture, paddin
           }
           const first = await rendered(page, samples[previous])
           dimensions.add(`${first.width}×${first.height}`)
-          open.push(first.ts - await page.evaluate(() => window.openStarted ?? 0))
+          const started = name === 'Room' ? 0 : await page.evaluate(() => window.openStarted)
+          const latency = elapsed(first.ts, started, 'open')
+          await verifyJpeg(page, first, originals.get(samples[previous].file))
+          open.push(latency)
         }
         const retained = samples.flatMap((frame, index) => originals.has(frame.file) ? [index] : [])
         assert.ok(retained.length >= 2)
@@ -139,10 +178,12 @@ async function measure(browser, base, [name, directory, button], fixture, paddin
         for (let i = 0; i < iterations; i++) {
           const start = ((trial * iterations + i) * 37) % retained.length
           const index = retained[start] === previous ? retained[(start + 1) % retained.length] : retained[start]
+          await page.evaluate(() => { window.seekStarted = undefined })
           await slider.fill(String(index))
           const result = await rendered(page, samples[index])
           dimensions.add(`${result.width}×${result.height}`)
-          const latency = result.ts - await page.evaluate(() => window.seekStarted)
+          const latency = elapsed(result.ts, await page.evaluate(() => window.seekStarted), 'seek')
+          await verifyJpeg(page, result, originals.get(samples[index].file))
           seek.push(latency)
           const runSamples = seeksByRun[run.id ?? 'room-page'] ??= []
           runSamples.push(latency)
@@ -151,12 +192,16 @@ async function measure(browser, base, [name, directory, button], fixture, paddin
       }
       const buttonExport = page.getByRole('button', { name: 'Export offline report' })
       await buttonExport.scrollIntoViewIfNeeded()
+      await page.evaluate(() => {
+        window.exportStarted = undefined
+        window.exportReady = undefined
+      })
       const before = performance.now()
       const [download] = await Promise.all([page.waitForEvent('download'), buttonExport.click()])
       const path = await download.path()
       const complete = performance.now() - before
-      const ready = await page.evaluate(() => window.exportReady - window.exportStarted)
-      assert.ok(Number.isFinite(ready), 'Export button did not return to its ready state')
+      const [ended, started] = await page.evaluate(() => [window.exportReady, window.exportStarted])
+      const ready = elapsed(ended, started, 'export')
       exportReady.push(ready)
       exportComplete.push(complete)
       saveByBrowser.push(complete - ready)

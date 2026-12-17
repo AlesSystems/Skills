@@ -6,7 +6,10 @@ export type VisibilityRule = {
   thresholdPx: number
 }
 
-type ValidationSample = { id: string; delayMs: number; visibility?: Visibility; offsetPx?: number; elapsedWindow?: [number, number] }
+type ValidationSample = { id: string; delayMs: number; visibility?: Visibility } & (
+  | { offsetPx?: number; elapsedWindow?: undefined }
+  | { offsetPx: number; elapsedWindow: [number, number] }
+)
 type ValidationStop = { layout: string; offsetPx?: number; samples: readonly ValidationSample[] }
 
 export type ValidationEvidence = {
@@ -39,7 +42,11 @@ export function validateVisibility(rule: VisibilityRule, evidence: ValidationEvi
     source: evidence.source,
     rule,
     observedControl: evidence.control ?? rule.control,
-    turn: evidence.turn,
+    turn: evidence.turn && {
+      ...evidence.turn,
+      verdict: evidence.turn.visibility === (evidence.turn.offsetPx >= rule.thresholdPx ? 'visible' : 'hidden')
+        ? 'Pass' : 'Fail',
+    },
     comparable,
     rows: [0, 1000, 5000].map(delayMs => {
       const first = forward.samples.find(sample => sample.delayMs === delayMs)

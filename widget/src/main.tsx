@@ -79,7 +79,7 @@ function App() {
       {!busy && opened && <div className="review-actions">
         <nav aria-label="Review tools">
           {!archive && <a href="#replay-heading">Seek capture samples</a>}
-          {(!archive || archive.recording.runs.some(run => run.revision === 'tide-court-v2')) && <a href="#return-validation-heading">Check a return</a>}
+          {!archive && <a href="#return-validation-heading">Check a return</a>}
           <a href="#evidence-heading">Select evidence</a>
         </nav>
         <ReportExport key={opened.manifest} open={archive || opened} review={review} response={response} />
