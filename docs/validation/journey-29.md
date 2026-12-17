@@ -18,3 +18,7 @@ The capture rows show the first matching capture and the +1 s and +5 s targets. 
 Camera lock requires complete world and projection matrices along recorded dusk travel, coverage at the forward stop, turn and return, and all six hold captures. The pose trace records rendered scroll states. The hold frames show the visible result during idle periods. Removing a world matrix, projection matrix or whole intermediate pose leaves the camera verdict unknown while preserving the invitation evidence.
 
 The archived comparison establishes matched holds. The entrance crossing, four fresh passes, 90% boundary inspection, and uninstrumented corroboration are tracked in the separate milestone acceptance record.
+
+## Integrated review
+
+See the [fresh four-pass results and 14 offline comparisons](journey-m4.md) for both layouts. The integrated validator also checks the approved 6,800 px range and route, each unique target, observed departures during a hold, and coverage of intermediate delivered wheel steps. Withholding paired scroll and pose entries prevents a camera pass. A recorded light deviation after the landing fails a separate hold check. Without such evidence the numeric hold verdict remains unknown.

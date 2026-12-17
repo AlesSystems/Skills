@@ -1,0 +1,282 @@
+[
+  {
+    "id": "desktop-fast1",
+    "manual": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "checklist": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "exported": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "camera": "Pass",
+    "light": "Pass"
+  },
+  {
+    "id": "desktop-fast2",
+    "manual": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "checklist": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "exported": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "camera": "Pass",
+    "light": "Pass"
+  },
+  {
+    "id": "desktop-normal",
+    "manual": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "checklist": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "exported": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "camera": "Pass",
+    "light": "Pass"
+  },
+  {
+    "id": "desktop-persistent",
+    "manual": [
+      "Fail",
+      "Fail",
+      "Fail"
+    ],
+    "checklist": [
+      "Fail",
+      "Fail",
+      "Fail"
+    ],
+    "exported": [
+      "fail",
+      "fail",
+      "fail"
+    ],
+    "camera": "Pass",
+    "light": "Fail"
+  },
+  {
+    "id": "desktop-plain",
+    "manual": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "checklist": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "exported": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "camera": "Unknown",
+    "light": "Unknown"
+  },
+  {
+    "id": "desktop-slow2",
+    "manual": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "checklist": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "exported": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "camera": "Pass",
+    "light": "Pass"
+  },
+  {
+    "id": "desktop-truncated",
+    "manual": [
+      "Pass",
+      "Unknown",
+      "Unknown"
+    ],
+    "checklist": [
+      "Pass",
+      "Unknown",
+      "Unknown"
+    ],
+    "exported": [
+      "pass",
+      "unknown",
+      "unknown"
+    ],
+    "camera": "Unknown",
+    "light": "Pass"
+  },
+  {
+    "id": "portrait-fast1",
+    "manual": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "checklist": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "exported": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "camera": "Pass",
+    "light": "Pass"
+  },
+  {
+    "id": "portrait-fast2",
+    "manual": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "checklist": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "exported": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "camera": "Pass",
+    "light": "Pass"
+  },
+  {
+    "id": "portrait-normal",
+    "manual": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "checklist": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "exported": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "camera": "Pass",
+    "light": "Pass"
+  },
+  {
+    "id": "portrait-persistent",
+    "manual": [
+      "Fail",
+      "Fail",
+      "Fail"
+    ],
+    "checklist": [
+      "Fail",
+      "Fail",
+      "Fail"
+    ],
+    "exported": [
+      "fail",
+      "fail",
+      "fail"
+    ],
+    "camera": "Pass",
+    "light": "Fail"
+  },
+  {
+    "id": "portrait-plain",
+    "manual": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "checklist": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "exported": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "camera": "Unknown",
+    "light": "Unknown"
+  },
+  {
+    "id": "portrait-slow2",
+    "manual": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "checklist": [
+      "Pass",
+      "Pass",
+      "Pass"
+    ],
+    "exported": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "camera": "Pass",
+    "light": "Pass"
+  },
+  {
+    "id": "portrait-truncated",
+    "manual": [
+      "Pass",
+      "Unknown",
+      "Unknown"
+    ],
+    "checklist": [
+      "Pass",
+      "Unknown",
+      "Unknown"
+    ],
+    "exported": [
+      "pass",
+      "unknown",
+      "unknown"
+    ],
+    "camera": "Unknown",
+    "light": "Pass"
+  }
+]
