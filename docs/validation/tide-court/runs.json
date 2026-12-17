@@ -1,0 +1,1022 @@
+{
+  "clock": "milliseconds from page navigation, performance.now()",
+  "position": "CSS pixels inside the 32\u201346% excerpt",
+  "runs": [
+    {
+      "key": "desktop-fast1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "chrome": "159.0.8154.60",
+      "commands": [
+        {
+          "from": 0,
+          "to": 400,
+          "signedDelta": 400,
+          "requestedMs": 280,
+          "begin": 542.1,
+          "lastCommand": 822.6,
+          "positionObserved": 822.7,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 800,
+          "signedDelta": 400,
+          "requestedMs": 280,
+          "begin": 1327.4,
+          "lastCommand": 1622.5,
+          "positionObserved": 1622.5,
+          "observed": 800
+        },
+        {
+          "from": 800,
+          "to": 400,
+          "signedDelta": -400,
+          "requestedMs": 280,
+          "begin": 6893,
+          "lastCommand": 7189.2,
+          "positionObserved": 7189.2,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 1200,
+          "signedDelta": 800,
+          "requestedMs": 560,
+          "begin": 7559.3,
+          "lastCommand": 8122.4,
+          "positionObserved": 8122.5,
+          "observed": 1200
+        },
+        {
+          "from": 1200,
+          "to": 800,
+          "signedDelta": -400,
+          "requestedMs": 280,
+          "begin": 8716.2,
+          "lastCommand": 9005.8,
+          "positionObserved": 9005.8,
+          "observed": 800
+        }
+      ],
+      "forward": {
+        "holdReadings": 316,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              17.7,
+              238.5
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1000.5,
+              1257.9
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5016.8,
+              5256.2
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          }
+        ]
+      },
+      "return": {
+        "holdReadings": 313,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              17.7,
+              243.9
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1002.0,
+              1250.9
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5002.2,
+              5247.5
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          }
+        ]
+      },
+      "maxChannelDelta": 0
+    },
+    {
+      "key": "desktop-fast2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "chrome": "159.0.8154.60",
+      "commands": [
+        {
+          "from": 0,
+          "to": 400,
+          "signedDelta": 400,
+          "requestedMs": 280,
+          "begin": 545.1,
+          "lastCommand": 837.1,
+          "positionObserved": 837.2,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 800,
+          "signedDelta": 400,
+          "requestedMs": 280,
+          "begin": 1345.2,
+          "lastCommand": 1637,
+          "positionObserved": 1637,
+          "observed": 800
+        },
+        {
+          "from": 800,
+          "to": 400,
+          "signedDelta": -400,
+          "requestedMs": 280,
+          "begin": 6883,
+          "lastCommand": 7169.3,
+          "positionObserved": 7169.3,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 1200,
+          "signedDelta": 800,
+          "requestedMs": 560,
+          "begin": 7537.5,
+          "lastCommand": 8102.7,
+          "positionObserved": 8102.7,
+          "observed": 1200
+        },
+        {
+          "from": 1200,
+          "to": 800,
+          "signedDelta": -400,
+          "requestedMs": 280,
+          "begin": 8681.6,
+          "lastCommand": 8970,
+          "positionObserved": 8970,
+          "observed": 800
+        }
+      ],
+      "forward": {
+        "holdReadings": 314,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              18,
+              244.9
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1000.8,
+              1232.2
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5001.6,
+              5243.9
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          }
+        ]
+      },
+      "return": {
+        "holdReadings": 314,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              23.5,
+              241.6
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1002.3,
+              1249.6
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5000.8,
+              5245.4
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          }
+        ]
+      },
+      "maxChannelDelta": 0
+    },
+    {
+      "key": "desktop-slow1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "chrome": "159.0.8154.60",
+      "commands": [
+        {
+          "from": 0,
+          "to": 400,
+          "signedDelta": 400,
+          "requestedMs": 1250,
+          "begin": 570.4,
+          "lastCommand": 1828.5,
+          "positionObserved": 1828.8,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 800,
+          "signedDelta": 400,
+          "requestedMs": 1250,
+          "begin": 2401.3,
+          "lastCommand": 3661.3,
+          "positionObserved": 3661.3,
+          "observed": 800
+        },
+        {
+          "from": 800,
+          "to": 400,
+          "signedDelta": -400,
+          "requestedMs": 1250,
+          "begin": 8958.8,
+          "lastCommand": 10211.3,
+          "positionObserved": 10211.3,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 1200,
+          "signedDelta": 800,
+          "requestedMs": 2500,
+          "begin": 10580.4,
+          "lastCommand": 13094.5,
+          "positionObserved": 13094.5,
+          "observed": 1200
+        },
+        {
+          "from": 1200,
+          "to": 800,
+          "signedDelta": -400,
+          "requestedMs": 1250,
+          "begin": 13713.2,
+          "lastCommand": 14977.3,
+          "positionObserved": 14977.3,
+          "observed": 800
+        }
+      ],
+      "forward": {
+        "holdReadings": 317,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              17.5,
+              306.1
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1001.0,
+              1276.0
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5001.9,
+              5295.0
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          }
+        ]
+      },
+      "return": {
+        "holdReadings": 316,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              18.2,
+              278.2
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1001.5,
+              1269.8
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5001.2,
+              5276.0
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          }
+        ]
+      },
+      "maxChannelDelta": 0
+    },
+    {
+      "key": "desktop-slow2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "chrome": "159.0.8154.60",
+      "commands": [
+        {
+          "from": 0,
+          "to": 400,
+          "signedDelta": 400,
+          "requestedMs": 1250,
+          "begin": 537.7,
+          "lastCommand": 1802.6,
+          "positionObserved": 1802.7,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 800,
+          "signedDelta": 400,
+          "requestedMs": 1250,
+          "begin": 2314.5,
+          "lastCommand": 3569.3,
+          "positionObserved": 3569.3,
+          "observed": 800
+        },
+        {
+          "from": 800,
+          "to": 400,
+          "signedDelta": -400,
+          "requestedMs": 1250,
+          "begin": 8802.1,
+          "lastCommand": 10052.6,
+          "positionObserved": 10052.6,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 1200,
+          "signedDelta": 800,
+          "requestedMs": 2500,
+          "begin": 10420.4,
+          "lastCommand": 12935.8,
+          "positionObserved": 12935.8,
+          "observed": 1200
+        },
+        {
+          "from": 1200,
+          "to": 800,
+          "signedDelta": -400,
+          "requestedMs": 1250,
+          "begin": 13503.7,
+          "lastCommand": 14768.5,
+          "positionObserved": 14768.6,
+          "observed": 800
+        }
+      ],
+      "forward": {
+        "holdReadings": 313,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              18.0,
+              238.8
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1001.3,
+              1223.1
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5001.2,
+              5230.7
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          }
+        ]
+      },
+      "return": {
+        "holdReadings": 314,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              18.3,
+              257.9
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1000.9,
+              1229.6
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5001.9,
+              5239.2
+            ],
+            "sha256": "d3be8ed6800023736458ff04fcf906a36f34f022c4652e74616373de4b3384f9"
+          }
+        ]
+      },
+      "maxChannelDelta": 0
+    },
+    {
+      "key": "portrait-fast1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "chrome": "159.0.8154.60",
+      "commands": [
+        {
+          "from": 0,
+          "to": 400,
+          "signedDelta": 400,
+          "requestedMs": 280,
+          "begin": 539.8,
+          "lastCommand": 823.3,
+          "positionObserved": 823.3,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 800,
+          "signedDelta": 400,
+          "requestedMs": 280,
+          "begin": 1165.7,
+          "lastCommand": 1456.7,
+          "positionObserved": 1456.7,
+          "observed": 800
+        },
+        {
+          "from": 800,
+          "to": 400,
+          "signedDelta": -400,
+          "requestedMs": 280,
+          "begin": 6533.9,
+          "lastCommand": 6822.5,
+          "positionObserved": 6822.5,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 1200,
+          "signedDelta": 800,
+          "requestedMs": 560,
+          "begin": 7192.4,
+          "lastCommand": 7756.4,
+          "positionObserved": 7756.4,
+          "observed": 1200
+        },
+        {
+          "from": 1200,
+          "to": 800,
+          "signedDelta": -400,
+          "requestedMs": 280,
+          "begin": 8196.6,
+          "lastCommand": 8489.7,
+          "positionObserved": 8489.8,
+          "observed": 800
+        }
+      ],
+      "forward": {
+        "holdReadings": 304,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              18.7,
+              87.7
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1001.7,
+              1072.6
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5000.8,
+              5075.8
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          }
+        ]
+      },
+      "return": {
+        "holdReadings": 304,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              17.5,
+              88.3
+            ],
+            "sha256": "a911459126b27d3dea2f6e1a424e6192e3d45180effebb66b7e2595d020bb9be"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1001.6,
+              1075.4
+            ],
+            "sha256": "a911459126b27d3dea2f6e1a424e6192e3d45180effebb66b7e2595d020bb9be"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5000.9,
+              5076.2
+            ],
+            "sha256": "a911459126b27d3dea2f6e1a424e6192e3d45180effebb66b7e2595d020bb9be"
+          }
+        ]
+      },
+      "maxChannelDelta": 1
+    },
+    {
+      "key": "portrait-fast2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "chrome": "159.0.8154.60",
+      "commands": [
+        {
+          "from": 0,
+          "to": 400,
+          "signedDelta": 400,
+          "requestedMs": 280,
+          "begin": 544.2,
+          "lastCommand": 830.4,
+          "positionObserved": 830.5,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 800,
+          "signedDelta": 400,
+          "requestedMs": 280,
+          "begin": 1172.6,
+          "lastCommand": 1463.7,
+          "positionObserved": 1463.8,
+          "observed": 800
+        },
+        {
+          "from": 800,
+          "to": 400,
+          "signedDelta": -400,
+          "requestedMs": 280,
+          "begin": 6604,
+          "lastCommand": 6897.1,
+          "positionObserved": 6897.2,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 1200,
+          "signedDelta": 800,
+          "requestedMs": 560,
+          "begin": 7268.5,
+          "lastCommand": 7830.6,
+          "positionObserved": 7830.7,
+          "observed": 1200
+        },
+        {
+          "from": 1200,
+          "to": 800,
+          "signedDelta": -400,
+          "requestedMs": 280,
+          "begin": 8273.2,
+          "lastCommand": 8563.6,
+          "positionObserved": 8563.7,
+          "observed": 800
+        }
+      ],
+      "forward": {
+        "holdReadings": 308,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              17.7,
+              90.5
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1001.7,
+              1093.8
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5072.0,
+              5138.8
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          }
+        ]
+      },
+      "return": {
+        "holdReadings": 304,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              17.9,
+              89.3
+            ],
+            "sha256": "a911459126b27d3dea2f6e1a424e6192e3d45180effebb66b7e2595d020bb9be"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1002.3,
+              1097.3
+            ],
+            "sha256": "a911459126b27d3dea2f6e1a424e6192e3d45180effebb66b7e2595d020bb9be"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5001.4,
+              5074.2
+            ],
+            "sha256": "a911459126b27d3dea2f6e1a424e6192e3d45180effebb66b7e2595d020bb9be"
+          }
+        ]
+      },
+      "maxChannelDelta": 1
+    },
+    {
+      "key": "portrait-slow1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "chrome": "159.0.8154.60",
+      "commands": [
+        {
+          "from": 0,
+          "to": 400,
+          "signedDelta": 400,
+          "requestedMs": 1250,
+          "begin": 563.3,
+          "lastCommand": 1822,
+          "positionObserved": 1822.1,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 800,
+          "signedDelta": 400,
+          "requestedMs": 1250,
+          "begin": 2392.6,
+          "lastCommand": 3655.3,
+          "positionObserved": 3655.4,
+          "observed": 800
+        },
+        {
+          "from": 800,
+          "to": 400,
+          "signedDelta": -400,
+          "requestedMs": 1250,
+          "begin": 8950.8,
+          "lastCommand": 10204.9,
+          "positionObserved": 10205,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 1200,
+          "signedDelta": 800,
+          "requestedMs": 2500,
+          "begin": 10572.8,
+          "lastCommand": 13088.3,
+          "positionObserved": 13088.3,
+          "observed": 1200
+        },
+        {
+          "from": 1200,
+          "to": 800,
+          "signedDelta": -400,
+          "requestedMs": 1250,
+          "begin": 13704.8,
+          "lastCommand": 14954.9,
+          "positionObserved": 14954.9,
+          "observed": 800
+        }
+      ],
+      "forward": {
+        "holdReadings": 317,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              17.7,
+              303.2
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              999.6,
+              1273.0
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5000.1,
+              5292.3
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          }
+        ]
+      },
+      "return": {
+        "holdReadings": 316,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              18.2,
+              291.7
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1002.2,
+              1283.3
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5001.1,
+              5289.5
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          }
+        ]
+      },
+      "maxChannelDelta": 0
+    },
+    {
+      "key": "portrait-slow2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "chrome": "159.0.8154.60",
+      "commands": [
+        {
+          "from": 0,
+          "to": 400,
+          "signedDelta": 400,
+          "requestedMs": 1250,
+          "begin": 545.1,
+          "lastCommand": 1807.2,
+          "positionObserved": 1807.3,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 800,
+          "signedDelta": 400,
+          "requestedMs": 1250,
+          "begin": 2166.3,
+          "lastCommand": 3423.9,
+          "positionObserved": 3423.9,
+          "observed": 800
+        },
+        {
+          "from": 800,
+          "to": 400,
+          "signedDelta": -400,
+          "requestedMs": 1250,
+          "begin": 8515.8,
+          "lastCommand": 9773.7,
+          "positionObserved": 9773.7,
+          "observed": 400
+        },
+        {
+          "from": 400,
+          "to": 1200,
+          "signedDelta": 800,
+          "requestedMs": 2500,
+          "begin": 10141.9,
+          "lastCommand": 12656.8,
+          "positionObserved": 12656.8,
+          "observed": 1200
+        },
+        {
+          "from": 1200,
+          "to": 800,
+          "signedDelta": -400,
+          "requestedMs": 1250,
+          "begin": 13097.4,
+          "lastCommand": 14356.2,
+          "positionObserved": 14356.2,
+          "observed": 800
+        }
+      ],
+      "forward": {
+        "holdReadings": 305,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              18.0,
+              89.8
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1002.5,
+              1072.7
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5003.3,
+              5090.4
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          }
+        ]
+      },
+      "return": {
+        "holdReadings": 304,
+        "offsetRange": [
+          800,
+          800
+        ],
+        "samples": [
+          {
+            "targetMs": 0,
+            "windowAfterOffsetMs": [
+              71.1,
+              139.1
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          },
+          {
+            "targetMs": 1000,
+            "windowAfterOffsetMs": [
+              1000.3,
+              1076.3
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          },
+          {
+            "targetMs": 5000,
+            "windowAfterOffsetMs": [
+              5001.5,
+              5078.4
+            ],
+            "sha256": "12bd681e4e69e4be71655898ed405ae8d26d23c5b17b9c15c92cbd297ca63a1a"
+          }
+        ]
+      },
+      "maxChannelDelta": 0
+    }
+  ]
+}

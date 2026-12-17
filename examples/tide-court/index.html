@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#39352c">
+  <title>Tide Court Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main>
+    <section id="journey" aria-label="Studio journey">
+      <div class="stage">
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="/entrance-portrait.jpg">
+          <img id="still" src="/entrance.jpg" alt="The deep plaster threshold frames a drawing table overlooking the coast.">
+        </picture>
+        <p id="still-description" hidden></p>
+        <canvas id="scene" hidden aria-label="A passage into the sunlit studio overlooking the coast"></canvas>
+        <header>
+          <a class="brand" href="#journey" aria-label="Tide Court Studio, return to the approach">
+            <svg viewBox="0 0 42 38" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+              <path d="M5 26V18a16 16 0 0 1 32 0v8M10 24V18a11 11 0 0 1 22 0v9M15 23v-5a6 6 0 0 1 12 0v9M1 30q10-6 20-2t20-2M1 35q10-6 20-2t20-2"/>
+            </svg>
+            Tide Court
+          </a>
+          <nav aria-label="Studio">
+            <a href="#project">Skip to project</a>
+            <a href="#visit" class="visit">Visit <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+          </nav>
+        </header>
+        <h1 id="title"><span>02 <i></i> Entrance</span>Court</h1>
+        <p id="drawing-caption" class="chapter-caption" hidden>The drawing table</p>
+        <p id="dusk-caption" class="chapter-caption" hidden>At dusk</p>
+        <a id="arrange-visit" class="visit" href="#visit" hidden>Arrange a visit <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <div class="controls">
+          <button id="scroll-cue">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+            <span>Scroll to enter</span>
+          </button>
+          <button id="retry" hidden>Retry 3D</button>
+          <label class="meter">
+            <input id="rail" type="range" min="32" max="100" value="32" step=".01" aria-label="Journey position">
+            <output id="progress" for="rail" aria-live="off">32%</output>
+          </label>
+        </div>
+        <p id="status" role="status" class="sr-only"></p>
+      </div>
+    </section>
+    <section class="details" aria-labelledby="project">
+      <div>
+        <p class="eyebrow">Tide Court Studio &nbsp; / &nbsp; 02</p>
+        <h2 tabindex="-1" id="project">The court and drawing room</h2>
+        <p>Follow the copper edge through the shaded passage to the drawing table. When the coast turns blue, the task lamp lights the plan.</p>
+        <a href="#journey">Return to the entrance ↑</a>
+      </div>
+      <div>
+        <h2 tabindex="-1" id="visit">Visit the studio</h2>
+        <p>Tide Court is a fictional architecture studio. This studio study has no physical visiting address.</p>
+        <a href="#project">Project details ↑</a>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
