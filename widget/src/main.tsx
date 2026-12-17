@@ -78,7 +78,10 @@ function App() {
       {error && <p role="alert">{error}</p>}
       {!busy && opened && <div className="review-actions">
         <nav aria-label="Review tools">
-          {!archive && <a href="#return-validation-heading">Check a return</a>}
+          {!archive && <>
+            <a href="#replay-heading">Seek capture samples</a>
+            <a href="#return-validation-heading">Check a return</a>
+          </>}
           <a href="#evidence-heading">Select evidence</a>
         </nav>
         <ReportExport key={opened.manifest} open={archive || opened} review={review} response={response} />

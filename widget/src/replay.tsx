@@ -41,7 +41,7 @@ function Replay({ captures, media, clock, alignments = [] }: {
         <dl>
           <div><dt>Capture window</dt><dd>{windowLabel(capture.window)}</dd></div>
           <div><dt>Native position</dt><dd>{capture.scroll ?? 'Unavailable'}</dd></div>
-          <div><dt>Latest observed input at capture start</dt><dd>{capture.input ?? 'Unavailable'}</dd></div>
+          <div><dt>Latest input at capture start</dt><dd>{capture.input ?? 'Unavailable'}</dd></div>
           {alignments.map(({ to, offsetMs }) => <div key={to}>
             <dt>Manually aligned window on {to}</dt>
             <dd>{ms(capture.window[0] + offsetMs)} to {ms(capture.window[1] + offsetMs)}</dd>

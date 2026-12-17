@@ -100,6 +100,7 @@ export function ArchiveView({ open, edited, onAlignmentsChange }: {
       <label>Run <select value={selected} onChange={event => setSelected(event.target.value)}>
         {recording.runs.map(run => <option key={run.id} value={run.id}>{run.title}</option>)}
       </select></label>
+      {run.frames.some(frame => frame.window) && <> · <a href="#replay-heading">Seek capture samples</a></>}
       <p>{run.instrumented ? 'Instrumented run' : 'Unmodified run'} · {run.notes}</p>
       <p>Native range {run.nativeRangePx === undefined ? 'unavailable' : `${run.nativeRangePx} CSS px`}
         {!run.nativeRangePx && ' · native percentage unavailable'}</p>
