@@ -1,4 +1,4 @@
-import { tideCameraCoverage, tideTiming } from './tide-court-validation'
+import { tideHoldLightSummary, tideCameraCoverage, tideTiming } from './tide-court-validation'
 import styles from './report.css?inline'
 import { alignmentsForClock } from './archive-recording'
 import { formatNumber } from './format'
@@ -202,6 +202,8 @@ export async function renderReport(open: OpenRecording | OpenArchive, review?: V
       'Exact arrival and hold timing unavailable where the evidence supplies only capture windows. See the run for clock and alignment coverage.')],
     ['environment', 'Environment and materials', (estimates || item('Unknown', 'Attributed visual estimates unavailable.')) + (tide
       ? `<p>Measured light at the return landing · ${tide.light}</p>`
+        + `<p>${tideHoldLightSummary(tide)}</p>`
+        + tide.holdDeviations.map(observation => item('Observation', escape(observation))).join('')
         + (tide.lightingSamples ? Object.entries(tide.lightingSamples).map(([leg, sample]) =>
           item('Observation', `${leg} · ${ms(sample.ms)} · lamp ${sample.lamp} · sky mix ${sample.sky}`)).join('') : '')
       : item('Unknown', 'Lighting and material measurements unavailable.'))],

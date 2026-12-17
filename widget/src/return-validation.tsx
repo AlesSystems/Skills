@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { OpenArchive, OpenRecording } from './local'
 import { isArchive } from './local'
 import type { ArchiveRun } from './archive-recording'
-import { tideCameraCoverage, tideContext, tideEvidence, tideMeasurements, tideTiming } from './tide-court-validation'
+import { tideHoldLightSummary, tideCameraCoverage, tideContext, tideEvidence, tideMeasurements, tideTiming } from './tide-court-validation'
 import { formatNumber } from './format'
 import { recordedArrivalTiming, validateVisibility, validationSampleLabel, type ValidationEvidence, type Visibility, type VisibilityRule } from './validation'
 import { readChecklist, type AcceptanceChecklist } from './acceptance-checklist'
@@ -259,6 +259,8 @@ function ValidationSession({ open, run, onReviewChange }: Props) {
             {' · '}{result.turn.visibility === (result.turn.offsetPx >= result.rule.thresholdPx ? 'visible' : 'hidden') ? 'Pass' : 'Fail'}
             {' · '}<a href={open.media.get(result.turn.id)} target="_blank" rel="noreferrer">{result.turn.id}</a></p>}
           <p>Measured light at the return landing · {tide.light}</p>
+          <p>{tideHoldLightSummary(tide)}</p>
+          {tide.holdDeviations.map((observation, index) => <p key={index}>{observation}</p>)}
         </>}
         <p>{ruleOrigin === 'checklist' ? 'Imported checklist' : ruleOrigin === 'manual' ? 'Manual rule' : 'Synthetic example rule'}</p>
         <p><strong>{result.rule.section}</strong> · {result.rule.revision} · {result.rule.control} is visible
