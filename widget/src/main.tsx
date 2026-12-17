@@ -5,6 +5,7 @@ import { formatNumber } from './format'
 import type { ArchiveAlignment } from './archive-recording'
 import { ArchiveView } from './archive-view'
 import { Comparison } from './comparison'
+import { RecordingReplay } from './replay'
 import type { AcceptedAstraResponse } from './astra-response'
 import { EvidencePanel } from './evidence-panel'
 import { ReportExport } from './report-export'
@@ -102,6 +103,7 @@ function App() {
           </div>
         </section>
         <Comparison open={opened} />
+        <RecordingReplay open={opened} />
         <EvidencePanel open={opened} onResponseChange={setResponse} />
         <ReturnValidation open={opened} onReviewChange={setReview} />
         <footer className="recording-meta">

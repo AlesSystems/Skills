@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { alignmentsForClock, hasTimestamps, sameClockPair, type ArchiveAlignment, type ArchiveRun } from './archive-recording'
 import { formatNumber } from './format'
+import { ArchiveReplay } from './replay'
 import type { OpenArchive } from './local'
 import './archive.css'
 
@@ -128,6 +129,7 @@ export function ArchiveView({ open, edited, onAlignmentsChange }: {
         {run.input.map(event => <li key={event.ms}>{ms(event.ms)} · {event.deltaPx > 0 ? '+' : ''}{formatNumber(event.deltaPx)} CSS px</li>)}
       </ul> : <p>Timestamped wheel input unavailable</p>}
     </details>
+    <ArchiveReplay run={run} media={media} alignments={alignments} />
     <div className="archive-frames">{retained.map(renderFrame)}</div>
     {gaps.length > 0 && <section className="missing-frames" aria-label="Missing frames">
       <h2>Missing frames</h2>
