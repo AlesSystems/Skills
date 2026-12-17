@@ -45,15 +45,35 @@ for (const [variant, verdicts, camera] of [
   })
 }
 
-for (const missing of ['world', 'projection', 'sample'] as const) {
+for (const missing of ['world', 'projection', 'sample', 'scroll and pose', 'sparse crossing', 'excursion', 'duplicate target', 'wrong route', 'wrong range'] as const) {
   test(`keeps camera lock unknown when an intermediate ${missing} is withheld`, async ({ page }) => {
     const folder = resolve('../docs/validation/tide-dusk/desktop-normal')
     const manifest = JSON.parse(readFileSync(resolve(folder, 'recording.json'), 'utf8'))
-    const poses = manifest.runs[0].poses
+    const run = manifest.runs[0]
+    const poses = run.poses
     const index = poses.findIndex((pose: { progress: number }) => pose.progress > 90 && pose.progress < 95)
     expect(index).toBeGreaterThan(0)
-    if (missing === 'sample') poses.splice(index, 1)
-    else delete poses[index][missing]
+    if (missing === 'sample' || missing === 'scroll and pose') {
+      poses.splice(index, 1)
+      if (missing === 'scroll and pose') run.scroll.splice(index, 1)
+    } else if (missing === 'sparse crossing') {
+      run.scroll = run.scroll.filter((sample: { ms: number }, index: number) =>
+        index === 0 || run.travel.some((leg: { observedMs: number }) => sample.ms === leg.observedMs))
+      run.poses = run.scroll.map((sample: { px: number, ms: number }) => poses.find(
+        (pose: { progress: number, ms: number }) => pose.ms >= sample.ms && pose.progress === 32 + sample.px / 100))
+    } else if (missing === 'excursion') {
+      const ms = run.frames.find((frame: { id: string }) => frame.id === 'return-1000').window[1] + 100
+      run.scroll.push({ ms, px: 5300 }, { ms: ms + 100, px: 5000 })
+    } else if (missing === 'duplicate target') {
+      const frame = run.frames.find((frame: { id: string }) => frame.id === 'return-1000')
+      run.frames.push({ ...frame, id: 'return-copy' })
+    } else if (missing === 'wrong route') {
+      run.travel[1].toPx = run.travel[2].fromPx = 5400
+      const turn = run.frames.find((frame: { id: string }) => frame.id === 'turn-0')
+      Object.assign(turn, { nativePx: 5400, endPx: 5400, invitation: false })
+    } else if (missing === 'wrong range') {
+      run.nativeRangePx = 7000
+    } else delete poses[index][missing]
     await page.goto('/')
     await expect(page.getByRole('button', { name: 'Validation', exact: true })).toBeVisible()
     await page.context().setOffline(true)
@@ -68,6 +88,11 @@ for (const missing of ['world', 'projection', 'sample'] as const) {
     await validation.getByRole('button', { name: 'Validation', exact: true }).click()
     await validation.getByLabel('Acceptance checklist').setInputFiles(resolve('../docs/examples/tide-court/dusk-checklist.json'))
     await expect(validation.getByText('Dusk camera lock · Unknown', { exact: true })).toBeVisible()
-    await expect(validation.locator('tbody tr td:last-child')).toHaveText(['Pass', 'Pass', 'Pass'])
+    const mismatched = missing === 'wrong route' || missing === 'wrong range'
+    if (mismatched) await expect(validation.getByText('Measured light at the return landing · Unknown')).toBeVisible()
+    await expect(validation.locator('tbody tr td:last-child')).toHaveText(mismatched
+      ? ['Unknown', 'Unknown', 'Unknown']
+      : missing === 'excursion' ? ['Pass', 'Pass', 'Unknown']
+      : missing === 'duplicate target' ? ['Pass', 'Unknown', 'Pass'] : ['Pass', 'Pass', 'Pass'])
   })
 }
