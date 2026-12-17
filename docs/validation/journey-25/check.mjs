@@ -32,4 +32,15 @@ for (const [left, right, count] of [['01', '02', 2], ['02', '03', 3]]) {
   for (let i = 1; i <= count; i++) assert.equal(digest('pack/' + left + '/' + i + '.jpg'), digest('pack/' + right + '/' + i + '.jpg'))
   assert.ok(read('pack/' + right + '/data.txt').toString().startsWith(read('pack/' + left + '/data.txt').toString()))
 }
-console.log('Verified selection hashes, cutoffs, shared frames and 15 notes. Claim quality requires independent review.')
+assert.deepEqual(readdirSync(join(root, 'reruns')).sort(), ['03a.md', '03b.md', '03c.md', '04a.md', '04b.md'])
+for (const name of readdirSync(join(root, 'reruns'))) {
+  assert.match(read('reruns/' + name).toString(), /astra/i)
+}
+const rows = read('original.txt').toString().trim().split('\n')
+const restored = read('pack/03/data.txt').toString()
+for (const [i, row] of rows.entries()) {
+  const [, ...samples] = JSON.parse(row.slice(row.indexOf(' ')))
+  const bounds = samples.map(([t, , y, target, , active]) => JSON.stringify([t, y, target, active]))
+  assert.ok(restored.includes('ABDEC'[i] + ' ' + bounds.join(' ')))
+}
+console.log('Verified selections, shared frames, cutoff, controller rows, 15 notes and five reruns. Claim quality requires independent review.')
