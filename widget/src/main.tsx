@@ -77,12 +77,13 @@ function App() {
       {error && <p role="alert">{error}</p>}
       {!busy && opened && <div className="review-actions">
         <nav aria-label="Review tools">
-          {!archive && <a href="#return-validation-heading">Check a return</a>}
+          {(!archive || archive.recording.runs.some(run => run.revision === 'tide-court-v2')) && <a href="#return-validation-heading">Check a return</a>}
           <a href="#evidence-heading">Select evidence</a>
         </nav>
         <ReportExport key={opened.manifest} open={archive || opened} review={review} response={response} />
       </div>}
       {archive && <ArchiveView key={archive.manifest} open={archive} edited={edit?.manifest === archive.manifest}
+        onReviewChange={setReview}
         onAlignmentsChange={alignments => setEdit({ manifest: archive.manifest, alignments })} />}
       {opened && isArchive(opened) && <EvidencePanel open={opened} onResponseChange={setResponse} />}
       {opened && !isArchive(opened) && <>

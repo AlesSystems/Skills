@@ -9,11 +9,11 @@ for (const [variant, verdicts, camera] of [
   ['plain', ['Pass', 'Pass', 'Pass'], 'Unknown'],
 ] as const) {
   test(`compares manual and imported rules on the offline Tide Court ${variant} archive`, async ({ page }) => {
-    const folder = resolve('../docs/validation/tide-dusk', `desktop-${variant}`)
+    const folder = resolve(process.env.TIDE_ARCHIVES ?? '../docs/validation/tide-dusk', `${process.env.TIDE_LAYOUT ?? 'desktop'}-${variant}`)
     await page.goto('/')
     await expect(page.getByRole('button', { name: 'Validation', exact: true })).toBeVisible()
     await page.context().setOffline(true)
-    await page.getByLabel('Open recording').setInputFiles(readdirSync(folder).map(name => resolve(folder, name)))
+    await page.getByLabel('Open recording').setInputFiles(readdirSync(folder).filter(name => /\.(json|jpg)$/.test(name)).map(name => resolve(folder, name)))
     await expect(page.getByText('Local archive opened')).toBeVisible()
     const validation = page.getByRole('region', { name: 'Return validation' })
     await validation.getByRole('button', { name: 'Validation', exact: true }).click()
@@ -30,6 +30,9 @@ for (const [variant, verdicts, camera] of [
     await expect(validation.getByText('Imported checklist', { exact: true })).toBeVisible()
     await expect(outcomes).toHaveText([...verdicts])
 
+    const light = variant === 'plain' ? 'Unknown' : variant === 'persistent' ? 'Fail' : 'Pass'
+    await expect(validation.getByText(`Measured light at the return landing · ${light}`, { exact: true })).toBeVisible()
+
     const pending = page.waitForEvent('download')
     await page.getByRole('button', { name: 'Export offline report' }).click()
     const html = readFileSync((await (await pending).path())!, 'utf8')
@@ -38,6 +41,33 @@ for (const [variant, verdicts, camera] of [
     const result = report.getByRole('table').filter({ hasText: 'Verdict' })
     await expect(result.locator('tbody tr td:last-child')).toHaveText(verdicts.map(v => v.toLowerCase()))
     await expect(report.getByText(`Dusk camera lock · ${camera}`, { exact: true })).toBeVisible()
-    await expect(report.getByText(/Imported checklist.*tide-court-v2/)).toBeVisible()
+    await expect(report.locator('p').filter({ hasText: 'Imported checklist' })).toContainText('tide-court-v2')
+  })
+}
+
+for (const missing of ['world', 'projection', 'sample'] as const) {
+  test(`keeps camera lock unknown when an intermediate ${missing} is withheld`, async ({ page }) => {
+    const folder = resolve('../docs/validation/tide-dusk/desktop-normal')
+    const manifest = JSON.parse(readFileSync(resolve(folder, 'recording.json'), 'utf8'))
+    const poses = manifest.runs[0].poses
+    const index = poses.findIndex((pose: { progress: number }) => pose.progress > 90 && pose.progress < 95)
+    expect(index).toBeGreaterThan(0)
+    if (missing === 'sample') poses.splice(index, 1)
+    else delete poses[index][missing]
+    await page.goto('/')
+    await expect(page.getByRole('button', { name: 'Validation', exact: true })).toBeVisible()
+    await page.context().setOffline(true)
+    await page.getByLabel('Open recording').setInputFiles([
+      { name: 'recording.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(manifest)) },
+      ...readdirSync(folder).filter(name => name.endsWith('.jpg')).map(name => ({
+        name, mimeType: 'image/jpeg', buffer: readFileSync(resolve(folder, name)),
+      })),
+    ])
+    await expect(page.getByText('Local archive opened')).toBeVisible()
+    const validation = page.getByRole('region', { name: 'Return validation' })
+    await validation.getByRole('button', { name: 'Validation', exact: true }).click()
+    await validation.getByLabel('Acceptance checklist').setInputFiles(resolve('../docs/examples/tide-court/dusk-checklist.json'))
+    await expect(validation.getByText('Dusk camera lock · Unknown', { exact: true })).toBeVisible()
+    await expect(validation.locator('tbody tr td:last-child')).toHaveText(['Pass', 'Pass', 'Pass'])
   })
 }

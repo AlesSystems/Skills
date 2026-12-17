@@ -2,6 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { alignmentsForClock, hasTimestamps, sameClockPair, type ArchiveAlignment, type ArchiveRun } from './archive-recording'
 import { formatNumber } from './format'
 import type { OpenArchive } from './local'
+import { ReturnValidation, type ValidationReview } from './return-validation'
+import { tideContext } from './tide-court-validation'
 import './archive.css'
 
 const ms = (value: number) => `${formatNumber(value)} ms`
@@ -43,9 +45,10 @@ function ArchiveFrame({ frame, run, media, alignments }: {
   </figure>
 }
 
-export function ArchiveView({ open, edited, onAlignmentsChange }: {
+export function ArchiveView({ open, edited, onAlignmentsChange, onReviewChange }: {
   open: OpenArchive
   edited: boolean
+  onReviewChange: (review: ValidationReview | undefined) => void
   onAlignmentsChange: (alignments: ArchiveAlignment[]) => void
 }) {
   const { recording, media } = open
@@ -96,7 +99,7 @@ export function ArchiveView({ open, edited, onAlignmentsChange }: {
       <span>{retained.length} images · {gaps.length} missing</span>
     </div>
     <section className="archive-run" aria-label="Run evidence">
-      <label>Run <select value={selected} onChange={event => setSelected(event.target.value)}>
+      <label>Run <select value={selected} onChange={event => { onReviewChange(undefined); setSelected(event.target.value) }}>
         {recording.runs.map(run => <option key={run.id} value={run.id}>{run.title}</option>)}
       </select></label>
       <p>{run.instrumented ? 'Instrumented run' : 'Unmodified run'} · {run.notes}</p>
@@ -128,6 +131,7 @@ export function ArchiveView({ open, edited, onAlignmentsChange }: {
         {run.input.map(event => <li key={event.ms}>{ms(event.ms)} · {event.deltaPx > 0 ? '+' : ''}{formatNumber(event.deltaPx)} CSS px</li>)}
       </ul> : <p>Timestamped wheel input unavailable</p>}
     </details>
+    {run.revision === tideContext.revision && <ReturnValidation open={open} run={run} onReviewChange={onReviewChange} />}
     <div className="archive-frames">{retained.map(renderFrame)}</div>
     {gaps.length > 0 && <section className="missing-frames" aria-label="Missing frames">
       <h2>Missing frames</h2>

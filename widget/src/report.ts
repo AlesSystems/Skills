@@ -1,3 +1,4 @@
+import { tideCameraCoverage, tideTiming } from './tide-court-validation'
 import styles from './report.css?inline'
 import { alignmentsForClock } from './archive-recording'
 import { formatNumber } from './format'
@@ -121,8 +122,8 @@ function validation(review: ValidationReview | undefined, frameIds: ReadonlySet<
   const { rule } = results
   const sample = (value: (typeof results.rows)[number]['forward']) => {
     if (!value) return 'Unavailable'
-    const id = results.source === 'recording' && frameIds.has(value.id) ? frameLink(value.id) : escape(value.id)
-    return `${escape(value.visibility ?? 'Unobserved')} · ${id}`
+    const id = results.source !== 'synthetic' && frameIds.has(value.id) ? frameLink(value.id) : escape(value.id)
+    return `${escape(value.visibility ?? 'Unobserved')} · ${id}${value.elapsedWindow ? ` · ${formatNumber(value.offsetPx!)} CSS px · ${windowText(...value.elapsedWindow)} after observed landing` : ''}`
   }
   return `<h3>Return validation</h3>
     ${item('Provenance', results.source === 'synthetic' ? 'Synthetic example evidence' : 'Opened recording evidence')}
@@ -130,9 +131,12 @@ function validation(review: ValidationReview | undefined, frameIds: ReadonlySet<
       · ${escape(rule.section)} · ${escape(rule.revision)} · ${escape(rule.control)} visible at or above
       ${formatNumber(rule.thresholdPx)} CSS px.`)}
     ${checklist ? item('Source', `${escape(checklist.file)} · Checklist version ${checklist.version} · Shot ${escape(checklist.shot)}`) : ''}
-    ${results.turn ? item('Synthetic example', `Turn at ${formatNumber(results.turn.offsetPx)} CSS px · ${results.turn.visibility}`) : ''}
+    ${results.turn ? item(results.source === 'synthetic' ? 'Synthetic example' : 'Observation',
+      `Turn at ${formatNumber(results.turn.offsetPx)} CSS px · ${results.turn.visibility}`
+      + (results.source === 'tide-court' ? ` · ${results.turn.visibility === (results.turn.offsetPx >= rule.thresholdPx ? 'visible' : 'hidden') ? 'Pass' : 'Fail'} · ${frameLink(results.turn.id)}` : '')) : ''}
     ${item('Rule result', results.comparable ? 'Comparable arrivals.' : 'Comparable arrivals unavailable.')}
     ${results.source === 'recording' ? item('Unknown', recordedArrivalTiming) : ''}
+    ${results.source === 'tide-court' ? item('Observation', tideTiming) : ''}
     <div class="table"><table><thead><tr><th scope="col">Sample</th><th scope="col">Forward</th>
       <th scope="col">Return</th><th scope="col">Expected</th><th scope="col">Verdict</th></tr></thead>
       <tbody>${results.rows.map(row => `<tr><th scope="row">${validationSampleLabel(results.source, row.delayMs)}</th>
@@ -189,11 +193,18 @@ export async function renderReport(open: OpenRecording | OpenArchive, review?: V
   const coverage = item('Documentation', 'Observations reproduce archive data. Manifest and source entries identify the supplied provenance. Visual estimates and reviewer judgments are attributed separately. Unknown entries describe coverage gaps.')
     + item('Unknown', 'Verified source findings unavailable in the recording.')
     + (archived && open.local ? item('Unknown', 'Original source logs were unavailable in this local import. Source attributions come from the manifest.') : '')
+  const tide = review?.recordingId === recording.id ? review?.tide : undefined
   const sections = [
-    ['camera', 'Camera trajectories', item('Observation', frames) + item('Unknown', 'Camera pose, lens and trajectory measurements unavailable.')],
+    ['camera', 'Camera trajectories', item('Observation', frames) + (tide
+      ? `<p>Dusk camera lock · ${tide.camera}</p>` + item('Observation', `${tideCameraCoverage} ${tide.poseCount} pose samples.`)
+      : item('Unknown', 'Camera pose, lens and trajectory measurements unavailable.'))],
     ['scroll', 'Scroll mechanics', item('Observation', motion) + virtual + item('Unknown',
       'Exact arrival and hold timing unavailable where the evidence supplies only capture windows. See the run for clock and alignment coverage.')],
-    ['environment', 'Environment and materials', (estimates || item('Unknown', 'Attributed visual estimates unavailable.')) + item('Unknown', 'Lighting and material measurements unavailable.')],
+    ['environment', 'Environment and materials', (estimates || item('Unknown', 'Attributed visual estimates unavailable.')) + (tide
+      ? `<p>Measured light at the return landing · ${tide.light}</p>`
+        + (tide.lightingSamples ? Object.entries(tide.lightingSamples).map(([leg, sample]) =>
+          item('Observation', `${leg} · ${ms(sample.ms)} · lamp ${sample.lamp} · sky mix ${sample.sky}`)).join('') : '')
+      : item('Unknown', 'Lighting and material measurements unavailable.'))],
     ['interface', 'Interface choreography', validation(review?.recordingId === recording.id ? review : undefined, frameIds)],
     ['architecture', 'Architecture and assets', item('Unknown', 'Verified scene relationships, components and asset provenance unavailable.')],
     ['performance', 'Rendering performance', item('Unknown', 'GPU measurements unavailable. Capture windows do not measure render work, callback intervals or stalls.')],
