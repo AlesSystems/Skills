@@ -129,12 +129,12 @@ export function ArchiveView({ open, edited, onAlignmentsChange }: {
         {run.input.map(event => <li key={event.ms}>{ms(event.ms)} · {event.deltaPx > 0 ? '+' : ''}{formatNumber(event.deltaPx)} CSS px</li>)}
       </ul> : <p>Timestamped wheel input unavailable</p>}
     </details>
-    <ArchiveReplay run={run} media={media} alignments={alignments} />
     <div className="archive-frames">{retained.map(renderFrame)}</div>
     {gaps.length > 0 && <section className="missing-frames" aria-label="Missing frames">
       <h2>Missing frames</h2>
       {gaps.map(renderFrame)}
     </section>}
+    <ArchiveReplay run={run} media={media} alignments={alignments} />
     <footer className="recording-meta">
       <div className="source"><span>Source</span><strong>{recording.source}</strong></div>
       <a href={editedDownload ?? open.manifest} download="recording.json">Recording manifest</a>
