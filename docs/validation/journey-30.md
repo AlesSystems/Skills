@@ -5,8 +5,22 @@
 | Device | Status |
 | --- | --- |
 | Mac, Chrome 159.0.8154.60 | Desktop targets met in headless Chrome with the Apple Metal renderer. |
-| iPhone 13, Safari | Physical run pending. Record separately for calibration. |
+| iPhone 13, Safari 27.2 | In progress. Lag reported during the entrance and dusk. Calibration remains open. |
 | Physical Android, Chrome | Unavailable. Keep open. |
+
+## iPhone 13 observations on 17 December 2026
+
+On the original production build, Safari reported version 27.2 and requested the scene. The tester saw Court at 32%. During the portrait entrance check the tester reported lag while moving, a stop on finger lift, clear framing and no overlap.
+
+During the dusk return the tester reported a slight lag as the lighting changed. The camera appeared stationary. The lamp, sky and invitation changed as expected, and the original lighting returned and remained stable after release. Lag was perceptible even without visible camera travel.
+
+After using Visit and returning to the entrance, the tester reported a direct jump to the beginning and a gray background visible for roughly one second before the scene returned. The duration is an estimate. The current link targets the start of the journey. The flash remains unexplained. The tester did not recognize the tick marks beside the percentage as a slider and asked whether the advance button was the slider. Once located, the slider followed the tester’s finger with slight lag.
+
+The tester also reported that the arrow jumped directly to the next position and expected a smooth transition. The [advance handler](../../examples/tide-court/src/main.js#L175-L178) chooses the next stop and calls [goTo](../../examples/tide-court/src/main.js#L46-L49), which explicitly requests instant scrolling. This explains the arrow jump. It does not explain the slider lag or the gray flash.
+
+The tester enabled Reduce Motion while the page was open. The scene switched to static images and buttons remained usable. Disabling the preference restored 3D at the same reported position. No exact offset or restoration delay was measured.
+
+These are qualitative observations. Exact offsets, response times, repeatability and the cause of the lag remain unverified.
 
 ## Mac measurements on 17 December 2026
 
