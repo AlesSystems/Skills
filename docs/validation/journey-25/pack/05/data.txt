@@ -1,0 +1,5 @@
+Capture windows in ms from a +6000 CSS px wheel dispatch. Sampled native scrollY in CSS px.
+1.jpg A [20001, 20028] 0
+2.jpg B [25001, 25025] 0
+3.jpg C [30000, 30025] 0
+4.jpg D [35001, 35027] 0

@@ -1,0 +1,4 @@
+Clock in ms. Native scrollY at both bounds in CSS pixels. Windows bracket screenshot requests.
+Wheel events [time, signed CSS px] [[61433,-350],[61867,-350],[62300,-350]].
+1.jpg A [61395,61413] [0,0]
+2.jpg B [63123,63150] [0,0]
